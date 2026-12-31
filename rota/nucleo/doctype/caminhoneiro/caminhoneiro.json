@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 14:00:00.000000",
+ "description": "Cadastro do transportador autônomo (TAC): feito uma vez, serve a todas as Notas.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pessoa",
+  "cpf",
+  "nome",
+  "celular",
+  "entidade_origem",
+  "rntrc",
+  "rntrc_do_cnpj",
+  "pix",
+  "banco",
+  "agencia",
+  "caminho",
+  "aviso_cnta",
+  "avisado_em",
+  "aviso_email",
+  "lembrete_mdfe",
+  "whatsapp_aceito"
+ ],
+ "fields": [
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "length": 11,
+   "unique": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "celular",
+   "fieldtype": "Data",
+   "label": "Celular",
+   "length": 11
+  },
+  {
+   "fieldname": "entidade_origem",
+   "fieldtype": "Link",
+   "label": "Entidade de origem",
+   "options": "Entidade"
+  },
+  {
+   "fieldname": "rntrc",
+   "fieldtype": "Data",
+   "label": "RNTRC",
+   "length": 8
+  },
+  {
+   "fieldname": "rntrc_do_cnpj",
+   "fieldtype": "Select",
+   "label": "O RNTRC é o do CNPJ",
+   "options": "\nSim\nNão",
+   "description": "Resposta do caminhoneiro com CNPJ: o RNTRC precisa ser o da empresa, com o caminhão vinculado a ela. O app só avisa, sem consultar a ANTT."
+  },
+  {
+   "fieldname": "pix",
+   "fieldtype": "Data",
+   "label": "Chave PIX onde recebe o frete",
+   "length": 60,
+   "description": "Vai no MDF-e. E-mail, CPF ou CNPJ só com números, telefone como +5561999999999 ou chave aleatória."
+  },
+  {
+   "fieldname": "banco",
+   "fieldtype": "Data",
+   "label": "Banco onde recebe (código)",
+   "length": 5
+  },
+  {
+   "fieldname": "agencia",
+   "fieldtype": "Data",
+   "label": "Agência onde recebe",
+   "length": 10
+  },
+  {
+   "fieldname": "caminho",
+   "fieldtype": "Select",
+   "label": "Caminho",
+   "options": "\nCertificado próprio\nCNTA",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "aviso_cnta",
+   "fieldtype": "Check",
+   "label": "Quer aviso quando o caminho da CNTA abrir"
+  },
+  {
+   "fieldname": "avisado_em",
+   "fieldtype": "Datetime",
+   "label": "Avisado da abertura em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aviso_email",
+   "fieldtype": "Data",
+   "label": "Outro e-mail para o aviso",
+   "options": "Email",
+   "description": "Vazio: o aviso vai ao e-mail do login. Só a pessoa vê, no app.",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "lembrete_mdfe",
+   "fieldtype": "Check",
+   "label": "Lembrete de encerrar o MDF-e"
+  },
+  {
+   "default": "0",
+   "description": "Aceite do Caminhoneiro, em Eu, para receber o código e os avisos pelo WhatsApp quando o canal estiver ligado. Desligado, tudo vai por e-mail.",
+   "fieldname": "whatsapp_aceito",
+   "fieldtype": "Check",
+   "label": "Aceita receber pelo WhatsApp"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Veiculo",
+   "link_fieldname": "caminhoneiro",
+   "group": "Frota"
+  },
+  {
+   "link_doctype": "Apolice",
+   "link_fieldname": "caminhoneiro",
+   "group": "Frota"
+  },
+  {
+   "link_doctype": "Nota",
+   "link_fieldname": "caminhoneiro",
+   "group": "Uso"
+  }
+ ],
+ "modified": "2026-12-31 14:23:43.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Caminhoneiro",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "search_fields": "cpf,nome",
+ "show_title_field_in_link": 1,
+ "in_create": 1
+}

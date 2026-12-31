@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 19:30:00.000000",
+ "description": "O MDF-e de quem contratou o Emitente e gerencia a viagem: um por UF de descarga (Ajuste SINIEF 21/10, cl. 3ª, §§ 2º e 6º).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "chave",
+  "pdf",
+  "xml"
+ ],
+ "fields": [
+  {
+   "fieldname": "chave",
+   "fieldtype": "Data",
+   "label": "Chave",
+   "length": 44,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pdf",
+   "fieldtype": "Attach",
+   "label": "PDF",
+   "permlevel": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "xml",
+   "fieldtype": "Code",
+   "label": "XML (distribuição)",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 19:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "MDF-e da Transportadora",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

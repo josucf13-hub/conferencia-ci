@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Remetente, destinatário ou tomador da Nota, com o endereço que vai no CT-e.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "papel",
+  "documento",
+  "nome",
+  "ie",
+  "logradouro",
+  "numero",
+  "complemento",
+  "bairro",
+  "cod_mun",
+  "municipio",
+  "uf",
+  "cep"
+ ],
+ "fields": [
+  {
+   "fieldname": "papel",
+   "fieldtype": "Select",
+   "label": "Papel",
+   "options": "Remetente\nDestinatário\nTomador\nExpedidor\nRecebedor",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome ou razão social",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ie",
+   "fieldtype": "Data",
+   "label": "Inscrição estadual"
+  },
+  {
+   "fieldname": "logradouro",
+   "fieldtype": "Data",
+   "label": "Logradouro"
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Número"
+  },
+  {
+   "fieldname": "complemento",
+   "fieldtype": "Data",
+   "label": "Complemento"
+  },
+  {
+   "fieldname": "bairro",
+   "fieldtype": "Data",
+   "label": "Bairro"
+  },
+  {
+   "fieldname": "cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município",
+   "length": 7
+  },
+  {
+   "fieldname": "municipio",
+   "fieldtype": "Data",
+   "label": "Município"
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Select",
+   "label": "UF",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "cep",
+   "fieldtype": "Data",
+   "label": "CEP",
+   "length": 8
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-10 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Participante da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,296 @@
+// Criar nota (#55): um formulário só, Conferir, Emitir assinado pelo aparelho (#63), a situação até a resposta
+// da SEFAZ e o DACTE e o DAMDFE. A API é rota.emissor.emissao (salvar, ler, emitir, baixar). A tela só compõe as
+// partes, que ficam em src/nota/.
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { View } from 'react-native';
+
+import { chamar } from '../api';
+import { Botao } from '../componentes';
+import { PassoDaUFBloco } from '../liberacao';
+import { ArquivosDaNota } from '../nota/arquivos';
+import { CiotDaNota } from '../nota/ciot';
+import { estadoDa, lerNota, Placa, useEstilos } from '../nota/comum';
+import { passosDa } from '../nota/documentos';
+import { ComecarPelaDanfe, chamadaDaFase, falaDaLeitura, type Fase } from '../nota/comecar';
+import { BarraDeEmitir, Conferir, falaDoConferir } from '../nota/conferir';
+import { ConferirCorrecao } from '../nota/correcao';
+import { Averbacao, useNota } from '../nota/emissao';
+import { useAcoesDepoisDeEmitir } from '../nota/eventos';
+import { FaltaSoIsto, temOQuePerguntar } from '../nota/falta';
+import { EditarNota, useFormulario } from '../nota/formulario';
+import { MdfeAberto, useFrota } from '../nota/frota';
+import { MdfeNaNff } from '../nota/nff';
+import { docsComQr, QrDaNota } from '../nota/qr-da-nota';
+import { useSalvar } from '../nota/salvar';
+import { chamadaDa, DadosDaNota, falaDa, PodeSair, Situacao } from '../nota/situacao';
+import { MdfeDaTransportadora } from '../nota/subcontratacao';
+import { useMarca } from '../marca';
+import { Aviso, BotaoLink, botoes, Chamada, Coluna, Duas, LinhaDoTempo, SeloDaNota, Tela, Texto, useLargo, Voltar } from '../pecas';
+import { ProcuracaoNFSe } from '../procuracao';
+import { listar } from '../rascunho-guardado';
+import { useSemSinal } from '../sinal';
+
+export default function CriarNota() {
+  const { cores, e } = useEstilos();
+  const { nome, preparar, rascunho, mao } = useLocalSearchParams<{ nome?: string; preparar?: string; rascunho?: string; mao?: string }>();
+  const f = useFormulario();
+  const { nota, erro, agir, emitir, saiu, abrir } = useNota(nome, f.aplicar);
+  const frota = useFrota(nome, f, agir);
+  const { guardadoAs, salvar } = useSalvar(rascunho, { ...f.estado, reboques: frota.reboques });
+  const semSinal = useSemSinal();
+  const largo = useLargo();
+  // A Nota nova começa pela DANFE; a que já existe abre no Conferir, e a preparada para o TAC, no formulário.
+  const [fase, setFase] = useState<Fase>(nome || preparar || rascunho || mao ? 'formulario' : 'danfe');
+  const acoes = useAcoesDepoisDeEmitir(nota, agir); // as placas "Já descarregou?" e "Algo errado?"
+  const [noPasso, setConferindo] = useState<boolean>();
+  const [corrigindo, setCorrigindo] = useState(false); // recusada: o formulário só abre no toque
+  // O formulário abre no topo, no primeiro campo que falta ou só com as perguntas do que falta (depois da DANFE).
+  const [abre, setAbre] = useState<'topo' | 'erro' | 'falta'>('topo');
+  const { situacao, editavel, esperando, naoSaiu } = estadoDa(nota);
+  const paraTac = Boolean(preparar || nota?.tac_documento); // quem emite é o TAC, em /preparada (#88)
+  // A Nota já guardada abre no Conferir, com o que falta em cima; o lápis e o Preencher o que falta levam ao formulário.
+  const conferindo = !nota?.so_estadia && (noPasso ?? (Boolean(nome) && !paraTac && (situacao === 'Rascunho' || situacao === 'Pronta para emitir')));
+  // Recusada pela SEFAZ, a pessoa vê primeiro o que houve e o que fazer; o formulário vem depois.
+  const recusa = situacao === 'Rejeitada' || situacao === 'Só CT-e autorizado';
+  // Voltou da SEFAZ sem sair inteira: a tela larga o Conferir e a correção e diz o que falta, em vez de repetir o Emitir.
+  useEffect(() => {
+    if (!recusa) return;
+    setConferindo(undefined);
+    setCorrigindo(false);
+    setAbre('topo');
+  }, [situacao]);
+  // Enviada, a Nota mostra a situação e as ações de um lado e os dados e os arquivos do outro.
+  const enviada = Boolean(nota?.name && situacao && situacao !== 'Rascunho' && situacao !== 'Pronta para emitir');
+
+  // O rascunho deste aparelho, aberto pelo id: o formulário espera ele chegar, para não salvar vazio por cima.
+  const [reaberto, setReaberto] = useState<'sim' | 'sumiu' | undefined>(rascunho ? undefined : 'sim');
+  useEffect(() => {
+    if (!rascunho) return;
+    listar().catch(() => []).then((guardados) => {
+      const achado = guardados.find((r) => r.id === rascunho);
+      if (achado) {
+        f.reabrir(achado);
+        frota.setReboques((achado.formulario?.reboques as string[] | undefined) ?? []);
+      }
+      setReaberto(achado ? 'sim' : 'sumiu');
+    });
+  }, [rascunho]);
+
+  // Guardado sem sinal, a confirmação fica no topo e a tela sobe até ela: o Conferir fica no fim de um formulário longo.
+  const confirmacao = useRef<ComponentRef<typeof View>>(null);
+  useEffect(() => {
+    // shortcut: scrollIntoView só existe no web (react-native-web); no aparelho o aviso fica no topo sem rolar, até a
+    // Tela (pecas.tsx) dar acesso ao ScrollView para um scrollTo.
+    if (guardadoAs) (confirmacao.current as unknown as { scrollIntoView?: () => void } | null)?.scrollIntoView?.();
+  }, [guardadoAs]);
+
+  const editar = (onde: 'topo' | 'erro') => (f.marcar(nota), setAbre(onde), setConferindo(false), setCorrigindo(true));
+  const conferir = () =>
+    agir(() =>
+      salvar(f.corpo(nota, frota.doCorpo), nota, () => {
+        f.setFoto(undefined); // apagada pelo servidor junto com o salvar
+        setConferindo(true);
+      }),
+    );
+
+  const umCteSo = (sim: boolean) => void agir(() => salvar({ ...f.corpo(nota, frota.doCorpo), simplificado: sim ? 1 : 0 }, nota, () => undefined));
+
+  // Depois do 203, a pessoa pede o credenciamento e confirma; a Nota segue a mesma, pronta para emitir de novo (#83).
+  const confirmarLiberacao = () =>
+    agir(async () => {
+      await chamar('rota.emissor.liberacao.confirmar', { nota: nome });
+      return lerNota(nome ?? '');
+    });
+
+  // Um rascunho novo com os dados que se repetem; o servidor deixa de fora o que é só desta viagem.
+  const outraIgual = () =>
+    agir(async () => {
+      router.push({ pathname: '/nota', params: { nome: await chamar('rota.emissor.emissao.copiar', { nota: nota!.name }) } });
+    });
+
+  // Lida a DANFE, a Nota é guardada e o servidor diz o que falta: a tela pergunta só isso, ou vai direto ao Conferir.
+  // A frota e a subcontratação têm escolhas que só o formulário inteiro faz. Sem sinal ou com erro, também é ele.
+  const continuar = () => {
+    if (frota.temFrota || f.subcontratado || f.entregas.length) return setFase('formulario');
+    return agir(async () => {
+      try {
+        const salva = await salvar(f.corpo(nota, frota.doCorpo), nota, () => f.setFoto(undefined));
+        if (salva) {
+          const pergunta = temOQuePerguntar(salva);
+          f.marcar(salva);
+          setAbre(pergunta ? 'falta' : 'topo');
+          setConferindo(!pergunta);
+        }
+        return salva;
+      } finally {
+        setFase('formulario');
+      }
+    });
+  };
+
+  // Conferindo, a tela vira "Confira a sua Nota" e usa a largura toda no computador (resumo e o que vai sair).
+  const noConferir = !frota.abertas.length && frota.conferido && !(situacao && !editavel) && conferindo;
+  const abrindo = Boolean(nome) && !nota; // sem isto, o formulário vazio abria e o que a pessoa digitasse sumia quando a Nota chegava
+  const podeEditar = !abrindo && reaberto === 'sim' && !frota.abertas.length && frota.conferido && !(situacao && !editavel);
+  const fechado = recusa && podeEditar && !nota?.so_estadia && !conferindo && !corrigindo; // antes de corrigir, só o que houve e o que fazer
+  const soFalta = Boolean(nota && podeEditar && !conferindo && abre === 'falta');
+  // Cada passo abre no topo: sem isto, a tela nova herda a rolagem da anterior. O primeiro campo que falta rola sozinho.
+  const topo = useRef<ComponentRef<typeof View>>(null);
+  const passo = noConferir ? 'conferir' : soFalta ? 'falta' : fase;
+  useEffect(() => {
+    if (passo !== 'formulario' || abre !== 'erro') (topo.current as unknown as { scrollIntoView?: () => void } | null)?.scrollIntoView?.();
+  }, [passo]);
+  const formulario = nota?.so_estadia ? (
+    editavel ? <ConferirCorrecao nota={nota} emitir={emitir} /> : null
+  ) : frota.abertas.length ? (
+    <MdfeAberto frota={frota} f={f} />
+  ) : !podeEditar || fechado ? null : fase !== 'formulario' ? (
+    <ComecarPelaDanfe f={f} agir={agir} fase={fase} setFase={setFase} continuar={continuar} />
+  ) : soFalta ? (
+    <FaltaSoIsto f={f} nota={nota!} conferir={conferir} verTudo={() => editar('topo')} />
+  ) : !conferindo ? (
+    <EditarNota f={f} nota={nota} frota={frota} agir={agir} paraTac={paraTac} conferir={conferir} conferirSecundario={esperando} irAoErro={abre === 'erro'} />
+  ) : (
+    <Conferir f={f} nota={nota} paraTac={paraTac} emitir={emitir} corrigir={() => editar('topo')} preencher={() => editar('erro')} umCteSo={umCteSo} />
+  );
+
+  const passos = (
+    <>
+      {nota?.passo_a_passo_uf ? (
+        <Placa titulo="Liberação do CNPJ no seu estado">
+          <PassoDaUFBloco dados={nota.passo_a_passo_uf} aoConfirmar={confirmarLiberacao} />
+        </Placa>
+      ) : null}
+      {nota?.passo_a_passo_procuracao ? (
+        <Placa titulo={nota.passo_a_passo_procuracao.pela_cnta ? 'NFS-e pela CNTA' : 'NFS-e por procuração'}>
+          <ProcuracaoNFSe dados={nota.passo_a_passo_procuracao} texto={e.texto} secao={e.rotulo} cor={cores.verde} />
+        </Placa>
+      ) : null}
+    </>
+  );
+  // Autorizada e sem nada a resolver, os dados vêm antes da situação; no computador, eles ficam na coluna do lado.
+  const dadosAntes = !(nota?.proxima_coleta || recusa || ['Emitindo', 'Cancelada', 'Encerrada'].includes(situacao ?? ''));
+  const dados = <DadosDaNota nota={nota} titulo={recusa || situacao === 'Emitindo' ? 'Esta Nota' : undefined} />;
+  const noPainel = largo && situacao === 'Autorizada' && dadosAntes && docsComQr(nota).length > 0 && !esperando;
+  const averbacao = <Averbacao nota={nota} agir={agir} />;
+  const situacaoDaNota = (
+    <Situacao nota={nota} agir={agir} emitir={emitir}>
+      {fechado ? (
+        <>
+          <Botao e={botoes} texto="Corrigir os dados" acao={() => editar('erro')} />
+          <Botao e={botoes} texto="Conferir" acao={conferir} secundario />
+        </>
+      ) : null}
+      {situacao === 'Emitindo' ? <BotaoLink href="/notas" texto="Ver as Notas" secundario /> : null}
+      {/* Cancelada ou encerrada, a Nota não tem mais o que fazer: o principal é criar a próxima (uma tela nova, não esta). */}
+      {situacao === 'Cancelada' || situacao === 'Encerrada' ? <BotaoLink href="/nota" icone="camera" texto="Criar outra nota" push /> : null}
+      {['Autorizada', 'Encerrada', 'Cancelada'].includes(situacao ?? '') && !paraTac ? <Botao e={botoes} secundario texto="Criar outra igual" acao={outraIgual} /> : null}
+    </Situacao>
+  );
+  const [titulo, sub] = noConferir
+    ? ['Confira a sua Nota', situacao === 'Rascunho' ? 'Rascunho guardado. Ainda não é documento.' : 'Compare com a DANFE e com o que você combinou.']
+    : soFalta ? ['Falta só isto', 'O resto veio da DANFE e do seu cadastro.']
+    : nota ? chamadaDa(nota) : podeEditar && fase !== 'formulario' && !(semSinal && fase !== 'lendo' && fase !== 'lida') ? chamadaDaFase(fase, f) : [abrindo ? 'Sua Nota' : 'Criar nota'];
+  const fala = noConferir ? falaDoConferir(f, nota) : fase === 'lida' && podeEditar ? falaDaLeitura(f) : nota && falaDa(nota);
+  // Com o QR, o selo vai na placa dele; quando o título já diz a situação, não repete.
+  const selo = situacao && !noConferir && !(enviada && sub) && !docsComQr(nota).length;
+
+  const marca = useMarca();
+
+  return (
+    <Tela
+      estreita={!enviada && !noConferir && fase === 'formulario'}
+      rodape={noConferir && !largo && !paraTac && !nota?.so_na_nff ? <BarraDeEmitir naBarra f={f} nota={nota} emitir={emitir} corrigir={() => editar('topo')} /> : undefined}
+    >
+      <View ref={topo}>
+        <Voltar href="/notas" texto="Notas" />
+      </View>
+      {/* A Nota de antes da troca do certificado continua no ambiente em que nasceu. */}
+      {nota?.marca && nota.marca !== marca ? <Aviso tom="info" texto={`Esta Nota: ${nota.marca}.`} /> : null}
+      {guardadoAs ? (
+        <View ref={confirmacao}>
+          <Aviso tom="ok" texto={`Rascunho guardado neste aparelho às ${guardadoAs}.`} />
+        </View>
+      ) : null}
+      {reaberto === 'sumiu' ? (
+        <>
+          <Aviso tom="info" texto="Este rascunho não está mais neste aparelho. Se o sinal voltou, ele já subiu e está nas suas Notas." />
+          <BotaoLink href="/notas" texto="Ver as Notas" />
+        </>
+      ) : null}
+      {saiu ? null : (
+        <Chamada titulo={titulo} sub={sub} fala={fala}>
+          {selo ? <SeloDaNota situacao={situacao} /> : null}
+        </Chamada>
+      )}
+
+      {abrindo && !erro ? <Texto apoio>Abrindo a nota...</Texto> : null}
+      {naoSaiu ? <Aviso tom="aviso" titulo="Da última vez, a Nota não saiu" texto={naoSaiu} /> : null}
+
+      {saiu ? (
+        <PodeSair nota={nota!} agir={agir} abrir={abrir} />
+      ) : noConferir ? (
+        <>
+          {recusa ? situacaoDaNota : null}
+          {formulario}
+          {paraTac ? null : <MdfeNaNff nota={nota} agir={agir} />}
+        </>
+      ) : noPainel ? (
+        // O painel do computador: o QR à esquerda e, à direita, o que falta fazer, os fatos e o que já aconteceu.
+        <Duas>
+          <Coluna estreita>
+            <QrDaNota nota={nota} agir={agir} />
+          </Coluna>
+          <Coluna>
+            {averbacao}
+            {acoes.descarga}
+            <DadosDaNota nota={nota} emGrade />
+            {passos}
+            <CiotDaNota f={f} nota={nota} agir={agir} />
+            <MdfeNaNff nota={nota} agir={agir} />
+            <MdfeDaTransportadora nota={nota} agir={agir} />
+            <Placa titulo="O que já aconteceu">
+              <LinhaDoTempo deitada passos={passosDa(nota!)} />
+            </Placa>
+            {acoes.algoErrado}
+            <ArquivosDaNota nota={nota!.name} versao={situacao} />
+            {formulario}
+          </Coluna>
+        </Duas>
+      ) : enviada ? (
+        <Duas>
+          <Coluna>
+            <QrDaNota nota={nota} agir={agir} />
+            {dadosAntes ? null : situacaoDaNota}
+            {averbacao}
+            {acoes.descarga}
+            {passos}
+            <CiotDaNota f={f} nota={nota} agir={agir} />
+            <MdfeNaNff nota={nota} agir={agir} />
+            <MdfeDaTransportadora nota={nota} agir={agir} />
+            {dadosAntes && !largo ? dados : null}
+            {dadosAntes ? situacaoDaNota : null}
+            {esperando && fechado ? <Botao e={botoes} texto="Corrigir os dados" acao={() => setCorrigindo(true)} secundario /> : null}
+            {formulario}
+          </Coluna>
+          <Coluna estreita>
+            {dadosAntes && !largo ? null : dados}
+            {acoes.algoErrado}
+            <ArquivosDaNota nota={nota!.name} versao={situacao} />
+          </Coluna>
+        </Duas>
+      ) : (
+        <>
+          {formulario}
+          {passos}
+          <CiotDaNota f={f} nota={nota} agir={agir} />
+          {situacaoDaNota}
+          {acoes.algoErrado}
+        </>
+      )}
+
+      <Aviso texto={erro} />
+    </Tela>
+  );
+}

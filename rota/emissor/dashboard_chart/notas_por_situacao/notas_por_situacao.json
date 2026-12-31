@@ -1,0 +1,28 @@
+{
+ "chart_name": "Notas por situacao",
+ "chart_type": "Group By",
+ "creation": "2026-12-25 18:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Nota",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[]",
+ "group_by_based_on": "situacao",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "modified": "2026-12-25 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Notas por situacao",
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "show_values_over_chart": 1,
+ "type": "Bar",
+ "y_axis": []
+}

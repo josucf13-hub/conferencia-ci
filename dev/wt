@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Ambiente de teste de uma worktree: site e banco próprios no bench principal,
+# com o código desta worktree na frente do PYTHONPATH. Veja como-testar.md.
+#
+#   dev/wt criar            cria o site wt-<pasta>.localhost, instala o app e exporta o front
+#   dev/wt bench ARGS...    roda `bench --site <site> ARGS` com o código desta worktree
+#   dev/wt testar [ARGS]    atalho para `dev/wt bench run-tests --app rota ARGS`
+#   dev/wt servir PORTA     servidor web (com um worker e o realtime) desta worktree em http://<site>:PORTA
+#   dev/wt semear [PORTA]   apaga e cria de novo os dados de demonstração no site demo (logins em rota/emissor/demonstracao.py)
+#   dev/wt demo PORTA       site demo-<pasta>.localhost: cria, migra, semeia, exporta o front e serve (docs/como-testar.md)
+#   dev/wt limpar           apaga os sites (o de teste e o da demonstração) e os bancos
+set -euo pipefail
+
+WT="$(cd "$(dirname "$0")/.." && pwd)"
+BENCH="${ROTA_BENCH:-/opt/rota-bench}"
+PASTA="$(basename "$WT" | tr -c 'a-z0-9\n' '-')"
+# Site de teste da worktree; a demonstração tem o seu (demo-<pasta>), para `testar` nunca rodar num site semeado.
+SITE="${ROTA_SITE:-wt-$PASTA.localhost}"
+DEMO="demo-$PASTA.localhost"
+SOCKET="${ROTA_DB_SOCKET:-/tmp/mysql.sock}"
+# Senha do Administrator do site de teste: dado fictício, só local.
+ADMIN_PASSWORD="${ROTA_ADMIN_PASSWORD:-admin}"
+
+export PATH="/opt/homebrew/opt/node@24/bin:/opt/homebrew/opt/mariadb@11.8/bin:/opt/homebrew/bin:$HOME/.local/bin:$PATH"
+export PYTHONPATH="$WT${PYTHONPATH:+:$PYTHONPATH}"
+# O WeasyPrint (PDF do DACTE e do DAMDFE) carrega o Pango do Homebrew, que o macOS não procura sozinho.
+export DYLD_FALLBACK_LIBRARY_PATH="/opt/homebrew/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+cd "$BENCH"
+
+garantir_redis() {
+	# Redis do bench principal, compartilhado; as chaves de cache levam o nome do banco do site.
+	redis-cli -p 13100 ping >/dev/null 2>&1 || redis-server config/redis_cache.conf --daemonize yes
+	redis-cli -p 11100 ping >/dev/null 2>&1 || redis-server config/redis_queue.conf --daemonize yes
+}
+
+raiz_db=(--db-root-username "$(whoami)" --db-root-password unix_socket) # unix_socket ignora a senha
+
+case "${1:-}" in
+criar)
+	garantir_redis
+	bench new-site "$SITE" --db-socket "$SOCKET" "${raiz_db[@]}" --admin-password "$ADMIN_PASSWORD" --install-app rota
+	bench --site "$SITE" set-config allow_tests true
+	bench --site "$SITE" set-config developer_mode 1
+	(cd "$WT/front" && npm ci --no-audit --no-fund && npm run build:web)
+	echo "Pronto: $SITE"
+	;;
+bench)
+	shift
+	garantir_redis
+	bench --site "$SITE" "$@"
+	;;
+testar)
+	shift
+	garantir_redis
+	bench --site "$SITE" run-tests --app rota "$@"
+	;;
+servir)
+	porta="${2:?informe a porta, por exemplo 8101}"
+	garantir_redis
+	# Fila própria (outro banco do Redis), para o worker principal não rodar jobs com o código errado.
+	export FRAPPE_REDIS_QUEUE="redis://127.0.0.1:11100/$((porta % 16))"
+	# Como no Procfile do bench: sem isto, o macOS derruba o job que abre HTTPS depois do fork (o A1 no cofre da OCI).
+	OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES NO_PROXY='*' bench worker &
+	# Realtime próprio na PORTA+1000; o boot do site diz ao navegador onde ele está (sem ele, o console dá erro).
+	socketio=$((porta + 1000))
+	bench --site "$SITE" set-config socketio_port "$socketio"
+	FRAPPE_SOCKETIO_PORT="$socketio" node apps/frappe/socketio.js &
+	trap 'kill $(jobs -p) 2>/dev/null' EXIT
+	echo "Abra http://$SITE:$porta/emissor (Desk em /desk)"
+	DEV_SERVER=1 bench --site "$SITE" serve --port "$porta"  # com DEV_SERVER o navegador procura o realtime na porta dele
+	;;
+semear)
+	garantir_redis
+	# A fila do servir dessa PORTA: os jobs que o seed não roda (ao apagar usuários) vão ao worker dele, não à fila comum.
+	export FRAPPE_REDIS_QUEUE="redis://127.0.0.1:11100/$(( ${2:-8102} % 16 ))"
+	bench --site "${ROTA_SITE:-$DEMO}" execute rota.emissor.demonstracao.semear  # no site da demonstração
+	;;
+demo)
+	porta="${2:?informe a porta, por exemplo 8102}"
+	garantir_redis
+	if [ ! -d "sites/$DEMO" ]; then
+		bench new-site "$DEMO" --db-socket "$SOCKET" "${raiz_db[@]}" --admin-password "$ADMIN_PASSWORD" --install-app rota
+		bench --site "$DEMO" set-config allow_tests true  # o seed só roda em site de teste
+		bench --site "$DEMO" set-config developer_mode 1
+	fi
+	ROTA_SITE="$DEMO" "$WT/dev/wt" bench migrate
+	ROTA_SITE="$DEMO" "$WT/dev/wt" semear "$porta"
+	(cd "$WT/front" && npm run build:web)
+	ROTA_SITE="$DEMO" exec "$WT/dev/wt" servir "$porta"
+	;;
+limpar)
+	bench drop-site "$SITE" "${raiz_db[@]}" --no-backup --force
+	rm -rf "archived/sites/$SITE"
+	if [ -d "sites/$DEMO" ]; then
+		bench drop-site "$DEMO" "${raiz_db[@]}" --no-backup --force
+		rm -rf "archived/sites/$DEMO"
+	fi
+	;;
+*)
+	sed -n '2,12p' "$WT/dev/wt"
+	exit 1
+	;;
+esac

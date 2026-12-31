@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "autoname": "field:cpf",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Situação, série e chave pública de cada CPF vinculado à CNTA, como o DFeDistPAA entregou por último. A chave privada (gChavePrivada) nunca entra aqui.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cpf",
+  "situacao",
+  "cod_sit",
+  "serie",
+  "impressao",
+  "nsu",
+  "atualizado_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CPF",
+   "length": 11,
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Ativo\nDesfeito",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cod_sit",
+   "fieldtype": "Data",
+   "label": "codSit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "serie",
+   "fieldtype": "Int",
+   "label": "Série",
+   "read_only": 1
+  },
+  {
+   "fieldname": "impressao",
+   "fieldtype": "Data",
+   "label": "Impressão digital da chave pública",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nsu",
+   "fieldtype": "Data",
+   "label": "NSU",
+   "read_only": 1
+  },
+  {
+   "fieldname": "atualizado_em",
+   "fieldtype": "Datetime",
+   "label": "Atualizado em",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Espelho PAA",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

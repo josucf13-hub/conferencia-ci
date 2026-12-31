@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "autoname": "field:registro",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Alguém contestou uma avaliação ou a culpa num cancelamento, pelo app (#120). Enquanto a equipe não decide, não conta na Reputação. Decidir em 5 dias úteis.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sobre",
+  "registro",
+  "frete",
+  "carga",
+  "lado",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "coluna_prazo",
+  "pedido_em",
+  "decidir_ate",
+  "secao_pedido",
+  "pedido",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "sobre",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sobre",
+   "options": "Avaliacao do Frete\nCancelamento do Frete",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "registro",
+   "fieldtype": "Dynamic Link",
+   "label": "Registro contestado",
+   "options": "sobre",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lado",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quem contestou",
+   "options": "Contratante\nContratado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Pedido em",
+   "read_only": 1
+  },
+  {
+   "description": "5 dias úteis depois do pedido.",
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Decidir até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_pedido",
+   "fieldtype": "Section Break",
+   "label": "A contestação"
+  },
+  {
+   "fieldname": "pedido",
+   "fieldtype": "Small Text",
+   "label": "O que a pessoa escreveu",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "default": "Aberta",
+   "description": "Mantida: a nota ou a culpa conta na Reputação. Retirada: não conta mais.",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Aberta\nMantida\nRetirada",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Obrigatório nas duas decisões. Só quem contestou lê este texto.",
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Contestacao da Reputacao",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

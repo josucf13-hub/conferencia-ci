@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-25 22:00:00.000000",
+ "description": "Chave de API só de leitura do contador convidado (#125), presa a um Emitente. Guarda só o resumo (SHA-256); o valor aparece uma vez, para quem criou.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "acesso",
+  "final",
+  "resumo",
+  "vence_em",
+  "revogada_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "acesso",
+   "fieldtype": "Link",
+   "label": "Acesso do Contador",
+   "options": "Acesso do Contador",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "final",
+   "fieldtype": "Data",
+   "label": "Final da chave",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "resumo",
+   "fieldtype": "Data",
+   "label": "Resumo da chave",
+   "unique": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "vence_em",
+   "fieldtype": "Date",
+   "label": "Vale até",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "revogada_em",
+   "fieldtype": "Datetime",
+   "label": "Revogada em",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-25 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Chave do Contador",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

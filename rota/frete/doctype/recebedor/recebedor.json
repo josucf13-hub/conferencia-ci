@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Quem confirma as entregas de um CNPJ ou CPF (#102). Só nasce do link mandado ao e-mail que está no XML da NF-e. O app lê por rota.frete.recebedor, nunca por aqui.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "documento",
+  "razao_social",
+  "pessoa",
+  "nome",
+  "situacao",
+  "aprova",
+  "decidido_por",
+  "decidido_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CNPJ ou CPF do destinatário",
+   "read_only": 1,
+   "length": 14,
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "razao_social",
+   "fieldtype": "Data",
+   "label": "Destinatário",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "read_only": 1,
+   "options": "Pessoa",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome de quem recebe",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "read_only": 1,
+   "options": "Pendente\nAtivo\nRemovido",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "aprova",
+   "fieldtype": "Check",
+   "label": "Aprova os próximos",
+   "read_only": 1,
+   "default": "0",
+   "description": "O primeiro do CNPJ. Se o CNPJ é uma Empresa do app, quem aprova é o Gestor dela."
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Decidido por",
+   "read_only": 1,
+   "options": "Pessoa"
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Recebedor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "track_changes": 1
+}

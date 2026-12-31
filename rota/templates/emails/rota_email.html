@@ -1,0 +1,51 @@
+{#- A moldura e as peças de todo e-mail do app (`rota.nucleo.correio`). Tabela e estilo na linha: Gmail e Outlook
+ignoram o resto. `frase` e `|e` escapam todo texto; nada entra aqui sem um dos dois. -#}
+{%- set T = "font-family:'Bricolage Grotesque','Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:800;" -%}
+{%- set P = "font-family:'Atkinson Hyperlegible Next','Segoe UI',Roboto,Helvetica,Arial,sans-serif;" -%}
+{%- set CORES = {"nota": [["Nota Fácil", "Caminhoneiro"], "#0F2419", "#0B6B43"], "frete": [["Fechou Frete"], "#0B6B43", "#0F2419"]} -%}
+{%- set ESTADOS = {"ok": ["#00524B", "#D2EFEC"], "aviso": ["#5E3500", "#FCEBCB"], "erro": ["#8F1D33", "#FBE0E5"], "info": ["#003A78", "#DCE8F8"]} -%}
+{%- set linhas_do_nome, faixa, acao = CORES[marca] -%}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><title>{{ assunto|e }}</title><style>
+@media (max-width:480px){.fora{padding:12px 10px 28px!important}}
+@media (prefers-color-scheme:dark){.fundo{background:#0D1A13!important}.placa{background:#15261D!important}.tinta{color:#EAF2EC!important}.suave{color:#A9BBB0!important}.bloco{background:#20352A!important}.risco{border-color:#2C4136!important}.botao-nota{background:#B4F0D2!important;color:#0D1A13!important}.botao-frete{background:#F6F1E3!important;color:#0F2419!important}{% if marca == "nota" %}.faixa{background:#1B2E24!important}{% endif %}}
+</style></head><body class="fundo" style="margin:0;padding:0;background:#F6F1E3">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">{{ previa|e }}{{ "&#847;&zwnj;&nbsp;" * 60 }}</div>
+<table role="presentation" class="fundo" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F6F1E3" style="background:#F6F1E3"><tr><td class="fora" align="center" style="padding:28px 16px 40px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;text-align:left">
+<tr><td class="faixa" bgcolor="{{ faixa }}" style="background:{{ faixa }};border-radius:28px 28px 0 0;padding:16px 28px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td valign="middle"><img src="{{ imagens }}/{{ marca }}.png" width="34" height="34" alt="" style="display:block;border:0"></td><td valign="middle" style="{{ T }}font-size:21px;line-height:23px;color:#FFFFFF;padding-left:10px">{% for linha in linhas_do_nome %}<div>{{ linha }}</div>{% endfor %}</td></tr></table></td></tr>
+<tr><td class="placa" bgcolor="#FFFDF6" style="background:#FFFDF6;border-radius:0 0 28px 28px;padding:0 0 30px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{%- for peca, a in partes %}
+{%- set topo = {"estado": 28, "titulo": 30 if loop.first else 14, "valor": 14, "texto": 12, "botao": 24}.get(peca, 20) %}
+<tr><td style="padding:{{ topo }}px 28px 0;overflow-wrap:anywhere;word-break:break-word">
+{%- if peca == "estado" %}{% set cor, fundo = ESTADOS[a[0]] -%}
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="{{ fundo }}" style="background:{{ fundo }};border-radius:14px;padding:6px 12px 6px 9px;{{ P }}font-size:15px;line-height:20px;font-weight:700;color:{{ cor }}"><img src="{{ imagens }}/{{ a[0] }}.png" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px;border:0">{{ a[1]|e }}</td></tr></table>
+{%- elif peca == "titulo" -%}
+<h1 class="tinta" style="margin:0;{{ T }}font-size:28px;line-height:33px;letter-spacing:-.3px;color:#0F2419">{{ frase(a[0]) }}</h1>
+{%- elif peca == "valor" -%}
+<p class="tinta" style="margin:0;{{ T }}font-size:46px;line-height:50px;letter-spacing:-1px;color:#0F2419;white-space:nowrap">{{ a[0]|e }}</p>
+{%- elif peca == "texto" -%}
+<p class="tinta" style="margin:0;{{ P }}font-size:17px;line-height:26px;color:#0F2419">{{ frase(a[0]) }}</p>
+{%- elif peca == "depois" -%}
+<p class="suave" style="margin:0;{{ P }}font-size:17px;line-height:26px;color:#44544B">{{ frase(a[0]) }}</p>
+{%- elif peca == "codigo" -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="bloco" align="center" bgcolor="#D5EBDD" style="background:#D5EBDD;border-radius:22px;padding:22px 8px"><span class="tinta" style="{{ T }}font-size:44px;line-height:50px;letter-spacing:7px;color:#0F2419;white-space:nowrap">{{ a[0]|e }}</span></td></tr></table>
+{%- elif peca == "dados" -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{%- for rotulo, dado in a[0] %}<tr><td class="suave risco" valign="top" style="border-top:1px solid #D9D3C0;padding:11px 12px 11px 0;white-space:nowrap;{{ P }}font-size:16px;line-height:23px;color:#44544B">{{ rotulo|e }}</td><td class="tinta risco" valign="top" align="right" style="border-top:1px solid #D9D3C0;padding:11px 0;word-break:break-word;{{ P }}font-size:16px;line-height:23px;font-weight:700;color:#0F2419">{{ dado|e }}</td></tr>{% endfor -%}
+</table>
+{%- elif peca == "anexos" -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+{%- for nome, explica in a[0] %}<tr><td class="bloco" bgcolor="#EAE5D5" style="background:#EAE5D5;border-radius:16px;padding:13px 16px"><p class="tinta" style="margin:0;{{ P }}font-size:17px;line-height:23px;font-weight:700;color:#0F2419">{{ nome|e }}</p><p class="suave" style="margin:0;{{ P }}font-size:15px;line-height:21px;color:#44544B">{{ explica|e }}</p></td></tr><tr><td height="8" style="font-size:0;line-height:8px">&nbsp;</td></tr>{% endfor -%}
+</table>
+{%- elif peca == "botao" -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="botao-{{ marca }}" align="center" bgcolor="{{ acao }}" style="background:{{ acao }};border-radius:22px"><a class="botao-{{ marca }}" href="{{ a[1]|e }}" style="display:block;border-radius:22px;padding:15px 20px;{{ T }}font-size:19px;line-height:26px;color:#FFFFFF;text-decoration:none">{{ a[0]|e }}</a></td></tr></table>
+{%- endif -%}
+</td></tr>
+{%- endfor %}
+</table></td></tr>
+<tr><td style="padding:20px 28px 0">
+{%- if rodape %}<p class="suave" style="margin:0 0 10px;{{ P }}font-size:14px;line-height:21px;color:#44544B">{{ frase(rodape) }}</p>{% endif %}
+{%- if operadora %}<p class="suave" style="margin:0;{{ P }}font-size:14px;line-height:21px;color:#44544B">{{ operadora|e }}</p>{% endif -%}
+</td></tr>
+</table></td></tr></table></body></html>

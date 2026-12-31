@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-25 22:30:00.000000",
+ "description": "O interesse de um Contratado numa Carga (#95). Uma por Carga e Contratado.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "carga",
+  "situacao",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "valor",
+  "secao_caminhao",
+  "veiculo",
+  "reboques",
+  "placas",
+  "eixos",
+  "distancia_km",
+  "junto"
+ ],
+ "fields": [
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Enviada\nEscolhida\nRecusada\nRetirada\nVencida",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Contratante",
+   "options": "Empresa",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "search_index": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor da Carga quando se candidatou (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_caminhao",
+   "fieldtype": "Section Break",
+   "label": "Caminhão"
+  },
+  {
+   "fieldname": "veiculo",
+   "fieldtype": "Link",
+   "label": "Caminhão",
+   "options": "Veiculo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reboques",
+   "fieldtype": "JSON",
+   "label": "Reboques",
+   "description": "Nomes dos Veiculos do tipo Reboque, na ordem escolhida.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "placas",
+   "fieldtype": "Data",
+   "label": "Placas",
+   "description": "Caminhão e reboques, como estavam no cadastro.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos do conjunto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Float",
+   "label": "Distância com estes eixos (km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "junto",
+   "fieldtype": "Data",
+   "label": "Frete com que divide o caminhão",
+   "permlevel": 1,
+   "read_only": 1,
+   "description": "O Frete que o candidato já levou e com que quer juntar esta Carga. Nenhum dos lados lê (#117)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Candidatura",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

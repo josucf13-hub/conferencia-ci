@@ -1,0 +1,178 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "CT-e ou MDF-e gerado pela Nota: número reservado, chave, situação no autorizador, protocolo e XML.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tipo",
+  "grupo",
+  "emitente",
+  "serie",
+  "numero",
+  "codigo",
+  "emissao",
+  "chave",
+  "situacao",
+  "cstat",
+  "motivo",
+  "protocolo",
+  "autorizado_em",
+  "envios",
+  "xml",
+  "protocolo_xml",
+  "guardado_em",
+  "sha256",
+  "guardar_ate",
+  "tentativa_em",
+  "tentativa_hash",
+  "tentativa_hash_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "CT-e\nMDF-e\nNFS-e",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "grupo",
+   "fieldtype": "Data",
+   "label": "Entrega ou UF",
+   "description": "Na Nota com várias entregas (#57): o número da entrega do CT-e ou a UF de descarga do MDF-e.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "reqd": 1
+  },
+  {
+   "fieldname": "serie",
+   "fieldtype": "Int",
+   "label": "Série",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Int",
+   "label": "Número",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Int",
+   "label": "Código numérico da chave"
+  },
+  {
+   "fieldname": "emissao",
+   "fieldtype": "Datetime",
+   "label": "Emissão"
+  },
+  {
+   "fieldname": "chave",
+   "fieldtype": "Data",
+   "label": "Chave de acesso",
+   "length": 44,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Reservado\nEnviado\nAutorizado\nRejeitado\nCancelado\nEncerrado",
+   "default": "Reservado",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cstat",
+   "fieldtype": "Data",
+   "label": "cStat"
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo"
+  },
+  {
+   "fieldname": "protocolo",
+   "fieldtype": "Data",
+   "label": "Protocolo"
+  },
+  {
+   "fieldname": "autorizado_em",
+   "fieldtype": "Datetime",
+   "label": "Autorizado em"
+  },
+  {
+   "fieldname": "envios",
+   "fieldtype": "Int",
+   "label": "Envios"
+  },
+  {
+   "fieldname": "xml",
+   "fieldtype": "Code",
+   "label": "XML assinado"
+  },
+  {
+   "fieldname": "protocolo_xml",
+   "fieldtype": "Code",
+   "label": "Protocolo de autorização (protCTe ou protMDFe)"
+  },
+  {
+   "fieldname": "guardado_em",
+   "fieldtype": "Datetime",
+   "label": "Guardado em",
+   "read_only": 1,
+   "description": "Cópia no Object Storage com bloqueio de apagar (#67)."
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256 do XML guardado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "guardar_ate",
+   "fieldtype": "Date",
+   "label": "Guardar até",
+   "read_only": 1,
+   "description": "31/12 do 6º ano depois da data; a trava legal da Nota estende."
+  },
+  {
+   "fieldname": "tentativa_em",
+   "fieldtype": "Datetime",
+   "label": "Tentativa de entrega sem sucesso",
+   "read_only": 1,
+   "description": "Informada por quem preparou a Nota: o Emitente registra o insucesso com ela."
+  },
+  {
+   "fieldname": "tentativa_hash",
+   "fieldtype": "Data",
+   "label": "Código da foto da tentativa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tentativa_hash_em",
+   "fieldtype": "Datetime",
+   "label": "Código da foto feito em",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Documento da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

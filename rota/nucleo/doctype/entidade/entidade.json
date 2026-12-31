@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "autoname": "field:nome",
+ "creation": "2026-12-23 14:00:00.000000",
+ "description": "Quem traz Caminhoneiros e Empresas: o Cliente ou uma entidade parceira abaixo dele.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nome",
+  "cnpj",
+  "entidade_pai",
+  "convite",
+  "secao_repasse",
+  "percentual_repasse",
+  "carteira_asaas",
+  "repasse_revisado",
+  "teto_da_rede",
+  "cnta",
+  "secao_termo",
+  "termo_versao",
+  "termo_aceito_em",
+  "termo_aceito_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "length": 14,
+   "description": "Só com CNPJ próprio, diferente das Entidades acima, ela recebe repasse."
+  },
+  {
+   "fieldname": "entidade_pai",
+   "fieldtype": "Link",
+   "label": "Entidade acima",
+   "options": "Entidade",
+   "description": "A rede tem até 3 níveis, contando a primeira Entidade."
+  },
+  {
+   "fieldname": "convite",
+   "fieldtype": "Data",
+   "label": "Código do link de convite",
+   "unique": 1,
+   "length": 40
+  },
+  {
+   "fieldname": "secao_repasse",
+   "fieldtype": "Section Break",
+   "label": "Repasse da assinatura (Asaas)"
+  },
+  {
+   "fieldname": "percentual_repasse",
+   "fieldtype": "Percent",
+   "label": "Percentual de repasse",
+   "description": "Parte de cada mensalidade de quem esta Entidade trouxe, pelo split do Asaas. Pode ser zero. Na cadeia da CNTA fica travado em zero até o parecer jurídico sobre a gratuidade do PAA, registrado em Parecer."
+  },
+  {
+   "fieldname": "carteira_asaas",
+   "fieldtype": "Data",
+   "label": "Asaas: walletId da subconta"
+  },
+  {
+   "default": "0",
+   "fieldname": "repasse_revisado",
+   "fieldtype": "Check",
+   "label": "Repasse conferido pela equipe",
+   "description": "Marque depois de conferir que a subconta é do CNPJ desta Entidade e que o titular é diferente dos titulares das Entidades acima. Sem isto, a parte dela sobe. Mudou o CNPJ ou a subconta: confira de novo."
+  },
+  {
+   "fieldname": "teto_da_rede",
+   "fieldtype": "Percent",
+   "label": "Teto do repasse da rede",
+   "description": "Só na primeira Entidade da rede: o máximo que os três níveis somam, pelo contrato. No app, o admin dela divide até este teto."
+  },
+  {
+   "fieldname": "cnta",
+   "fieldtype": "Check",
+   "label": "É a CNTA",
+   "default": "0",
+   "description": "Marca a raiz da cadeia da CNTA: ela e todas as Entidades abaixo dela ficam com repasse zero."
+  },
+  {
+   "fieldname": "secao_termo",
+   "fieldtype": "Section Break",
+   "label": "Termo da rede"
+  },
+  {
+   "fieldname": "termo_versao",
+   "fieldtype": "Data",
+   "label": "Versão aceita",
+   "read_only": 1
+  },
+  {
+   "fieldname": "termo_aceito_em",
+   "fieldtype": "Datetime",
+   "label": "Aceito em",
+   "read_only": 1,
+   "description": "Sem o termo, a Entidade abaixo da primeira só vale como origem: não vê membros nem indicadores, e a parte dela sobe."
+  },
+  {
+   "fieldname": "termo_aceito_por",
+   "fieldtype": "Link",
+   "options": "Pessoa",
+   "label": "Aceito por",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 01:37:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Entidade",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "search_fields": "nome"
+}

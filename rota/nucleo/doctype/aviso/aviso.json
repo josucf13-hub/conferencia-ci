@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-12-25 23:00:00.000000",
+ "description": "Um aviso para uma pessoa (#121). O texto e o e-mail não aparecem no Desk. Falhou: algum canal não entregou.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assunto",
+  "tipo",
+  "situacao",
+  "canais",
+  "falhas",
+  "pessoa",
+  "papel",
+  "no_app",
+  "lido_em",
+  "texto",
+  "texto_fora",
+  "modelo",
+  "dados",
+  "email"
+ ],
+ "fields": [
+  {
+   "fieldname": "papel",
+   "fieldtype": "Data",
+   "label": "Papel",
+   "read_only": 1,
+   "description": "De qual papel da pessoa é o aviso (#122). Vazio: aparece em todos."
+  },
+  {
+   "fieldname": "assunto",
+   "fieldtype": "Data",
+   "label": "Assunto",
+   "read_only": 1,
+   "in_list_view": 1,
+   "length": 200
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Data",
+   "label": "Tipo",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "read_only": 1,
+   "options": "Nada a enviar\nA enviar\nEnviando\nEnviado\nFalhou",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "canais",
+   "fieldtype": "Data",
+   "label": "Canais",
+   "read_only": 1
+  },
+  {
+   "fieldname": "falhas",
+   "fieldtype": "Data",
+   "label": "Canais que falharam",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "read_only": 1,
+   "options": "Pessoa",
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "no_app",
+   "fieldtype": "Check",
+   "label": "Aparece na central",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "lido_em",
+   "fieldtype": "Datetime",
+   "label": "Lido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "texto",
+   "fieldtype": "Text",
+   "label": "Texto",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "texto_fora",
+   "fieldtype": "Text",
+   "label": "Texto fora do app",
+   "read_only": 1,
+   "permlevel": 1,
+   "description": "Preenchido só quando o texto do app tem dado pessoal."
+  },
+  {
+   "fieldname": "modelo",
+   "fieldtype": "Data",
+   "label": "Modelo do e-mail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dados",
+   "fieldtype": "Small Text",
+   "label": "Dados do e-mail",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail de quem não tem conta",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Aviso",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "assunto"
+}

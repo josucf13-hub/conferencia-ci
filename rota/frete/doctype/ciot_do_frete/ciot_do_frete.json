@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 01:00:00.000000",
+ "description": "Um CIOT digitado no Frete (#97). Trocar o caminhão pede outro, e o anterior fica a encerrar.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "numero",
+  "situacao",
+  "gerado_por",
+  "documento",
+  "placas",
+  "eixos",
+  "fim_previsto",
+  "registrado_em",
+  "encerrado_em",
+  "referencia",
+  "motivo"
+ ],
+ "fields": [
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "CIOT",
+   "length": 12,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Gerando\nRegistrado\nA cancelar\nA encerrar\nEncerrado\nCancelado\nRecusado",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "gerado_por",
+   "fieldtype": "Select",
+   "label": "Quem gerou",
+   "options": "Contratante\nContratado",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem gerou",
+   "length": 14,
+   "read_only": 1
+  },
+  {
+   "fieldname": "placas",
+   "fieldtype": "Data",
+   "label": "Placas do CIOT",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos do CIOT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fim_previsto",
+   "fieldtype": "Date",
+   "label": "Data de fim informada no CIOT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "registrado_em",
+   "fieldtype": "Datetime",
+   "label": "Registrado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "encerrado_em",
+   "fieldtype": "Datetime",
+   "label": "Encerrado ou cancelado em",
+   "description": "Quando quem gerou marcou que cancelou ou encerrou no parceiro.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "referencia",
+   "fieldtype": "Data",
+   "label": "Referência no Emissor",
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1,
+   "description": "Só no CIOT gerado pelo app (#113)."
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "Resposta da ANTT",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "CIOT do Frete",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "autoname": "format:ESTADIA-{#####}",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "O valor da Estadia por tonelada e hora (Lei 11.442/2007, art. 11), com vigência e fonte (#105). A ANTT atualiza todo ano. Vale a linha do dia em que o caminhão chegou.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vigencia_inicio",
+  "valor_tonelada_hora",
+  "carencia_horas",
+  "desconto_horas",
+  "fonte"
+ ],
+ "fields": [
+  {
+   "fieldname": "vigencia_inicio",
+   "fieldtype": "Date",
+   "label": "Em vigor desde",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valor_tonelada_hora",
+   "fieldtype": "Currency",
+   "label": "Valor por tonelada e hora (R$)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carencia_horas",
+   "fieldtype": "Float",
+   "label": "Horas livres",
+   "default": "5",
+   "precision": "2",
+   "in_list_view": 1,
+   "description": "Até aqui não há Estadia. São 5 horas (Lei 11.442/2007, art. 11, § 5º)."
+  },
+  {
+   "fieldname": "desconto_horas",
+   "fieldtype": "Float",
+   "label": "Horas que se descontam",
+   "default": "5",
+   "precision": "2",
+   "in_list_view": 1,
+   "description": "Quando passa das horas livres, quantas saem da conta. Com 0, conta desde a chegada (a outra leitura do art. 11, § 8º). Mude só com o parecer do jurídico."
+  },
+  {
+   "fieldname": "fonte",
+   "fieldtype": "Small Text",
+   "label": "Fonte (ato e publicação)",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Valor da Estadia",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "vigencia_inicio",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

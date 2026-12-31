@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-24 18:00:00.000000",
+ "description": "Problema que a equipe precisa ver antes do caminhoneiro (#73): fronteira fora do ar, taxa de rejeição alta, emissão diária da homologação ou cópia da trilha do Marco Civil. Um aviso ao abrir e outro ao resolver.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "alvo",
+  "motivo",
+  "aberto_em",
+  "resolvido_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "alvo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "O que",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Motivo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aberto_em",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Aberto em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolvido_em",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Resolvido em",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-24 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Alerta",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

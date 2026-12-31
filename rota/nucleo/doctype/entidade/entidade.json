@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "autoname": "field:nome",
+ "creation": "2026-12-23 14:00:00.000000",
+ "description": "Quem traz Caminhoneiros e Empresas: o Cliente ou uma entidade parceira abaixo dele.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nome",
+  "entidade_pai",
+  "convite",
+  "secao_repasse",
+  "percentual_repasse",
+  "carteira_asaas",
+  "cnta"
+ ],
+ "fields": [
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "entidade_pai",
+   "fieldtype": "Link",
+   "label": "Entidade acima",
+   "options": "Entidade"
+  },
+  {
+   "fieldname": "convite",
+   "fieldtype": "Data",
+   "label": "Código do link de convite",
+   "unique": 1,
+   "length": 40
+  },
+  {
+   "fieldname": "secao_repasse",
+   "fieldtype": "Section Break",
+   "label": "Repasse da assinatura (Asaas)"
+  },
+  {
+   "fieldname": "percentual_repasse",
+   "fieldtype": "Percent",
+   "label": "Percentual de repasse",
+   "description": "Parte de cada mensalidade de quem esta Entidade trouxe, pelo split do Asaas. Pode ser zero. Na cadeia da CNTA fica travado em zero até o parecer jurídico sobre a gratuidade do PAA."
+  },
+  {
+   "fieldname": "carteira_asaas",
+   "fieldtype": "Data",
+   "label": "Asaas: walletId da subconta"
+  },
+  {
+   "fieldname": "cnta",
+   "fieldtype": "Check",
+   "label": "É a CNTA",
+   "default": "0",
+   "description": "Marca a raiz da cadeia da CNTA: ela e todas as Entidades abaixo dela ficam com repasse zero."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Entidade",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "search_fields": "nome"
+}

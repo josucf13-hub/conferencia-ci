@@ -1,0 +1,44 @@
+"""Período e cobranças da Assinatura: o que está aberto, pago, e até quando o plano vale."""
+
+import frappe
+from frappe.utils import add_days, add_months, flt, getdate
+
+from rota.nucleo import adaptadores
+
+ABERTAS = ("Pendente", "Vencida")
+PAGAS = ("Paga", "Devolução pedida", "Devolvida")
+
+
+def ligada(config=None):
+	config = config or frappe.get_cached_doc(adaptadores.CONFIG)
+	return bool(config.cobranca_ativa and flt(config.plano_preco_veiculo) and flt(config.plano_preco_fixo))
+
+
+def fim_do_pago(a):
+	"""Último dia coberto pelas cobranças pagas (sem devolução) da assinatura, ou None."""
+	ultimo = max((inicio_do_periodo(c) for c in a.cobrancas if c.situacao == "Paga" and c.assinatura), default=None)
+	return ultimo and add_days(add_months(ultimo, 12 if a.ciclo == "Anual" else 1), -1)
+
+
+def inicio_do_periodo(c):
+	"""Primeiro dia coberto pela cobrança: o vencimento, ou o dia do pagamento se ela recomeçou o plano."""
+	return getdate(c.inicio or c.vencimento)
+
+
+def da_assinatura(c, a):
+	return c.assinatura and c.assinatura == a.asaas_assinatura
+
+
+def gravar_cobranca(a, cobranca):
+	"""Inclui ou atualiza a linha da cobrança. Evento fora de ordem não desfaz pagamento nem devolução."""
+	linha = next((c for c in a.cobrancas if c.cobranca == cobranca["id"]), None) or a.append(
+		"cobrancas", {"cobranca": cobranca["id"]}
+	)
+	antes, nova = linha.situacao, cobranca["situacao"]
+	if (antes in PAGAS and nova in ABERTAS) or (antes == "Devolvida" and nova != "Devolvida"):
+		nova = antes
+	linha.update({"vencimento": cobranca["vencimento"], "valor": cobranca["valor"], "situacao": nova})
+	linha.link = cobranca.get("link") or linha.link
+	linha.forma = cobranca.get("forma") or linha.forma
+	linha.assinatura = cobranca.get("assinatura") or linha.assinatura
+	return antes, nova

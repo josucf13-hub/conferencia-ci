@@ -1,0 +1,14 @@
+{
+  "name": "Nota Fácil Caminhoneiro",
+  "short_name": "Nota Fácil Caminhoneiro",
+  "lang": "pt-BR",
+  "start_url": "/emissor/",
+  "scope": "/emissor/",
+  "display": "standalone",
+  "background_color": "#F6F1E3",
+  "theme_color": "#0F2419",
+  "icons": [
+    { "src": "/emissor/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/emissor/fechou-nota.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

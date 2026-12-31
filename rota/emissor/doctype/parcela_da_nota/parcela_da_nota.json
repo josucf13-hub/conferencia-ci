@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 02:00:00.000000",
+ "description": "As parcelas do frete a prazo: infPrazo do MDF-e e as parcelas do CIOT (#55, #89). O prazo não passa de 30 dias úteis (Lei 13.703/2018, art. 7º, § 12).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vencimento",
+  "valor"
+ ],
+ "fields": [
+  {
+   "fieldname": "vencimento",
+   "fieldtype": "Date",
+   "label": "Vencimento",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-25 02:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Parcela da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

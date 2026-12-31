@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Só aceita inclusão. Cada evento leva o hash do anterior (issue #38).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "momento",
+  "acao",
+  "pessoa",
+  "usuario",
+  "papel",
+  "ip",
+  "cpf",
+  "aparelho",
+  "referencia_tipo",
+  "referencia_nome",
+  "mudanca",
+  "dados",
+  "dados_hash",
+  "hash_anterior",
+  "hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "momento",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Hora do servidor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acao",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Ação",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Pessoa (código)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usuario",
+   "fieldtype": "Data",
+   "label": "Quem",
+   "read_only": 1,
+   "is_virtual": 1,
+   "description": "Os cinco campos vêm do Dados do Evento e ficam vazios depois do prazo."
+  },
+  {
+   "fieldname": "papel",
+   "fieldtype": "Small Text",
+   "label": "Papel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ip",
+   "fieldtype": "Data",
+   "label": "IP",
+   "read_only": 1,
+   "is_virtual": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "read_only": 1,
+   "is_virtual": 1
+  },
+  {
+   "fieldname": "aparelho",
+   "fieldtype": "Small Text",
+   "label": "Aparelho",
+   "read_only": 1,
+   "is_virtual": 1
+  },
+  {
+   "fieldname": "referencia_tipo",
+   "fieldtype": "Link",
+   "label": "Tipo do documento",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "referencia_nome",
+   "fieldtype": "Dynamic Link",
+   "label": "Documento",
+   "options": "referencia_tipo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mudanca",
+   "fieldtype": "Code",
+   "label": "O que mudou",
+   "options": "JSON",
+   "read_only": 1,
+   "is_virtual": 1
+  },
+  {
+   "fieldname": "dados",
+   "fieldtype": "Link",
+   "label": "Dados da pessoa",
+   "options": "Dados do Evento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "dados_hash",
+   "fieldtype": "Data",
+   "label": "Resumo dos dados (com sal)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hash_anterior",
+   "fieldtype": "Data",
+   "label": "Hash anterior",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "hash",
+   "fieldtype": "Data",
+   "label": "Hash",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-25 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Evento de Auditoria",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

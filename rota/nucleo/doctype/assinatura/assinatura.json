@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cnpj",
+  "emitente",
+  "situacao",
+  "teste_ate",
+  "emite_ate",
+  "pausada_em",
+  "coluna_assinatura",
+  "ciclo",
+  "valor",
+  "assinada_em",
+  "cancelada_em",
+  "reassinatura",
+  "alerta_uso_em",
+  "aviso",
+  "secao_asaas",
+  "asaas_cliente",
+  "asaas_assinatura",
+  "nfse_configurada",
+  "cobrancas",
+  "repasse"
+ ],
+ "fields": [
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Em teste\nAssinada\nCancelada",
+   "default": "Em teste",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "teste_ate",
+   "fieldtype": "Date",
+   "label": "Teste grátis até",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "emite_ate",
+   "fieldtype": "Date",
+   "label": "Emite até (período já pago)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pausada_em",
+   "fieldtype": "Date",
+   "label": "Pausada por atraso em (sem mensalidade nova)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_assinatura",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "ciclo",
+   "fieldtype": "Select",
+   "label": "Ciclo",
+   "options": "\nMensal\nAnual",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor por ciclo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assinada_em",
+   "fieldtype": "Datetime",
+   "label": "Assinada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancelada_em",
+   "fieldtype": "Datetime",
+   "label": "Cancelamento pedido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reassinatura",
+   "fieldtype": "Check",
+   "label": "Reassinatura (o CNPJ já teve plano: sem devolução automática)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alerta_uso_em",
+   "fieldtype": "Date",
+   "label": "Último alerta de uso acima do normal",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aviso",
+   "fieldtype": "Data",
+   "label": "Último aviso enviado",
+   "read_only": 1,
+   "description": "Teste acabando ou pagamento atrasado: o mesmo aviso não sai duas vezes."
+  },
+  {
+   "fieldname": "secao_asaas",
+   "fieldtype": "Section Break",
+   "label": "Asaas"
+  },
+  {
+   "fieldname": "asaas_cliente",
+   "fieldtype": "Data",
+   "label": "Cliente no Asaas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "asaas_assinatura",
+   "fieldtype": "Data",
+   "label": "Assinatura no Asaas",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "nfse_configurada",
+   "fieldtype": "Check",
+   "label": "NFS-e configurada no Asaas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cobrancas",
+   "fieldtype": "Table",
+   "label": "Cobranças",
+   "options": "Cobranca da Assinatura",
+   "read_only": 1
+  },
+  {
+   "fieldname": "repasse",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "Repasse (split) enviado ao Asaas",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Assinatura",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "in_create": 1,
+ "title_field": "cnpj",
+ "search_fields": "cnpj",
+ "description": "Plano pago de quem emite com A1 (caminhoneiro com CNPJ e Empresa), um por CNPJ (#90, ADR 0008). O autônomo não tem Assinatura."
+}

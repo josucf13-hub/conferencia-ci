@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "autoname": "field:nome",
+ "creation": "2026-12-23 23:00:00.000000",
+ "description": "Bucket da guarda legal no modo Simulado: o arquivo fica aqui e não sai para a rede. Só aceita inclusão.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nome",
+  "sha256",
+  "tamanho",
+  "metadados",
+  "conteudo"
+ ],
+ "fields": [
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tamanho",
+   "fieldtype": "Int",
+   "label": "Tamanho (bytes)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "metadados",
+   "fieldtype": "Small Text",
+   "label": "Metadados",
+   "read_only": 1
+  },
+  {
+   "fieldname": "conteudo",
+   "fieldtype": "Long Text",
+   "label": "Conteúdo (base64)",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-24 01:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Arquivo Guardado Simulado",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

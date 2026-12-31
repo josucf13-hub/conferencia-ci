@@ -1,0 +1,43 @@
+{
+  "name": "bom-trecho",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.19",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-document-picker": "~58.0.5",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-speech": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "~19.3.0",
+    "fake-indexeddb": "^6.2.9",
+    "jest": "^30.5.2",
+    "jest-expo": "^58.0.18",
+    "pngjs": "^7.0.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "test": "jest",
+    "build:web": "expo export --platform web --output-dir ../rota/public/emissor",
+    "e2e": "playwright test --project chromium && playwright test --project webkit"
+  },
+  "private": true
+}

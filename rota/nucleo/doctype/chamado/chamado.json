@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Chamado aberto pelo app no Helpdesk do ERP. Aqui fica só quem abriu e o número do ticket; o texto e as respostas ficam no Helpdesk.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pessoa",
+  "ticket",
+  "assunto",
+  "tipo",
+  "prazo"
+ ],
+ "fields": [
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "reqd": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ticket",
+   "fieldtype": "Data",
+   "label": "Ticket no Helpdesk",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "assunto",
+   "fieldtype": "Data",
+   "label": "Assunto",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "Suporte\nTitular de dados",
+   "default": "Suporte",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "prazo",
+   "fieldtype": "Date",
+   "label": "Prazo de resposta",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Pedido do titular de dados: 15 dias da data do pedido (LGPD, art. 19, II)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Chamado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "in_create": 1
+}

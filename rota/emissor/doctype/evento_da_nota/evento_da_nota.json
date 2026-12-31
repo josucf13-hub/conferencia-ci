@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:00:00.000000",
+ "description": "Evento registrado no autorizador de um documento da Nota (#60): cancelamento, encerramento, inclusão de condutor ou carta de correção, com o XML assinado e o protocolo.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "chave",
+  "tipo_evento",
+  "descricao",
+  "sequencia",
+  "cstat",
+  "motivo",
+  "protocolo",
+  "registrado_em",
+  "cod_mun",
+  "xml",
+  "retorno",
+  "guardado_em",
+  "sha256",
+  "guardar_ate"
+ ],
+ "fields": [
+  {
+   "fieldname": "chave",
+   "fieldtype": "Data",
+   "label": "Chave do documento",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tipo_evento",
+   "fieldtype": "Data",
+   "label": "Tipo do evento (tpEvento)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Data",
+   "label": "Ação",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sequencia",
+   "fieldtype": "Int",
+   "label": "Sequência (nSeqEvento)"
+  },
+  {
+   "fieldname": "cstat",
+   "fieldtype": "Data",
+   "label": "cStat",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo"
+  },
+  {
+   "fieldname": "protocolo",
+   "fieldtype": "Data",
+   "label": "Protocolo do evento"
+  },
+  {
+   "fieldname": "registrado_em",
+   "fieldtype": "Datetime",
+   "label": "Registrado em"
+  },
+  {
+   "fieldname": "cod_mun",
+   "fieldtype": "Data",
+   "label": "Município do encerramento (IBGE)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "xml",
+   "fieldtype": "Code",
+   "label": "XML assinado"
+  },
+  {
+   "fieldname": "retorno",
+   "fieldtype": "Code",
+   "label": "Retorno do autorizador (retEvento)"
+  },
+  {
+   "fieldname": "guardado_em",
+   "fieldtype": "Datetime",
+   "label": "Guardado em",
+   "read_only": 1,
+   "description": "Cópia no Object Storage com bloqueio de apagar (#67)."
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256 do XML guardado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "guardar_ate",
+   "fieldtype": "Date",
+   "label": "Guardar até",
+   "read_only": 1,
+   "description": "31/12 do 6º ano depois da data; a trava legal da Nota estende."
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Evento da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

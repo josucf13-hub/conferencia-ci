@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "prompt",
+ "creation": "2026-12-25 23:40:00.000000",
+ "description": "Um ponto por CEP, tirado dos endereços do Censo 2022 (CNEFE, IBGE) pelo Ipea. O nome é o CEP. A versão e a licença estão em Fonte dos Pontos. Carregada em lote por rota.frete.ponto.carregar; não se cria nem se altera à mão.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "latitude",
+  "longitude",
+  "raio_m",
+  "enderecos",
+  "municipio",
+  "uf",
+  "cod_mun"
+ ],
+ "fields": [
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "read_only": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "read_only": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "raio_m",
+   "fieldtype": "Int",
+   "label": "Tamanho da área (m)",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Cerca de 95 em cada 100 endereços do CEP ficam até essa distância do ponto."
+  },
+  {
+   "fieldname": "enderecos",
+   "fieldtype": "Int",
+   "label": "Endereços",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "municipio",
+   "fieldtype": "Data",
+   "label": "Município",
+   "read_only": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Data",
+   "label": "UF",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Ponto do CEP",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

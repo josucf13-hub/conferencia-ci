@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-27 01:37:00.000000",
+ "description": "Ocorrência que ninguém resolve nem encerra há muito tempo (#127). As partes foram avisadas e respondem no app; sem resposta até a data, uma pessoa da equipe pode encerrar.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ocorrencia",
+  "frete",
+  "coluna_datas",
+  "desde",
+  "decidir_ate",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "ocorrencia",
+   "fieldtype": "Link",
+   "label": "Ocorrência",
+   "options": "Ocorrencia",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_datas",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "desde",
+   "fieldtype": "Datetime",
+   "label": "Sem movimento desde",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "As partes respondem até",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Depois desta data, a equipe pode encerrar. Nada se encerra sozinho."
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Encerramento",
+   "description": "Encerrar aqui não diz quem tem razão e não muda valor, pagamento nem Reputação. Qualquer parte pode reabrir no app."
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aberta\nRespondida\nSem solução registrada",
+   "default": "Aberta",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Respondida: uma parte agiu no app, e a contagem recomeçou. A equipe só escolhe Sem solução registrada."
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "O que a equipe conferiu",
+   "description": "As duas partes leem este texto na Ocorrência. Não diga quem tem razão."
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Saiu da fila em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem encerrou",
+   "options": "User",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 01:37:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Ocorrencia sem Movimento",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,454 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Fato registrado com prova durante uma Viagem (#109). Só se lê aqui: quem abre, escolhe o caminho e encerra são os dois lados, no app.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "carga",
+  "viagem",
+  "parada",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "coluna_fato",
+  "tipo",
+  "lado",
+  "aberta_por",
+  "hora",
+  "situacao",
+  "secao_descricao",
+  "descricao",
+  "boletim",
+  "coluna_foto",
+  "foto",
+  "foto_hash",
+  "secao_interrupcao",
+  "interrompeu",
+  "retomada_em",
+  "coluna_caminho",
+  "caminho",
+  "decidida_em",
+  "secao_conta",
+  "conta",
+  "ate_onde",
+  "km",
+  "coluna_conta",
+  "valor_do_trecho",
+  "piso_do_trecho",
+  "valor_devido",
+  "secao_acordo",
+  "acordo",
+  "valor_do_acordo",
+  "coluna_acordo",
+  "proposto_por",
+  "acordado_em",
+  "secao_fim",
+  "resolucao",
+  "coluna_fim",
+  "encerrada_em",
+  "sem_solucao",
+  "secao_registro",
+  "recebido_em",
+  "offline",
+  "motivos",
+  "id_local",
+  "coluna_posicao",
+  "latitude",
+  "longitude",
+  "precisao_m",
+  "relogios"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Parada",
+   "read_only": 1,
+   "description": "O nome da Parada da Carga, quando o fato foi numa Parada."
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "coluna_fato",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "Avaria\nFalta\nRecusa\nAcidente\nRoubo ou furto\nPane\nAtraso\nOutro",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lado",
+   "fieldtype": "Select",
+   "label": "Quem abriu",
+   "options": "Contratado\nContratante",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "aberta_por",
+   "fieldtype": "Link",
+   "label": "Pessoa que abriu",
+   "options": "Pessoa",
+   "read_only": 1,
+   "permlevel": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "hora",
+   "fieldtype": "Datetime",
+   "label": "Hora do fato",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aberta\nEncerrada",
+   "read_only": 1,
+   "default": "Aberta",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "secao_descricao",
+   "fieldtype": "Section Break",
+   "label": "O que aconteceu"
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Small Text",
+   "label": "Descrição",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "boletim",
+   "fieldtype": "Data",
+   "label": "Número do boletim de ocorrência",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_foto",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach",
+   "label": "Foto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "foto_hash",
+   "fieldtype": "Data",
+   "label": "SHA-256 da foto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_interrupcao",
+   "fieldtype": "Section Break",
+   "label": "Viagem interrompida"
+  },
+  {
+   "fieldname": "interrompeu",
+   "fieldtype": "Check",
+   "label": "Parou a Viagem",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retomada_em",
+   "fieldtype": "Datetime",
+   "label": "A Viagem seguiu em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_caminho",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "caminho",
+   "fieldtype": "Select",
+   "label": "O que a Empresa escolheu",
+   "options": "\nConclusão parcial\nCancelamento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidida_em",
+   "fieldtype": "Datetime",
+   "label": "Escolhido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_conta",
+   "fieldtype": "Section Break",
+   "label": "Trecho feito",
+   "description": "Só na conclusão parcial. No cancelamento, a conta fica no Cancelamento do Frete."
+  },
+  {
+   "fieldname": "conta",
+   "fieldtype": "Select",
+   "label": "Conta do trecho",
+   "options": "\nA fazer\nFeita\nSem local",
+   "read_only": 1,
+   "description": "Sem local: o app não sabe até onde o caminhão foi, e os dois lados combinam o valor.",
+   "search_index": 1
+  },
+  {
+   "fieldname": "ate_onde",
+   "fieldtype": "Data",
+   "label": "Contado até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "km",
+   "fieldtype": "Float",
+   "label": "Trecho feito (km)",
+   "read_only": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "coluna_conta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valor_do_trecho",
+   "fieldtype": "Currency",
+   "label": "Trecho por km (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "piso_do_trecho",
+   "fieldtype": "Currency",
+   "label": "Piso da ANTT dos km rodados (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor_devido",
+   "fieldtype": "Currency",
+   "label": "Valor devido (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_acordo",
+   "fieldtype": "Section Break",
+   "label": "Acordo por avaria ou falta",
+   "description": "Valor a acertar entre as partes, por fora. Nunca se desconta do frete."
+  },
+  {
+   "fieldname": "acordo",
+   "fieldtype": "Select",
+   "label": "Acordo",
+   "options": "\nProposto\nAcordado\nRecusado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor_do_acordo",
+   "fieldtype": "Currency",
+   "label": "Valor (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_acordo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "proposto_por",
+   "fieldtype": "Select",
+   "label": "Quem propôs",
+   "options": "\nContratado\nContratante",
+   "read_only": 1
+  },
+  {
+   "fieldname": "acordado_em",
+   "fieldtype": "Datetime",
+   "label": "Acordado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_fim",
+   "fieldtype": "Section Break",
+   "label": "Fim"
+  },
+  {
+   "fieldname": "resolucao",
+   "fieldtype": "Small Text",
+   "label": "Resolução",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_fim",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "encerrada_em",
+   "fieldtype": "Datetime",
+   "label": "Encerrada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sem_solucao",
+   "fieldtype": "Check",
+   "label": "Encerrada pela equipe, sem solução registrada",
+   "default": "0",
+   "read_only": 1,
+   "description": "Não diz quem tem razão. Qualquer parte pode reabrir no app."
+  },
+  {
+   "fieldname": "secao_registro",
+   "fieldtype": "Section Break",
+   "label": "Registro"
+  },
+  {
+   "fieldname": "recebido_em",
+   "fieldtype": "Datetime",
+   "label": "Recebido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "offline",
+   "fieldtype": "Check",
+   "label": "Feito sem sinal",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "motivos",
+   "fieldtype": "Small Text",
+   "label": "Atenção neste registro",
+   "read_only": 1
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "label": "Id no aparelho",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_posicao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "read_only": 1,
+   "permlevel": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "read_only": 1,
+   "permlevel": 1,
+   "precision": "6"
+  },
+  {
+   "fieldname": "precisao_m",
+   "fieldtype": "Float",
+   "label": "Precisão (m)",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "relogios",
+   "fieldtype": "JSON",
+   "label": "Relógios do aparelho",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 01:37:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Ocorrencia",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "hora",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

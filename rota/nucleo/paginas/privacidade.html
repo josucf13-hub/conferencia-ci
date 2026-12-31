@@ -1,0 +1,53 @@
+{% if not texto %}
+<p class="rascunho">Rascunho: o texto jurídico definitivo ainda não foi publicado. O que está abaixo descreve o que o app faz hoje.</p>
+{% endif %}
+{% if texto %}
+{{ texto }}
+{% else %}
+<h2>Quem usa os dados</h2>
+<p>A empresa que opera o app está identificada acima. Para falar sobre os seus dados, escreva para
+{% if dpo_email %}{{ dpo_nome | e }} (Encarregado), <a href="mailto:{{ dpo_email | e }}">{{ dpo_email | e }}</a>{% else %}o canal de atendimento do app (tela Ajuda e chamados){% endif %}.</p>
+
+<h2>Que dados o app guarda</h2>
+<ul>
+<li>Cadastro: CPF, e-mail, nome, celular, RNTRC, CNH, veículos, apólice de seguro e a conta ou chave PIX em que você recebe.</li>
+<li>Documentos fiscais que você emite: CT-e, MDF-e e NFS-e, com XML, PDF e protocolo. O certificado digital A1, quando você o envia, fica cifrado.</li>
+<li>Fotos que você escolhe enviar: da DANFE, da chegada e da saída na coleta e na entrega, de Ocorrências e de despesas da viagem.</li>
+<li>Plano e cobranças: situação da assinatura e valores. O número do cartão não passa pelo app.</li>
+<li>Avisos e chamados de suporte.</li>
+<li>Segurança: ação feita, data, hora, endereço IP e aparelho. Esse histórico não se altera.</li>
+<li>Aparelho: uma chave criada no aparelho para assinar a emissão e, no app de fretes, o endereço de notificação do celular.</li>
+<li>Se você é Empresa: nome, CPF, celular e e-mail dos motoristas que cadastra e, na entrega, nome e CPF de quem recebe.</li>
+</ul>
+
+<h2>Localização (só no app de fretes)</h2>
+<ul>
+<li>O app Nota Fácil Caminhoneiro não pede nem usa a localização.</li>
+<li>No app de fretes, a posição é lida quando você registra Cheguei ou Saída em uma parada e quando abre uma Ocorrência.</li>
+<li>Se você escolher compartilhar a localização no trajeto, o app envia um ponto a cada 15 minutos ou 5 km, entre o Liberado da primeira coleta e o Cheguei da última entrega, mesmo com a tela apagada. O celular mostra um aviso fixo enquanto isso. O app não pede a permissão "o tempo todo".</li>
+<li>Só a Empresa que contratou o Frete e a Transportadora dele, se houver, veem a última posição, e cada consulta fica registrada para você ver no app.</li>
+<li>Os pontos são apagados 30 dias depois da entrega, ou quando terminar uma Ocorrência ou processo que dependa deles.</li>
+<li>Sem compartilhar, o app funciona igual. Ele não avisa a Empresa da sua escolha, mas ela pode perceber que a posição não aparece.</li>
+</ul>
+
+<h2>Com quem os dados são compartilhados</h2>
+<ul>
+<li>Autoridades fiscais e de transporte (SEFAZ, SVRS, Emissor Nacional, ANTT), para emitir e transmitir os documentos que você pede.</li>
+<li>Asaas, que cobra o plano.</li>
+<li>Google e Apple, que entregam as notificações do celular (endereço do aparelho, título e texto sem dado pessoal), só no app de fretes.</li>
+<li>Google, só no Android: a foto da DANFE é lida no próprio celular pelo ML Kit. A foto e o texto lido não vão ao Google. O ML Kit envia a ele dados técnicos do aparelho e de uso da leitura.</li>
+<li>Prestadores que hospedam o sistema, guardam arquivos, enviam e-mail e atendem os chamados, que agem em nome da operadora.</li>
+<li>A outra parte do Frete, no que o Frete exige: a Empresa vê os dados do Caminhoneiro que contratou e o contrário.</li>
+<li>Os dados não são usados para propaganda e não são vendidos.</li>
+</ul>
+
+<h2>Por quanto tempo</h2>
+<ul>
+<li>Documentos fiscais e o histórico de segurança: pelo prazo que a lei manda (os XML até 31/12 do 6º ano depois da emissão; registros de acesso por no mínimo 6 meses).</li>
+<li>Avisos: 90 dias. Endereço de notificação do celular: enquanto a sessão do app durar ou até 90 dias sem abrir o app.</li>
+<li>O resto fica até você excluir a conta.</li>
+</ul>
+
+<h2>Seus direitos</h2>
+<p>Você pode pedir acesso, correção e eliminação dos dados. Para excluir a conta, veja <a href="/excluir-conta">Excluir a conta</a>. O prazo de resposta dos outros pedidos é de 15 dias.</p>
+{% endif %}

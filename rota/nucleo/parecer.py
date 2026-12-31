@@ -1,0 +1,34 @@
+"""Função que nasce desligada à espera de um parecer (#127): em Produção, só funciona com o Parecer registrado no Desk.
+
+São duas conferências. Ao salvar, a Configuração e os Parâmetros do Frete recusam a chave e dizem o que falta. Ao usar, quem lê a
+chave pergunta a `falta` também: a que entrou no banco sem passar pelo formulário (`frappe.db.set_value`, SQL) não abre nada.
+No Simulado e na Homologação, tudo liga livre.
+"""
+
+import frappe
+from frappe import _
+
+from rota.nucleo import adaptadores
+
+DOCTYPE = "Parecer"
+# As opções de `Parecer.funcao`.
+CARGA_DIVIDIDA, PRIORIDADE, VARIOS_PAPEIS = "Carga dividida", "Janela de prioridade", "Vários papéis"
+CADEIA_DA_CNTA, TERMO_DA_REDE = "Repasse na cadeia da CNTA", "Termo da rede"
+
+
+def registrado(funcao):
+	return bool(frappe.db.exists(DOCTYPE, {"funcao": funcao}))
+
+
+def falta(funcao, ambiente=None):
+	"""`ambiente`: o que se quer ligar; sem ele, o de agora."""
+	return (ambiente or adaptadores.ambiente()) == "Produção" and not registrado(funcao)
+
+
+def exigir(funcao):
+	if falta(funcao):
+		frappe.throw(o_que_falta(funcao), title=_("Falta o parecer"))
+
+
+def o_que_falta(funcao):
+	return _("{0}: em Produção, só com o parecer registrado. Desligue a função ou registre em Parecer, no Desk, quem deu, a data e o arquivo.").format(_(funcao))

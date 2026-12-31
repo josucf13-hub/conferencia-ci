@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Cada empresa que contrata a mesma viagem (#117): infContratante e infPag do MDF-e. O valor soma o frete e o pedágio das entregas dela.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "documento",
+  "nome",
+  "ind_ie_toma",
+  "forma",
+  "valor",
+  "adiantamento",
+  "prazo",
+  "vencimento"
+ ],
+ "fields": [
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ind_ie_toma",
+   "fieldtype": "Data",
+   "label": "Indicador de IE no CT-e"
+  },
+  {
+   "fieldname": "forma",
+   "fieldtype": "Data",
+   "label": "Forma de pagamento",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor a pagar",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "adiantamento",
+   "fieldtype": "Currency",
+   "label": "Adiantamento"
+  },
+  {
+   "fieldname": "prazo",
+   "fieldtype": "Int",
+   "label": "Prazo (dias úteis)"
+  },
+  {
+   "fieldname": "vencimento",
+   "fieldtype": "Date",
+   "label": "Vencimento",
+   "read_only": 1,
+   "description": "O prazo contado da emissão do MDF-e. Vazio é à vista."
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Contratante da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "evento_id",
+  "tipo",
+  "cobranca",
+  "assinatura"
+ ],
+ "fields": [
+  {
+   "fieldname": "evento_id",
+   "fieldtype": "Data",
+   "label": "Evento",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Data",
+   "label": "Tipo",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cobranca",
+   "fieldtype": "Data",
+   "label": "Cobrança no Asaas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assinatura",
+   "fieldtype": "Data",
+   "label": "Assinatura no Asaas",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Evento Asaas",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:evento_id",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "in_create": 1,
+ "description": "Cada webhook do Asaas aceito, pela chave do evento: o mesmo evento entregue de novo não é processado outra vez."
+}

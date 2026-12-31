@@ -1,0 +1,12 @@
+[pre_model_sync]
+
+[post_model_sync]
+rota.nucleo.patches.apolice_da_empresa
+rota.nucleo.patches.limite_de_envio_padrao
+rota.nucleo.patches.nome_curto_do_aparelho
+rota.nucleo.patches.nome_nota_facil_caminhoneiro
+rota.emissor.patches.motivo_da_nota
+rota.nucleo.patches.caminho_com_o_nome_da_lei
+rota.emissor.patches.mdfes_da_transportadora
+rota.nucleo.patches.numero_do_brasil
+rota.emissor.patches.ambiente_da_nota

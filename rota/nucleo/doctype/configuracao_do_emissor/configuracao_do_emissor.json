@@ -1,0 +1,732 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Ambiente, chaves das integrações, certificados da plataforma e da CNTA, endereços e textos. O que falta entra aqui, sem mudar código.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "secao_ambiente",
+  "ambiente",
+  "emails_de_verdade",
+  "cnpjs_de_verdade",
+  "coluna_ambiente",
+  "pendencias_html",
+  "secao_chaves",
+  "paa_ativo",
+  "whatsapp_ativo",
+  "ciot_ativo",
+  "busca_mdfe_ativa",
+  "coluna_chaves",
+  "api_parceiros_ativa",
+  "cobranca_ativa",
+  "link_certificadora_ativo",
+  "link_certificadora_url",
+  "link_certificadora_instrucao",
+  "secao_simulador",
+  "respostas_simulador",
+  "secao_plataforma",
+  "plataforma_a1_titular",
+  "coluna_plataforma",
+  "plataforma_a1_cnpj",
+  "plataforma_a1_validade",
+  "secao_cnta",
+  "cnta_razao_social",
+  "cnta_cnpj",
+  "svrs_grupo_icms",
+  "coluna_cnta",
+  "cnta_a1_titular",
+  "cnta_a1_cnpj",
+  "cnta_a1_validade",
+  "secao_so_cpf",
+  "nfse_ecpf_ativa",
+  "nfse_procuracao_ativa",
+  "termo_procuracao_revisto",
+  "coluna_so_cpf",
+  "operadora_cnpj",
+  "operadora_a1_titular",
+  "operadora_a1_cnpj",
+  "operadora_a1_validade",
+  "secao_servicos",
+  "calculadora_url",
+  "ciot_gerador_url",
+  "coluna_servicos",
+  "emissor_nacional_url_homologacao",
+  "emissor_nacional_url_producao",
+  "emissor_nacional_parametros_url_homologacao",
+  "emissor_nacional_parametros_url_producao",
+  "paa_url_homologacao",
+  "paa_url_producao",
+  "ciot_antt_url_homologacao",
+  "ciot_antt_url_producao",
+  "secao_icp",
+  "raizes_icp_brasil",
+  "secao_oci",
+  "oci_regiao",
+  "vault_chave_ocid",
+  "vault_endpoint_cripto",
+  "coluna_oci",
+  "storage_namespace",
+  "storage_bucket",
+  "trilha_bucket",
+  "ocr_fila_ocid",
+  "ocr_fila_endpoint",
+  "ocr_bucket",
+  "secao_helpdesk",
+  "helpdesk_url",
+  "coluna_helpdesk",
+  "helpdesk_chave_api",
+  "helpdesk_segredo_api",
+  "secao_whatsapp",
+  "whatsapp_numero_id",
+  "whatsapp_token",
+  "whatsapp_idioma",
+  "coluna_whatsapp",
+  "whatsapp_modelo_codigo",
+  "whatsapp_modelo_lembrete",
+  "whatsapp_modelo_aviso",
+  "whatsapp_modelo_documento",
+  "secao_plano",
+  "plano_preco_veiculo",
+  "plano_preco_fixo",
+  "plano_desconto_anual",
+  "plano_dias_teste",
+  "cobranca_ligada_em",
+  "plano_alerta_notas",
+  "coluna_plano",
+  "asaas_chave",
+  "asaas_token_webhook",
+  "nfse_servico_codigo",
+  "nfse_servico_nome",
+  "nfse_impostos",
+  "secao_privacidade",
+  "alertas_destino",
+  "trilha_pasta",
+  "trilha_roteador",
+  "icms_revisado",
+  "coluna_privacidade",
+  "dpo_nome",
+  "dpo_email",
+  "secao_textos",
+  "texto_privacidade",
+  "texto_termos"
+ ],
+ "fields": [
+  {
+   "fieldname": "secao_ambiente",
+   "fieldtype": "Section Break",
+   "label": "Ambiente"
+  },
+  {
+   "default": "Simulado",
+   "description": "Simulado: nada sai para a rede, e cada documento, PDF e tela mostra SIMULADO, SEM VALOR FISCAL. Trocar o ambiente troca os adaptadores.",
+   "fieldname": "ambiente",
+   "fieldtype": "Select",
+   "label": "Ambiente",
+   "options": "Simulado\nHomologação\nProdução",
+   "reqd": 1
+  },
+  {
+   "description": "Um e-mail por linha. No Simulado, só estes recebem e-mail de verdade, pela conta de envio do Desk; os outros continuam em E-mail Simulado.",
+   "fieldname": "emails_de_verdade",
+   "fieldtype": "Small Text",
+   "label": "E-mail de verdade no Simulado"
+  },
+  {
+   "description": "Fora de Produção, certificado de verdade só entra se o CNPJ dele estiver aqui, um por linha. Vazio: nenhum entra. Quem envia aceita antes o texto do teste.",
+   "fieldname": "cnpjs_de_verdade",
+   "fieldtype": "Small Text",
+   "label": "CNPJs com certificado de verdade no teste"
+  },
+  {
+   "fieldname": "coluna_ambiente",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pendencias_html",
+   "fieldtype": "HTML",
+   "label": "O que falta para produção"
+  },
+  {
+   "description": "Uma chave por integração. Ligada fora do Simulado, só salva sem pendência.",
+   "fieldname": "secao_chaves",
+   "fieldtype": "Section Break",
+   "label": "Integrações"
+  },
+  {
+   "default": "0",
+   "fieldname": "paa_ativo",
+   "fieldtype": "Check",
+   "label": "PAA da CNTA (autônomo)"
+  },
+  {
+   "default": "0",
+   "fieldname": "whatsapp_ativo",
+   "fieldtype": "Check",
+   "label": "WhatsApp"
+  },
+  {
+   "default": "0",
+   "description": "Ligado, o app gera o CIOT da Empresa com mais de 3 caminhões, também em Produção. Desligado, a Empresa digita o CIOT na Nota.",
+   "fieldname": "ciot_ativo",
+   "fieldtype": "Check",
+   "label": "CIOT na ANTT"
+  },
+  {
+   "default": "0",
+   "fieldname": "busca_mdfe_ativa",
+   "fieldtype": "Check",
+   "label": "Busca do MDF-e"
+  },
+  {
+   "fieldname": "coluna_chaves",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "api_parceiros_ativa",
+   "fieldtype": "Check",
+   "label": "API de parceiros"
+  },
+  {
+   "default": "0",
+   "fieldname": "cobranca_ativa",
+   "fieldtype": "Check",
+   "label": "Cobrança"
+  },
+  {
+   "default": "0",
+   "fieldname": "link_certificadora_ativo",
+   "fieldtype": "Check",
+   "label": "Link da certificadora"
+  },
+  {
+   "depends_on": "link_certificadora_ativo",
+   "fieldname": "link_certificadora_url",
+   "fieldtype": "Data",
+   "label": "Endereço da certificadora",
+   "options": "URL"
+  },
+  {
+   "depends_on": "link_certificadora_ativo",
+   "description": "O que a pessoa faz na certificadora e ao voltar para o app. Vazio: o texto padrão.",
+   "fieldname": "link_certificadora_instrucao",
+   "fieldtype": "Small Text",
+   "label": "Instrução para a volta da certificadora"
+  },
+  {
+   "depends_on": "eval:doc.ambiente==\"Simulado\"",
+   "description": "A próxima resposta de cada simulador. Vale uma vez e volta para a primeira da lista.",
+   "fieldname": "secao_simulador",
+   "fieldtype": "Section Break",
+   "label": "Respostas do simulador"
+  },
+  {
+   "fieldname": "respostas_simulador",
+   "fieldtype": "Table",
+   "label": "Respostas do simulador",
+   "options": "Resposta do Simulador"
+  },
+  {
+   "description": "Enviado pelo botão Enviar A1: lido em memória, conferido, cifrado e descartado.",
+   "fieldname": "secao_plataforma",
+   "fieldtype": "Section Break",
+   "label": "A1 do Emitente de teste (plataforma)"
+  },
+  {
+   "fieldname": "plataforma_a1_titular",
+   "fieldtype": "Data",
+   "label": "Titular",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_plataforma",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plataforma_a1_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plataforma_a1_validade",
+   "fieldtype": "Date",
+   "label": "Válido até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_cnta",
+   "fieldtype": "Section Break",
+   "label": "CNTA (autônomo)"
+  },
+  {
+   "fieldname": "cnta_razao_social",
+   "fieldtype": "Data",
+   "label": "Razão social da CNTA"
+  },
+  {
+   "fieldname": "cnta_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ da CNTA",
+   "length": 14
+  },
+  {
+   "description": "Pergunta à SVRS: qual grupo de ICMS o CT-e do autônomo pessoa física (CRT 4) usa no PAA? Hoje o app manda ICMSSN com valor zero. Escreva a resposta, a data e o protocolo. Vazio, trava a abertura do caminho da CNTA em Produção.",
+   "fieldname": "svrs_grupo_icms",
+   "fieldtype": "Small Text",
+   "label": "Resposta da SVRS sobre o grupo de ICMS do autônomo"
+  },
+  {
+   "fieldname": "coluna_cnta",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cnta_a1_titular",
+   "fieldtype": "Data",
+   "label": "Titular do e-CNPJ A1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cnta_a1_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ do e-CNPJ A1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cnta_a1_validade",
+   "fieldtype": "Date",
+   "label": "e-CNPJ A1 válido até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_so_cpf",
+   "fieldtype": "Section Break",
+   "label": "NFS-e de quem só tem CPF, sem a CNTA",
+   "description": "Só o frete dentro da cidade. CT-e e MDF-e de frete nunca saem com certificado de CPF: a pessoa vai para a Nota Fiscal Fácil."
+  },
+  {
+   "default": "0",
+   "fieldname": "nfse_ecpf_ativa",
+   "fieldtype": "Check",
+   "label": "NFS-e com o e-CPF A1 do próprio caminhoneiro",
+   "description": "FAQ 17.2 do Portal da NFS-e e Anexo I, E0716: o certificado de CPF do próprio emitente assina a NFS-e."
+  },
+  {
+   "default": "0",
+   "fieldname": "nfse_procuracao_ativa",
+   "fieldtype": "Check",
+   "label": "NFS-e por procuração à operadora",
+   "description": "FAQ 17.7. Só liga com o CNPJ da operadora, o e-CNPJ A1 dela e o termo revisto por advogado."
+  },
+  {
+   "default": "0",
+   "fieldname": "termo_procuracao_revisto",
+   "fieldtype": "Check",
+   "label": "Termo da procuração revisto por advogado"
+  },
+  {
+   "fieldname": "coluna_so_cpf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "operadora_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ da operadora (procuradora)",
+   "length": 14
+  },
+  {
+   "fieldname": "operadora_a1_titular",
+   "fieldtype": "Data",
+   "label": "Titular do e-CNPJ A1 da operadora",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operadora_a1_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ do e-CNPJ A1 da operadora",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operadora_a1_validade",
+   "fieldtype": "Date",
+   "label": "e-CNPJ A1 da operadora válido até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_servicos",
+   "fieldtype": "Section Break",
+   "label": "Endereços dos serviços"
+  },
+  {
+   "fieldname": "calculadora_url",
+   "fieldtype": "Data",
+   "label": "Calculadora de Tributos",
+   "options": "URL"
+  },
+  {
+   "fieldname": "ciot_gerador_url",
+   "fieldtype": "Data",
+   "label": "Serviço interno do CIOT (DLL da ANTT)",
+   "options": "URL",
+   "default": "http://127.0.0.1:8790",
+   "description": "O serviço em servicos/gerador-ciot, sem porta pública."
+  },
+  {
+   "fieldname": "coluna_servicos",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emissor_nacional_url_homologacao",
+   "fieldtype": "Data",
+   "label": "Emissor Nacional, produção restrita",
+   "options": "URL"
+  },
+  {
+   "fieldname": "emissor_nacional_url_producao",
+   "fieldtype": "Data",
+   "label": "Emissor Nacional, produção",
+   "options": "URL"
+  },
+  {
+   "fieldname": "emissor_nacional_parametros_url_homologacao",
+   "fieldtype": "Data",
+   "label": "Parâmetros municipais (ADN), produção restrita",
+   "options": "URL",
+   "description": "Convênio do município e alíquota do ISS. Outro host, não o da Sefin."
+  },
+  {
+   "fieldname": "emissor_nacional_parametros_url_producao",
+   "fieldtype": "Data",
+   "label": "Parâmetros municipais (ADN), produção",
+   "options": "URL",
+   "description": "Os manuais não publicam: pegue no portal do Emissor Nacional, no Swagger da parametrização de produção."
+  },
+  {
+   "fieldname": "paa_url_homologacao",
+   "fieldtype": "Data",
+   "label": "PAA da SVRS (DFeDistPAA e DFeManSitPAA), homologação",
+   "description": "A SVRS não publica o endereço de homologação (MOPAA v1.02): pergunte no Plantão Fiscal Virtual. {servico} vira dfeDistPAA ou dfeManSitPAA, o nome de cada serviço no endereço."
+  },
+  {
+   "fieldname": "paa_url_producao",
+   "fieldtype": "Data",
+   "label": "PAA da SVRS (DFeDistPAA e DFeManSitPAA), produção",
+   "description": "MOPAA v1.02, itens 4 e 5. {servico} vira dfeDistPAA ou dfeManSitPAA, o nome de cada serviço no endereço."
+  },
+  {
+   "fieldname": "ciot_antt_url_homologacao",
+   "fieldtype": "Data",
+   "label": "ANTT (CIOT), homologação",
+   "default": "https://appservices-hml.antt.gov.br/pefServices/api/{servico}",
+   "description": "DCS PEF v1.2; {servico} vira o nome do serviço."
+  },
+  {
+   "fieldname": "ciot_antt_url_producao",
+   "fieldtype": "Data",
+   "label": "ANTT (CIOT), produção",
+   "default": "https://appservices.antt.gov.br/pefServices/api/{servico}"
+  },
+  {
+   "description": "Certificados (PEM) das AC Raiz da ICP-Brasil publicados pelo ITI. Todo A1 enviado precisa ter a cadeia terminando numa delas.",
+   "fieldname": "secao_icp",
+   "fieldtype": "Section Break",
+   "label": "ICP-Brasil"
+  },
+  {
+   "fieldname": "raizes_icp_brasil",
+   "fieldtype": "Long Text",
+   "label": "Raízes ICP-Brasil (PEM)"
+  },
+  {
+   "description": "A chave de API da OCI fica num Docker secret, fora do Desk.",
+   "fieldname": "secao_oci",
+   "fieldtype": "Section Break",
+   "label": "OCI"
+  },
+  {
+   "fieldname": "oci_regiao",
+   "fieldtype": "Data",
+   "label": "Região"
+  },
+  {
+   "fieldname": "vault_chave_ocid",
+   "fieldtype": "Data",
+   "label": "OCI Vault: OCID da chave mestra"
+  },
+  {
+   "fieldname": "vault_endpoint_cripto",
+   "fieldtype": "Data",
+   "label": "OCI Vault: endpoint de criptografia",
+   "options": "URL"
+  },
+  {
+   "fieldname": "coluna_oci",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "storage_namespace",
+   "fieldtype": "Data",
+   "label": "Object Storage: namespace"
+  },
+  {
+   "fieldname": "storage_bucket",
+   "fieldtype": "Data",
+   "label": "Object Storage: bucket"
+  },
+  {
+   "description": "Outro bucket, com regra de retenção travada de 6 meses (de 181 a 186 dias) e regra de ciclo de vida que apaga depois: a trilha não fica além do prazo (Decreto 8.771/2016, art. 13, § 2º).",
+   "fieldname": "trilha_bucket",
+   "fieldtype": "Data",
+   "label": "Object Storage: bucket da trilha do Marco Civil"
+  },
+  {
+   "fieldname": "ocr_fila_ocid",
+   "fieldtype": "Data",
+   "label": "OCR: OCID da fila"
+  },
+  {
+   "fieldname": "ocr_fila_endpoint",
+   "fieldtype": "Data",
+   "label": "OCR: endpoint de mensagens da fila",
+   "description": "O messagesEndpoint da fila na OCI (#69)."
+  },
+  {
+   "fieldname": "ocr_bucket",
+   "fieldtype": "Data",
+   "label": "OCR: bucket das fotos",
+   "description": "Sem a retenção da guarda legal: a foto é apagada ao confirmar a Nota ou em 24 horas (#69)."
+  },
+  {
+   "fieldname": "secao_helpdesk",
+   "fieldtype": "Section Break",
+   "label": "Helpdesk do ERP"
+  },
+  {
+   "fieldname": "helpdesk_url",
+   "fieldtype": "Data",
+   "label": "Endereço do Helpdesk",
+   "options": "URL"
+  },
+  {
+   "fieldname": "coluna_helpdesk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "helpdesk_chave_api",
+   "fieldtype": "Data",
+   "label": "Chave de API"
+  },
+  {
+   "fieldname": "helpdesk_segredo_api",
+   "fieldtype": "Password",
+   "label": "Segredo da chave de API"
+  },
+  {
+   "depends_on": "whatsapp_ativo",
+   "description": "Conta Meta (WhatsApp Business) com número dedicado. Cada mensagem sai num modelo aprovado pela Meta; o nome de cada um vai aqui.",
+   "fieldname": "secao_whatsapp",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp (Meta)"
+  },
+  {
+   "description": "Phone number ID do número dedicado, no WhatsApp Manager.",
+   "fieldname": "whatsapp_numero_id",
+   "fieldtype": "Data",
+   "label": "Identificador do número"
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "fieldtype": "Password",
+   "label": "Token de acesso"
+  },
+  {
+   "default": "pt_BR",
+   "fieldname": "whatsapp_idioma",
+   "fieldtype": "Data",
+   "label": "Idioma dos modelos"
+  },
+  {
+   "fieldname": "coluna_whatsapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Categoria Autenticação, com o botão Copiar código.",
+   "fieldname": "whatsapp_modelo_codigo",
+   "fieldtype": "Data",
+   "label": "Modelo do código de acesso"
+  },
+  {
+   "description": "Categoria Utilidade, com 3 variáveis: cidade de origem, cidade de destino e placa.",
+   "fieldname": "whatsapp_modelo_lembrete",
+   "fieldtype": "Data",
+   "label": "Modelo do lembrete do MDF-e"
+  },
+  {
+   "description": "Categoria Utilidade, com 1 variável: o texto do aviso (link da Nota preparada, prazo do certificado).",
+   "fieldname": "whatsapp_modelo_aviso",
+   "fieldtype": "Data",
+   "label": "Modelo de aviso"
+  },
+  {
+   "description": "Categoria Utilidade, cabeçalho Documento e 1 variável: o texto. Um envio por PDF.",
+   "fieldname": "whatsapp_modelo_documento",
+   "fieldtype": "Data",
+   "label": "Modelo dos PDFs"
+  },
+  {
+   "fieldname": "secao_privacidade",
+   "fieldtype": "Section Break",
+   "label": "Alertas, privacidade e termos"
+  },
+  {
+   "description": "Um e-mail por linha.",
+   "fieldname": "alertas_destino",
+   "fieldtype": "Small Text",
+   "label": "Destino dos alertas"
+  },
+  {
+   "description": "Pasta, montada só para leitura no worker, onde o logrotate deixa o log de acesso do Traefik girado a cada dia (deploy/trilha).",
+   "fieldname": "trilha_pasta",
+   "fieldtype": "Data",
+   "label": "Trilha do Marco Civil: pasta do log do Traefik"
+  },
+  {
+   "description": "Começo do nome dos routers do app no Traefik. Só as linhas deles vão para o bucket; o Traefik é o mesmo do ERP.",
+   "fieldname": "trilha_roteador",
+   "fieldtype": "Data",
+   "label": "Trilha do Marco Civil: routers do app"
+  },
+  {
+   "default": "0",
+   "fieldname": "icms_revisado",
+   "fieldtype": "Check",
+   "label": "Tabela de ICMS das 27 UFs revisada pelo contador"
+  },
+  {
+   "fieldname": "coluna_privacidade",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "dpo_nome",
+   "fieldtype": "Data",
+   "label": "Encarregado (DPO): nome"
+  },
+  {
+   "fieldname": "dpo_email",
+   "fieldtype": "Data",
+   "label": "Encarregado (DPO): e-mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "secao_textos",
+   "fieldtype": "Section Break",
+   "label": "Textos"
+  },
+  {
+   "fieldname": "texto_privacidade",
+   "fieldtype": "Text Editor",
+   "label": "Aviso de privacidade"
+  },
+  {
+   "fieldname": "texto_termos",
+   "fieldtype": "Text Editor",
+   "label": "Termos de uso"
+  },
+  {
+   "fieldname": "secao_plano",
+   "fieldtype": "Section Break",
+   "label": "Plano e cobrança (Asaas)",
+   "description": "Sem os dois preços, a chave Cobrança não liga e ninguém paga."
+  },
+  {
+   "fieldname": "plano_preco_veiculo",
+   "fieldtype": "Currency",
+   "label": "Preço por mês, por veículo de tração",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "plano_preco_fixo",
+   "fieldtype": "Currency",
+   "label": "Preço fixo por mês (Empresa sem caminhão)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "plano_desconto_anual",
+   "fieldtype": "Percent",
+   "label": "Desconto do plano anual"
+  },
+  {
+   "fieldname": "plano_dias_teste",
+   "fieldtype": "Int",
+   "label": "Dias de teste grátis",
+   "default": "15",
+   "non_negative": 1
+  },
+  {
+   "description": "Gravado ao ligar a Cobrança. O teste grátis acaba no que vier depois: os dias contados desde a ativação do certificado ou os mesmos dias contados desde esta data.",
+   "fieldname": "cobranca_ligada_em",
+   "fieldtype": "Date",
+   "label": "Cobrança ligada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plano_alerta_notas",
+   "fieldtype": "Int",
+   "label": "Alerta de uso: CT-e por veículo em 30 dias",
+   "description": "Acima disso, um e-mail vai para o destino dos alertas. Vazio: sem alerta.",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "coluna_plano",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "asaas_chave",
+   "fieldtype": "Password",
+   "label": "Asaas: chave de API",
+   "description": "Em Simulado e Homologação, só a chave de testes ($aact_hmlg_): a cobrança passa a usar o Asaas de testes e o resto segue igual. Em Produção, só a chave de produção ($aact_prod_)."
+  },
+  {
+   "fieldname": "asaas_token_webhook",
+   "fieldtype": "Password",
+   "label": "Asaas: token do webhook",
+   "description": "O botão Criar webhook do Asaas cadastra o endereço no Asaas e preenche este campo sozinho. Endereço: /api/method/rota.nucleo.plano.webhook"
+  },
+  {
+   "fieldname": "nfse_servico_codigo",
+   "fieldtype": "Data",
+   "label": "NFS-e da mensalidade: código do serviço municipal"
+  },
+  {
+   "fieldname": "nfse_servico_nome",
+   "fieldtype": "Data",
+   "label": "NFS-e da mensalidade: descrição do serviço"
+  },
+  {
+   "fieldname": "nfse_impostos",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "NFS-e da mensalidade: impostos",
+   "description": "O bloco taxes do Asaas (retainIss, iss, pis, cofins, csll, inss, ir), preenchido pelo contador."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2027-01-14 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Configuracao do Emissor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

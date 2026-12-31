@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Pessoa do escritório da Empresa: Gestor ou Operador, com ou sem a permissão de emitir.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "empresa",
+  "cpf",
+  "email",
+  "pessoa",
+  "papel",
+  "pode_emitir",
+  "situacao",
+  "removido_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Empresa",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail do convite"
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "search_index": 1
+  },
+  {
+   "fieldname": "papel",
+   "fieldtype": "Select",
+   "label": "Papel",
+   "options": "Operador\nGestor",
+   "default": "Operador",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pode_emitir",
+   "fieldtype": "Check",
+   "label": "Pode emitir",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Convidado\nAtivo\nRemovido",
+   "default": "Convidado",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "removido_em",
+   "fieldtype": "Datetime",
+   "label": "Removido em"
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Membro da Empresa",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

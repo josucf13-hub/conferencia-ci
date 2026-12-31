@@ -1,0 +1,81 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Quem entra no app, pelo CPF. O CNPJ entra só pelo certificado.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cpf",
+  "email",
+  "situacao",
+  "usuario",
+  "pin_erros"
+ ],
+ "fields": [
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CPF",
+   "length": 11,
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "E-mail",
+   "options": "Email"
+  },
+  {
+   "default": "Não verificada",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Não verificada\nVerificada\nExcluída",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usuario",
+   "fieldtype": "Link",
+   "label": "Usuário",
+   "options": "User",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "description": "Erros seguidos do PIN de quem ligou a proteção em Eu (desligada por padrão). 5 travam esse caminho até a pessoa reenviar o certificado ou o arquivo de chaves (#63). O PIN fica só como hash, no __Auth.",
+   "fieldname": "pin_erros",
+   "fieldtype": "Int",
+   "label": "Erros do PIN",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 19:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Pessoa",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "cpf,email",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "cpf"
+}

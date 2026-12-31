@@ -1,0 +1,18 @@
+{
+  "name": "ocr-danfe",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker do OCR da DANFE (#69): tira da OCI Queue, lê a foto pelo PP-OCRv6 small e devolve as linhas ao app",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@arcships/light-ocr": "0.5.9",
+    "oci-common": "2.150.1",
+    "oci-queue": "2.150.1"
+  }
+}

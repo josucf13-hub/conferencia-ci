@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-30 10:00:00.000000",
+ "description": "Quem recolhe o ICMS do frete do autônomo pessoa física, por UF onde a viagem começa. O app mostra antes de emitir pelo caminho da CNTA; não calcula nem recolhe. Não vale para o MEI nem para a empresa.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "uf",
+  "inicio_vigencia",
+  "fim_vigencia",
+  "coluna_fonte",
+  "conferido_em",
+  "texto_estadual",
+  "secao_regra",
+  "com_inscricao",
+  "sem_inscricao",
+  "isencao_interna",
+  "isencao_fim",
+  "secao_fonte",
+  "fonte",
+  "a_conferir"
+ ],
+ "fields": [
+  {
+   "fieldname": "uf",
+   "fieldtype": "Select",
+   "label": "UF onde a viagem começa",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "inicio_vigencia",
+   "fieldtype": "Date",
+   "label": "Início da vigência",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Mudou a regra? Crie outra linha com o novo início: a que começou por último vence."
+  },
+  {
+   "fieldname": "fim_vigencia",
+   "fieldtype": "Date",
+   "label": "Fim da vigência",
+   "in_list_view": 1,
+   "description": "Vazio: vale até outra linha começar. Sem linha válida, o app avisa que a regra do estado não foi conferida."
+  },
+  {
+   "fieldname": "coluna_fonte",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "conferido_em",
+   "fieldtype": "Date",
+   "label": "Conferido em",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "texto_estadual",
+   "fieldtype": "Check",
+   "label": "O pagamento pelo autônomo está em norma do próprio estado",
+   "in_list_view": 1,
+   "description": "Desmarcado: vale só a regra nacional (Convênio ICMS 25/90, cláusula terceira), e o aviso diz isso."
+  },
+  {
+   "fieldname": "secao_regra",
+   "fieldtype": "Section Break",
+   "label": "O que o caminhoneiro lê"
+  },
+  {
+   "fieldname": "com_inscricao",
+   "fieldtype": "Small Text",
+   "label": "Quem contrata tem inscrição estadual",
+   "reqd": 1,
+   "description": "Quem paga o ICMS. O texto fala com o caminhoneiro."
+  },
+  {
+   "fieldname": "sem_inscricao",
+   "fieldtype": "Small Text",
+   "label": "Quem contrata não tem inscrição estadual",
+   "reqd": 1
+  },
+  {
+   "fieldname": "isencao_interna",
+   "fieldtype": "Small Text",
+   "label": "Isenção ou adiamento no frete dentro do estado"
+  },
+  {
+   "fieldname": "isencao_fim",
+   "fieldtype": "Date",
+   "label": "Fim da isenção",
+   "description": "Depois desta data o app deixa de mostrar a isenção e manda confirmar na Fazenda."
+  },
+  {
+   "fieldname": "secao_fonte",
+   "fieldtype": "Section Break",
+   "label": "Fonte"
+  },
+  {
+   "fieldname": "fonte",
+   "fieldtype": "Small Text",
+   "label": "Fonte (norma, artigo e link)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "a_conferir",
+   "fieldtype": "Small Text",
+   "label": "O que falta conferir",
+   "description": "Só para a equipe. Preenchido, a UF aparece em O que falta para produção."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "ICMS do Autonomo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "create": 1
+  },
+  {
+   "role": "Contador",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "uf",
+ "track_changes": 1
+}

@@ -1,0 +1,43 @@
+{
+ "inicio_vigencia": "2026-01-01",
+ "conferido_em": "2026-12-30",
+ "base_inss": 20,
+ "teto_inss": 8475.55,
+ "inss_empresa": 11,
+ "inss_por_conta": 20,
+ "sest_senat": 2.5,
+ "base_ir": 10,
+ "desconto_simplificado": 607.2,
+ "ir_zero_ate": 5000,
+ "reducao_ate": 7350,
+ "reducao_parcela": 978.62,
+ "reducao_fator": 0.133145,
+ "faixas": [
+  {
+   "ate": 2428.8,
+   "aliquota": 0,
+   "deducao": 0
+  },
+  {
+   "ate": 2826.65,
+   "aliquota": 7.5,
+   "deducao": 182.16
+  },
+  {
+   "ate": 3751.05,
+   "aliquota": 15,
+   "deducao": 394.16
+  },
+  {
+   "ate": 4664.68,
+   "aliquota": 22.5,
+   "deducao": 675.49
+  },
+  {
+   "ate": 0,
+   "aliquota": 27.5,
+   "deducao": 908.73
+  }
+ ],
+ "fonte": "INSS: Portaria Interministerial MPS/MF nº 13, de 09/01/2026 (https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal); Lei 8.212/1991, arts. 21 e 28, § 11; Lei 10.666/2003, art. 4º; Decreto 3.048/1999, arts. 214, § 19, e 216, § 26.\nSEST/SENAT: Lei 8.706/1993, art. 7º, II; Decreto 1.007/1993, art. 2º, § 3º.\nImposto de renda: Lei 7.713/1988, arts. 7º e 9º, I; Lei 15.191/2025; Lei 15.270/2025 (https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026)."
+}

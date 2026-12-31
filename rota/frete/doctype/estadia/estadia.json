@@ -1,0 +1,358 @@
+{
+ "actions": [],
+ "autoname": "format:{frete}-{parada}",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "A espera de mais de 5 horas numa Parada (#105). Uma por Parada e por Frete. Na contestada, decida em 5 dias úteis: a hora, pelo registro (a foto, a hora e a posição); a capacidade, pelo documento do caminhão.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "situacao",
+  "decidir_ate",
+  "resposta",
+  "contestacao",
+  "contestada_em",
+  "contestacao_da_capacidade",
+  "capacidade_decidida_kg",
+  "secao_conta",
+  "valor",
+  "horas",
+  "capacidade_kg",
+  "valor_tonelada_hora",
+  "coluna_conta",
+  "carencia_horas",
+  "desconto_horas",
+  "tabela",
+  "secao_registro",
+  "tipo",
+  "chegou_em",
+  "saiu_em",
+  "coluna_registro",
+  "contestavel",
+  "motivos",
+  "contestar_ate",
+  "secao_nota",
+  "nota_referencia",
+  "coluna_nota",
+  "emitir_ate",
+  "lembrete_em",
+  "secao_frete",
+  "frete",
+  "placas",
+  "viagem",
+  "carga",
+  "parada",
+  "coluna_frete",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "secao_decisao",
+  "decidido_por",
+  "decidido_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Valendo\nContestada\nNegada\nNo documento\nA acertar\nPaga",
+   "default": "Valendo",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "A equipe só decide a Contestada: Valendo ou Negada. O resto o app muda."
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "in_list_view": 1,
+   "description": "5 dias úteis depois da contestação.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão",
+   "description": "Obrigatório. Os dois lados leem este texto no app."
+  },
+  {
+   "fieldname": "contestacao",
+   "fieldtype": "Small Text",
+   "label": "O que a Empresa contestou",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contestada_em",
+   "fieldtype": "Datetime",
+   "label": "Contestada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contestacao_da_capacidade",
+   "fieldtype": "Small Text",
+   "label": "Por que a Empresa contestou a capacidade",
+   "read_only": 1,
+   "description": "A foto do documento do caminhão fica nos anexos. Só a equipe e quem mandou abrem."
+  },
+  {
+   "fieldname": "capacidade_decidida_kg",
+   "fieldtype": "Float",
+   "precision": "2",
+   "label": "Capacidade conferida no documento (kg)",
+   "depends_on": "contestacao_da_capacidade",
+   "description": "A do conjunto: some os reboques, sem o cavalo mecânico. O app refaz a conta com este número."
+  },
+  {
+   "fieldname": "secao_conta",
+   "fieldtype": "Section Break",
+   "label": "A conta"
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor da Estadia",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "horas",
+   "fieldtype": "Float",
+   "label": "Horas parado",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capacidade_kg",
+   "fieldtype": "Float",
+   "label": "Capacidade do conjunto (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor_tonelada_hora",
+   "fieldtype": "Currency",
+   "label": "Valor por tonelada e hora (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_conta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "carencia_horas",
+   "fieldtype": "Float",
+   "label": "Horas livres",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "desconto_horas",
+   "fieldtype": "Float",
+   "label": "Horas que se descontaram",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tabela",
+   "fieldtype": "Link",
+   "label": "Tabela usada",
+   "options": "Valor da Estadia",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_registro",
+   "fieldtype": "Section Break",
+   "label": "O registro"
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Data",
+   "label": "Parada",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "chegou_em",
+   "fieldtype": "Datetime",
+   "label": "Chegou em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saiu_em",
+   "fieldtype": "Datetime",
+   "label": "Saiu em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_registro",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contestavel",
+   "fieldtype": "Check",
+   "label": "Aceita contestação",
+   "read_only": 1
+  },
+  {
+   "fieldname": "motivos",
+   "fieldtype": "Small Text",
+   "label": "Por quê",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contestar_ate",
+   "fieldtype": "Datetime",
+   "label": "A Empresa contesta até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_nota",
+   "fieldtype": "Section Break",
+   "label": "Nota da Estadia"
+  },
+  {
+   "fieldname": "nota_referencia",
+   "fieldtype": "Data",
+   "label": "Referência da Nota",
+   "description": "A Nota só desta Estadia: CT-e complementar ou, dentro da cidade, NFS-e. Vazia, ela está na primeira Nota ou ainda não tem documento.",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_nota",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emitir_ate",
+   "fieldtype": "Datetime",
+   "label": "Emitir até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lembrete_em",
+   "fieldtype": "Datetime",
+   "label": "Lembrete enviado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_frete",
+   "fieldtype": "Section Break",
+   "label": "O Frete"
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "options": "Frete",
+   "reqd": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "description": "O conjunto que esperou. O caminhão pode ter sido trocado depois (#110).",
+   "fieldname": "placas",
+   "fieldtype": "Data",
+   "label": "Placas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Identificador da Parada",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_frete",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Transportadora",
+   "options": "Empresa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Quem decidiu",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Estadia",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

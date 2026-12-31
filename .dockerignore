@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!rota/
+!front/
+!deploy/entrypoint.sh
+front/node_modules/
+front/.expo/
+rota/public/emissor/
+**/__pycache__/

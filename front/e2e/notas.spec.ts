@@ -1,0 +1,277 @@
+import { capturar, emitirPorEsteAparelho, entrarNoApp, esquecerTodos, expect, receberPdf, responder, semSinal, semViagemAberta, test } from './apoio';
+import semear from './semear';
+
+const abrir = async (page: import('@playwright/test').Page, situacao: string) => {
+  await page.goto('/emissor/notas');
+  await page.getByRole('link', { name: `Goiânia para Uberlândia: ${situacao}` }).first().click();
+};
+
+test('o caminhoneiro com CNPJ vê a rejeição, corrige, emite entre cidades, baixa o PDF e o XML, encerra e coleta em duas cidades', async ({ page }) => {
+  test.slow(); // três emissões e dois encerramentos no worker
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await capturar(page, 'aparelho-emite');
+  await semViagemAberta(page);
+  await abrir(page, 'Recusada');
+  await expect(page.getByText(/^Resposta da SEFAZ: 746/)).toBeVisible();
+  await capturar(page, 'rejeitada');
+  // A correção é no tomador: o frete é pago pelo remetente.
+  await page.getByRole('button', { name: 'Corrigir os dados' }).click();
+  await page.getByRole('radio', { name: 'Remetente', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await page.getByRole('button', { name: 'Emitir', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Autorizada. O caminhão pode sair.' })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Abrir a Nota' }).click();
+  await expect(page.getByRole('button', { name: 'Mandar o PDF do frete' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: 'Criar outra igual' })).toBeVisible();
+  await capturar(page, 'emitida');
+  for (const botao of ['Mandar o PDF do frete', 'Mandar o PDF da viagem']) {
+    await receberPdf(page, botao);
+  }
+  // O XML abre fora do app (Linking); o mesmo endereço, com a sessão do navegador.
+  const xml = await page.request.get(page.url().replace(/\/emissor\/nota\?nome=/, '/api/method/rota.emissor.emissao.baixar?formato=xml&tipo=CT-e&nota='));
+  expect(xml.status()).toBe(200);
+  expect(await xml.text()).toContain('<protCTe');
+
+  // Descarregou: encerra o MDF-e.
+  await page.getByRole('button', { name: 'Descarreguei' }).click({ delay: 1100 }); // segurar 1 s
+  await expect(page.getByText(/^MDF-e.* encerrado$/).first()).toBeVisible({ timeout: 30_000 });
+  await capturar(page, 'encerrada');
+
+  // Coleta em duas cidades (#57): em Anápolis, Coletei encerra o MDF-e de Goiânia e emite outro com os 2 CT-e.
+  // Na mesma sessão: cada aparelho novo gasta um dos 5 códigos por CPF (rota/nucleo/entrar.py, LIMITES).
+  await page.goto('/emissor/notas');
+  await page.getByRole('link', { name: 'Goiânia para Campinas: Autorizada' }).click();
+  await expect(page.getByText(/^Falta a coleta em Anápolis/).first()).toBeVisible();
+  // Descarreguei antes da última coleta pergunta antes de encerrar; Voltar não encerra nada.
+  await page.getByRole('button', { name: 'Descarreguei' }).click({ delay: 1100 }); // segurar 1 s
+  await expect(page.getByText('Falta a coleta em Anápolis. Encerrar a viagem sem ela?')).toBeVisible();
+  await page.getByRole('button', { name: 'Voltar' }).click();
+  await expect(page.getByText(/^MDF-e.* encerrado$/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Coletei em Anápolis: emitir' }).click();
+  await expect(page.getByRole('heading', { name: 'Autorizada. O caminhão pode sair.' })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Abrir a Nota' }).click();
+  await expect(page.getByText(/^MDF-e.* encerrado$/)).toHaveCount(1, { timeout: 30_000 });
+  // A linha do tempo guarda os 2 MDF-e e os 2 CT-e autorizados; só o de Goiânia está encerrado.
+  await expect(page.getByText(/^MDF-e.* autorizado$/)).toHaveCount(2);
+  await expect(page.getByText(/^CT-e.* autorizado$/)).toHaveCount(2);
+  await expect(page.getByRole('button', { name: /^Coletei/ })).toHaveCount(0);
+  await capturar(page, 'coletei');
+  await page.getByRole('button', { name: 'Descarreguei' }).click({ delay: 1100 }); // segurar 1 s
+  await expect(page.getByText(/^MDF-e.* encerrado$/)).toHaveCount(2, { timeout: 30_000 });
+});
+
+test('o caminhoneiro com CNPJ emite dentro da cidade: sai a NFS-e', async ({ page }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await abrir(page, 'Pronta para emitir'); // a Nota guardada abre no Conferir
+  await page.getByRole('button', { name: /^Corrigir / }).first().click();
+  await expect(page.getByLabel('Cidade de destino')).toHaveValue('Uberlândia'); // a Nota carregou; antes disso o carregamento sobrescreve
+  await page.getByLabel('Cidade de destino').fill('Goiânia');
+  await page.getByLabel('UF de destino').fill('GO');
+  await expect(page.getByText(/^Frete dentro da cidade: sai a NFS-e/).first()).toBeVisible();
+  await capturar(page, 'na-cidade');
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await page.getByRole('button', { name: 'Emitir', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Autorizada. O caminhão pode sair.' })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Abrir a Nota' }).click();
+  await expect(page.getByText(/^NFS-e.* autorizada$/).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/^(CT-e|MDF-e)/)).toHaveCount(0);
+  await capturar(page, 'na-cidade-emitida');
+});
+
+test('Descarreguei: segurar além de 1 segundo encerra uma viagem só, a que a tela mostra', async ({ page }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  const pedidos = await responder(page, {
+    'eventos.mdfe_abertos': ['Uberlândia', 'Uberaba'].map((c, i) => ({ name: `VIAGEM-${i}`, origem_municipio: 'Goiânia', destino_municipio: c })),
+    'eventos.encerrar': {},
+  });
+  await page.goto('/emissor/nota');
+  await expect(page.getByText('Já descarregou em Uberlândia?')).toBeVisible();
+  // O servidor responde com o dedo ainda na tela; soltar não vale como toque na viagem seguinte.
+  await page.getByRole('button', { name: 'Descarreguei' }).click({ delay: 2000 });
+  await expect(page.getByText('Já descarregou em Uberaba?')).toBeVisible();
+  await page.waitForTimeout(500);
+  expect((await pedidos('eventos.encerrar')).map((p) => p.nota)).toEqual(['VIAGEM-0']);
+});
+
+test('movimento: Descarreguei enche da esquerda, soltar antes esvazia e não encerra, e quem pede menos movimento não vê animação', async ({ page }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await responder(page, { 'eventos.mdfe_abertos': [{ name: 'VIAGEM-0', origem_municipio: 'Goiânia', destino_municipio: 'Uberlândia' }] });
+  await page.goto('/emissor/nota');
+  const botao = page.getByRole('button', { name: 'Descarreguei' });
+  const caixa = (el: Element) => { const { left, width } = el.getBoundingClientRect(); return { left, width }; };
+  await botao.scrollIntoViewIfNeeded();
+  const enchimento = botao.locator('> *').first();
+  expect((await enchimento.evaluate(caixa)).width).toBe(0);
+  await botao.hover();
+  await page.mouse.down();
+  await expect(page.getByText('Continue segurando')).toBeVisible();
+  await expect.poll(async () => (await enchimento.evaluate(caixa)).width, { intervals: [50] }).toBeGreaterThan(20);
+  const [cheio, inteiro] = [await enchimento.evaluate(caixa), await botao.evaluate(caixa)];
+  await page.mouse.up();
+  expect(cheio.width).toBeLessThan(inteiro.width);
+  expect(Math.abs(cheio.left - inteiro.left)).toBeLessThan(6); // cresce da esquerda, não do meio
+  await expect(page.getByText('Segure por 1 segundo para encerrar')).toBeVisible();
+  expect((await enchimento.evaluate(caixa)).width).toBe(0);
+  await abrir(page, 'Autorizada'); // qualquer uma serve: a animação é da faixa de cima da Nota
+  const faixa = page.getByRole('status').filter({ hasText: /autorizad/ }).first(); // antes dela, "Abrindo a Nota..." também é status, sem animação
+  const tempo = () => faixa.evaluate((el) => { const c = getComputedStyle(el); return [c.animationName !== 'none', c.animationDuration]; });
+  expect(await tempo()).toEqual([true, '0.2s']);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect((await tempo())[1]).toBe('0.001s');
+});
+
+test('Preencher o que falta abre o formulário no primeiro campo que falta, com o cursor nele', async ({ page }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await semViagemAberta(page);
+  await page.goto('/emissor/nota');
+  await page.getByRole('button', { name: 'Preencher à mão' }).click();
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await page.getByRole('button', { name: 'Preencher o que falta' }).click();
+  const campo = page.getByLabel('Cidade de origem').filter({ visible: true });
+  await expect(campo).toBeFocused();
+  await expect(campo).toBeInViewport();
+  await expect(campo).toHaveAttribute('aria-invalid', 'true');
+  // Com a origem e o destino prontos, o primeiro que falta está mais abaixo, e a tela vai até ele.
+  for (const [rotulo, valor] of [['Cidade de origem', 'Goiânia'], ['UF de origem', 'GO'], ['Cidade de destino', 'Uberlândia'], ['UF de destino', 'MG']]) {
+    await page.getByLabel(rotulo).filter({ visible: true }).fill(valor);
+  }
+  await page.getByRole('button', { name: 'Conferir' }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: 'Preencher o que falta' }).click();
+  await expect(campo).not.toBeInViewport();
+  await expect(page.locator('[aria-invalid="true"]:focus')).toBeInViewport();
+});
+
+test('frete a prazo: cada parcela tem o calendário do aparelho e o valor', async ({ page }) => {
+  await semViagemAberta(page);
+  await entrarNoApp(page, 'tac_cnpj');
+  await page.goto('/emissor/nota');
+  await page.getByRole('button', { name: 'Preencher à mão' }).click();
+  await page.getByRole('radio', { name: 'A prazo' }).click();
+  await page.getByLabel('Vencimento da 1ª parcela').fill('2027-01-20');
+  await page.getByLabel('Valor da 1ª parcela (R$)').fill('4.200,00');
+  await page.getByRole('button', { name: 'Mais uma parcela' }).click();
+  await expect(page.getByLabel('Vencimento da 1ª parcela')).toHaveValue('2027-01-20');
+  await expect(page.getByLabel('Vencimento da 1ª parcela')).toHaveAttribute('type', 'date');
+  const [data, valor] = await Promise.all(['Vencimento da 1ª parcela', 'Valor da 1ª parcela (R$)'].map((r) => page.getByLabel(r).boundingBox()));
+  expect(Math.abs(data!.height - valor!.height)).toBeLessThan(8); // do tamanho dos outros campos
+  await capturar(page, 'parcelas');
+});
+
+test('Tirar foto abre a câmera de trás; Escolher uma foto abre a galeria', async ({ page }) => {
+  await semViagemAberta(page);
+  await entrarNoApp(page, 'tac_cnpj');
+  await page.goto('/emissor/nota');
+  for (const [botao, camera] of [['Tirar foto da DANFE', 'environment'], ['Escolher uma foto', null]] as const) {
+    const seletor = page.waitForEvent('filechooser');
+    await page.getByText(botao).first().click();
+    expect(await (await seletor).element().getAttribute('capture')).toBe(camera);
+  }
+});
+
+test('depois da DANFE, a tela pergunta só o que falta, e o resto fica em Ver tudo', async ({ page }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await semViagemAberta(page);
+  const chave = '35261211222333000181550010000012341876543218';
+  const parte = (nome: string, documento: string, municipio: string, uf: string, cep: string) => ({ nome, documento, ie: null, logradouro: 'RUA DAS FLORES', numero: '100', bairro: 'CENTRO', municipio, uf, cep });
+  await responder(page, {
+    'danfe.ler_pdf': {
+      chave, remetente: parte('ATACADO FICTICIO LTDA', '11222333000181', 'Goiânia', 'GO', '74000000'), destinatario: parte('MERCADO DESTINO LTDA', '44555666000181', 'Uberlândia', 'MG', '38400000'),
+      transportador: {}, modalidade: '0', valor_carga: 3030, peso: 1500.5, produto: 'ARROZ TIPO 2 SACO 50KG', ncm: '10063021', itens: [], origem: 'texto',
+      conferencia: { chave, erro: null }, sugestao: { subcontratacao: false, toma: '0', motivo: 'Modalidade do frete 0 na DANFE: quem paga é o remetente.' },
+    },
+  });
+  await page.goto('/emissor/nota');
+  const escolher = page.waitForEvent('filechooser');
+  await page.getByText('Enviar o PDF da DANFE').click();
+  await (await escolher).setFiles({ name: 'danfe.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 ficticio') });
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  await expect(page.getByRole('heading', { name: 'Falta só isto' })).toBeInViewport(); // abre no topo, sem herdar a rolagem
+  await capturar(page, 'falta-so-isto');
+  await expect(page.getByLabel('Valor do frete que você recebe (R$)')).toBeVisible();
+  for (const veioDaDanfe of ['Produto', 'Peso (kg)', 'Nome do remetente', 'Cidade de origem']) await expect(page.getByLabel(veioDaDanfe, { exact: true })).toHaveCount(0);
+  await page.getByLabel('Valor do frete que você recebe (R$)').fill('4500');
+  await capturar(page, 'falta-so-isto-fim');
+  await page.getByRole('button', { name: 'Ver tudo' }).click();
+  await expect(page.getByLabel('Peso (kg)')).toHaveValue('1.500,5');
+  await expect(page.getByLabel('Valor do frete que você recebe (R$)')).toHaveValue('4.500,00');
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await expect(page.getByRole('heading', { name: 'Confira a sua Nota' })).toBeVisible();
+});
+
+test('sem sinal, a Nota fica no aparelho, reabre pelo Início e sobe uma vez só', async ({ page, context }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await semViagemAberta(page);
+  await page.goto('/emissor/nota');
+  await page.getByRole('button', { name: 'Preencher à mão' }).click();
+  await page.getByLabel('Cidade de origem').fill('Goiânia');
+  await semSinal(context, true);
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await expect(page.getByText(/^Sem sinal: o rascunho está guardado neste aparelho/).first()).toBeVisible();
+  await capturar(page, 'sem-sinal');
+  // Quem parou no meio volta ao rascunho pelo Início e continua, ainda sem sinal.
+  await page.getByRole('link', { name: 'Início', exact: true }).first().click();
+  await expect(page.getByText('Sem conexão', { exact: false })).toHaveCount(0);
+  await expect(page.getByText('Tirar foto da DANFE')).toHaveCount(0);
+  await capturar(page, 'inicio-sem-sinal');
+  await page.getByRole('link', { name: 'Continuar preenchendo' }).click();
+  // A tela da Nota anterior continua montada, escondida: vale a que a pessoa vê, aberta pelo id do rascunho.
+  await expect(page).toHaveURL(/\/nota\?rascunho=/);
+  await expect(page.getByText(/^Rascunho guardado neste aparelho/).filter({ visible: true })).toHaveCount(0);
+  const origem = page.getByLabel('Cidade de origem').filter({ visible: true });
+  await expect(origem).toHaveValue('Goiânia');
+  await origem.fill('Anápolis');
+  // O sinal volta com o rascunho aberto: a cópia velha não sobe por baixo; a nova sobe no Conferir, numa Nota só.
+  const subidas: any[] = [];
+  page.on('request', (r) => r.url().includes('emissao.salvar') && subidas.push(r.postDataJSON()));
+  await semSinal(context, false);
+  await expect(page.getByText(/^Este rascunho ainda não é documento/)).toBeVisible();
+  expect(subidas).toEqual([]);
+  await page.getByRole('button', { name: 'Conferir' }).filter({ visible: true }).click();
+  await expect(page.getByRole('heading', { name: 'Confira a sua Nota' })).toBeVisible({ timeout: 30_000 });
+  expect(subidas.map((c) => c.origem_municipio)).toEqual(['Anápolis']);
+  await expect(page.getByText(/ainda não é documento e a carga/)).toHaveCount(0);
+  // Voltar até a primeira tela, que tinha "Goiânia": ela não pode mandar a versão antiga por cima.
+  await page.goBack();
+  await expect(page).toHaveURL(/\/inicio/);
+  await page.goBack();
+  await expect(page.getByText(/^Este rascunho não está mais neste aparelho/).filter({ visible: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Conferir' }).filter({ visible: true })).toHaveCount(0);
+  expect(subidas).toHaveLength(1);
+});
+
+test('sem sinal, o rascunho parado no Conferir sobe sozinho quando o sinal volta', async ({ page, context }) => {
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await semViagemAberta(page);
+  await page.goto('/emissor/nota');
+  await page.getByRole('button', { name: 'Preencher à mão' }).click();
+  await page.getByLabel('Cidade de origem').fill('Goiânia');
+  await semSinal(context, true);
+  await page.getByRole('button', { name: 'Conferir' }).click();
+  await expect(page.getByText(/^Rascunho guardado neste aparelho/)).toBeVisible();
+  await semSinal(context, false);
+  await expect(page.getByRole('link', { name: 'Sua nota está pronta, confira e toque em Emitir.' })).toBeVisible({ timeout: 30_000 });
+});
+
+test('o caminhoneiro com CNPJ cancela a Nota autorizada antes da viagem', async ({ page }) => {
+  test.slow();
+  semear(); // a Nota autorizada do seed, com a viagem ainda aberta: os testes de cima a encerram
+  esquecerTodos();
+  await entrarNoApp(page, 'tac_cnpj');
+  await emitirPorEsteAparelho(page, 'tac_cnpj');
+  await abrir(page, 'Autorizada');
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
+  await page.getByRole('button', { name: 'Não, o caminhão não saiu' }).click();
+  await capturar(page, 'cancelar-motivos');
+  await page.getByRole('radio', { name: 'O frete não aconteceu' }).click();
+  await page.getByRole('button', { name: 'Confirmar o cancelamento' }).click();
+  await expect(page.getByText(/^CT-e.* cancelado$/).first()).toBeVisible({ timeout: 30_000 });
+  await capturar(page, 'cancelada');
+});

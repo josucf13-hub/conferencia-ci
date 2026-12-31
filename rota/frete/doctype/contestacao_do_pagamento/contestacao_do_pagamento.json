@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "autoname": "field:pagamento",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "O Contratado marcou Não recebi (#104). A Empresa tem 2 dias úteis para pagar ou enviar o comprovante; depois, decidir em 5 dias úteis.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pagamento",
+  "frete",
+  "parcela",
+  "carga",
+  "contratante",
+  "coluna_prazo",
+  "valor",
+  "vence_em",
+  "pedida_em",
+  "responder_ate",
+  "decidir_ate",
+  "secao_prova",
+  "comprovante",
+  "comprovante_em",
+  "coluna_conta",
+  "conta",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "pagamento",
+   "fieldtype": "Link",
+   "label": "Pagamento",
+   "options": "Pagamento do Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "parcela",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parcela",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor (R$)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vence_em",
+   "fieldtype": "Datetime",
+   "label": "Venceu em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pedida_em",
+   "fieldtype": "Datetime",
+   "label": "Marcado Não recebi em",
+   "read_only": 1
+  },
+  {
+   "description": "2 dias úteis depois do Não recebi.",
+   "fieldname": "responder_ate",
+   "fieldtype": "Datetime",
+   "label": "A Empresa responde até",
+   "read_only": 1
+  },
+  {
+   "description": "5 dias úteis depois do prazo da Empresa.",
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Decidir até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_prova",
+   "fieldtype": "Section Break",
+   "label": "Para conferir"
+  },
+  {
+   "description": "O mais novo. Os anteriores ficam nos anexos.",
+   "fieldname": "comprovante",
+   "fieldtype": "Attach",
+   "label": "Comprovante da Empresa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comprovante_em",
+   "fieldtype": "Datetime",
+   "label": "Enviado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_conta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "description": "Só o final, para comparar com o comprovante.",
+   "fieldname": "conta",
+   "fieldtype": "Small Text",
+   "label": "Conta de quem recebe",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "default": "Com a Empresa",
+   "description": "Dívida confirmada impede a Empresa de publicar e contratar até pagar. Recebido é o Contratado quem marca, no app.",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Com a Empresa\nAberta\nDívida confirmada\nPago no prazo\nPago com atraso\nRecebido",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Obrigatório. Os dois lados leem este texto no app.",
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Contestacao do Pagamento",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

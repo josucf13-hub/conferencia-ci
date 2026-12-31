@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Quem administra uma Entidade no app (#118). A equipe convida o da primeira Entidade da rede; ele convida os de baixo.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entidade",
+  "cpf",
+  "email",
+  "coluna",
+  "situacao",
+  "pessoa",
+  "aceito_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "entidade",
+   "fieldtype": "Link",
+   "label": "Entidade",
+   "options": "Entidade",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "reqd": 1,
+   "options": "Email",
+   "set_only_once": 1,
+   "description": "O convite vai para este e-mail, e só entra quem usa os dois."
+  },
+  {
+   "fieldname": "coluna",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Convidado\nAtivo\nRetirado",
+   "default": "Convidado",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Retirado tira o acesso na hora."
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "aceito_em",
+   "fieldtype": "Datetime",
+   "label": "Aceito em",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Admin da Entidade",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "entidade"
+}

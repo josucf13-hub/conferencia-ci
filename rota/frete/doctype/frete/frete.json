@@ -1,0 +1,567 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-25 22:30:00.000000",
+ "description": "A contratação de um Contratado para levar uma Carga (#95), ou um Frete que o Caminhoneiro fechou fora do app (#107).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "carga",
+  "situacao",
+  "modalidade",
+  "contrato",
+  "contratante",
+  "frete_pai",
+  "mdfe_de_quem_leva",
+  "caminhoneiro",
+  "transportadora",
+  "mesma_pessoa",
+  "convite_vence_em",
+  "contratado_em",
+  "concluido_em",
+  "motivo_do_cancelamento",
+  "culpa",
+  "secao_caminhao",
+  "veiculo",
+  "reboques",
+  "placas",
+  "eixos",
+  "capacidade_kg",
+  "distancia_km",
+  "condutor_cpf",
+  "secao_valor",
+  "valor",
+  "ibs",
+  "cbs",
+  "total",
+  "piso",
+  "tabela_do_piso",
+  "adiantamento",
+  "forma_de_pagamento",
+  "prazo_dias_uteis",
+  "estadia_tonelada_hora",
+  "quem_paga",
+  "eixos_do_valor",
+  "km_do_valor",
+  "complementos",
+  "secao_ciot",
+  "ciot_quem_gera",
+  "destinatario_documento",
+  "ciots",
+  "secao_vale_pedagio",
+  "vale_pedagio",
+  "vale_pedagio_fornecedor",
+  "vale_pedagio_comprovante",
+  "vale_pedagio_valor",
+  "vale_pedagio_pagador",
+  "vale_pedagio_categoria",
+  "secao_dividida",
+  "dividida",
+  "dividida_fechada_em",
+  "pedagio",
+  "secao_externo",
+  "externo_nome",
+  "externo_documento",
+  "tipo_carga",
+  "produto",
+  "ncm",
+  "peso_kg",
+  "paradas",
+  "divisao",
+  "secao_processo",
+  "processo_em_andamento"
+ ],
+ "fields": [
+  {
+   "fieldname": "mesma_pessoa",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "Mesma pessoa dos dois lados",
+   "read_only": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "description": "Quem contrata e quem leva têm alguém em comum, pelo CPF, no momento em que o Frete fechou (#122). Não conta na Reputação."
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "description": "Vazia no Frete externo, que o Caminhoneiro fechou fora do app."
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Convidado\nContratado\nEm execução\nCancelamento pendente\nConcluído\nCancelado",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "modalidade",
+   "fieldtype": "Select",
+   "label": "Modalidade",
+   "options": "Candidatura\nAceite imediato\nConvite\nContrato por período\nExterno",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "contrato",
+   "fieldtype": "Link",
+   "label": "Contrato por período",
+   "options": "Contrato por Periodo",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Só na modalidade Contrato por período (#116).",
+   "depends_on": "eval:doc.contrato"
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Contratante",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1,
+   "description": "Vazio no Frete externo: quem contratou não tem conta."
+  },
+  {
+   "fieldname": "frete_pai",
+   "fieldtype": "Link",
+   "label": "Frete da Transportadora que repassou",
+   "options": "Frete",
+   "description": "Vazio no Frete direto. Quem leva não vê este campo (#114).",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "mdfe_de_quem_leva",
+   "fieldtype": "Check",
+   "label": "Quem leva emite o MDF-e",
+   "read_only": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "search_index": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "convite_vence_em",
+   "fieldtype": "Datetime",
+   "label": "Convite vence em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratado_em",
+   "fieldtype": "Datetime",
+   "label": "Contratado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "concluido_em",
+   "fieldtype": "Datetime",
+   "label": "Concluído em",
+   "read_only": 1,
+   "description": "Viagem Entregue, com o comprovante e os documentos (#102)."
+  },
+  {
+   "fieldname": "motivo_do_cancelamento",
+   "fieldtype": "Select",
+   "label": "Motivo do cancelamento",
+   "options": "\nConvite recusado ou vencido\nValor abaixo do piso da ANTT\nCaminhoneiro desistiu\nVeículo indisponível\nCarga cancelada\nDados da carga errados\nForça maior\n24 horas sem carregar\nCarga da Transportadora cancelada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "culpa",
+   "fieldtype": "Select",
+   "label": "De quem é a culpa do cancelamento",
+   "options": "\nNinguém\nContratado\nPublicador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_caminhao",
+   "fieldtype": "Section Break",
+   "label": "Caminhão"
+  },
+  {
+   "fieldname": "veiculo",
+   "fieldtype": "Link",
+   "label": "Caminhão",
+   "options": "Veiculo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reboques",
+   "fieldtype": "JSON",
+   "label": "Reboques",
+   "description": "Nomes dos Veiculos do tipo Reboque, na ordem escolhida.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "placas",
+   "fieldtype": "Data",
+   "label": "Placas",
+   "description": "Caminhão e reboques, como estavam no cadastro.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos do conjunto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capacidade_kg",
+   "fieldtype": "Float",
+   "label": "Capacidade do conjunto (kg)",
+   "precision": "2",
+   "read_only": 1,
+   "description": "Do cadastro, na hora de fechar. Zero quando falta a de algum veículo. É a base da Estadia."
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Float",
+   "label": "Distância com estes eixos (km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "condutor_cpf",
+   "fieldtype": "Data",
+   "label": "CPF de quem dirige",
+   "length": 11,
+   "search_index": 1,
+   "description": "Vazio na Transportadora até a atribuição da Viagem.",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "secao_valor",
+   "fieldtype": "Section Break",
+   "label": "Valor e pagamento"
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor do frete (R$)",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ibs",
+   "fieldtype": "Currency",
+   "label": "IBS previsto (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cbs",
+   "fieldtype": "Currency",
+   "label": "CBS prevista (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total previsto com imposto (R$)",
+   "description": "Vazio quando não deu para calcular na contratação. O que vale é o total da Nota.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "piso",
+   "fieldtype": "Currency",
+   "label": "Piso da ANTT com estes eixos (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tabela_do_piso",
+   "fieldtype": "Link",
+   "label": "Tabela do piso usada",
+   "options": "Tabela do Piso",
+   "read_only": 1
+  },
+  {
+   "fieldname": "adiantamento",
+   "fieldtype": "Currency",
+   "label": "Adiantamento (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "forma_de_pagamento",
+   "fieldtype": "Data",
+   "label": "Forma de pagamento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prazo_dias_uteis",
+   "fieldtype": "Int",
+   "label": "Prazo para quitar (dias úteis)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "estadia_tonelada_hora",
+   "fieldtype": "Currency",
+   "label": "Estadia por tonelada e hora (R$)",
+   "read_only": 1,
+   "description": "O combinado na Carga, se acima do Valor da Estadia."
+  },
+  {
+   "fieldname": "quem_paga",
+   "fieldtype": "Data",
+   "label": "Quem paga o frete",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos_do_valor",
+   "fieldtype": "Int",
+   "label": "Eixos com que o valor foi combinado",
+   "description": "Se o caminhão trocado pede piso maior que o destes eixos, a diferença veio da troca, e não da tabela.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "km_do_valor",
+   "fieldtype": "Float",
+   "label": "Distância com que o valor foi combinado (km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "complementos",
+   "fieldtype": "JSON",
+   "label": "Complementos do valor",
+   "description": "A diferença do valor que subiu depois do CT-e autorizado, com a referência da Nota complementar de cada uma.",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "secao_ciot",
+   "fieldtype": "Section Break",
+   "label": "CIOT"
+  },
+  {
+   "fieldname": "ciot_quem_gera",
+   "fieldtype": "Select",
+   "label": "Quem gera o CIOT",
+   "options": "\nContratante\nContratado",
+   "description": "Previsto na contratação e refeito na hora do CIOT, que é o que vale.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "destinatario_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem recebe",
+   "length": 14,
+   "description": "A ANTT pede no CIOT que o app gera (#113). Quem atribui o caminhão informa.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciots",
+   "fieldtype": "Table",
+   "label": "CIOTs",
+   "options": "CIOT do Frete",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_vale_pedagio",
+   "fieldtype": "Section Break",
+   "label": "Vale-Pedágio"
+  },
+  {
+   "fieldname": "vale_pedagio",
+   "fieldtype": "Select",
+   "label": "Vale-Pedágio",
+   "options": "\nInformado\nRota sem pedágio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vale_pedagio_fornecedor",
+   "fieldtype": "Data",
+   "label": "CNPJ da fornecedora do vale-pedágio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vale_pedagio_comprovante",
+   "fieldtype": "Data",
+   "label": "Número do comprovante de compra (IDVPO)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vale_pedagio_valor",
+   "fieldtype": "Currency",
+   "label": "Valor do vale-pedágio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vale_pedagio_pagador",
+   "fieldtype": "Data",
+   "label": "CNPJ de quem pagou o vale-pedágio",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vale_pedagio_categoria",
+   "fieldtype": "Data",
+   "label": "Categoria do veículo (categCombVeic do MDF-e)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_dividida",
+   "fieldtype": "Section Break",
+   "label": "Carga dividida"
+  },
+  {
+   "fieldname": "dividida",
+   "fieldtype": "Data",
+   "label": "Marca da Carga dividida",
+   "description": "A mesma nos dois Fretes que vão no mesmo caminhão. Nenhum dos lados lê (#117).",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "dividida_fechada_em",
+   "fieldtype": "Datetime",
+   "label": "Caminhão fechado em",
+   "permlevel": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pedagio",
+   "fieldtype": "Currency",
+   "label": "Parte do pedágio",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "O pedágio da Viagem dividido entre as duas cargas. Vai destacado no CT-e e entra no valor a pagar (#117)."
+  },
+  {
+   "depends_on": "eval:doc.modalidade == 'Externo'",
+   "fieldname": "secao_externo",
+   "fieldtype": "Section Break",
+   "label": "Frete externo"
+  },
+  {
+   "description": "Dado de terceiro, sem conta no app: ninguém lê pela API nem pelo Desk. Só o dono do Frete vê, na tela dele.",
+   "fieldname": "externo_nome",
+   "fieldtype": "Data",
+   "label": "Nome de quem contratou",
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "externo_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem contratou",
+   "length": 14,
+   "permlevel": 2,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tipo_carga",
+   "fieldtype": "Data",
+   "label": "Tipo de carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "produto",
+   "fieldtype": "Data",
+   "label": "Produto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ncm",
+   "fieldtype": "Data",
+   "label": "NCM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "peso_kg",
+   "fieldtype": "Float",
+   "label": "Peso (kg)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paradas",
+   "fieldtype": "Table",
+   "label": "Paradas",
+   "options": "Parada da Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "divisao",
+   "fieldtype": "Table",
+   "label": "Divisão entre as entregas",
+   "options": "Entrega da Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_processo",
+   "fieldtype": "Section Break",
+   "label": "Prazo de guarda"
+  },
+  {
+   "default": "0",
+   "description": "Marque enquanto houver processo judicial ou administrativo sobre este Frete. Nada dele se apaga até desmarcar (#124).",
+   "fieldname": "processo_em_andamento",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Processo em andamento"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Frete",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

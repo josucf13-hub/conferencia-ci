@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 05:00:00.000000",
+ "description": "Cheguei, Liberado (#100) ou comprovante da entrega: o canhoto ou a confirmação do Recebedor (#102). Prova: não muda depois de gravado.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "parada",
+  "tipo",
+  "hora",
+  "offline",
+  "contestavel",
+  "motivos",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "secao_comprovante",
+  "recebedor_nome",
+  "recebedor_cpf",
+  "ressalva",
+  "recebedor",
+  "secao_foto",
+  "foto",
+  "foto_hash",
+  "secao_posicao",
+  "distancia_m",
+  "raio_m",
+  "latitude",
+  "longitude",
+  "precisao_m",
+  "secao_recebido",
+  "recebido_em",
+  "relogios",
+  "id_local"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "read_only": 1,
+   "options": "Viagem",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Parada da Carga",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "description": "O nome da linha em Parada da Carga."
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "read_only": 1,
+   "options": "Chegada\nSaída\nCanhoto\nConfirmação",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "hora",
+   "fieldtype": "Datetime",
+   "label": "Hora",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "A que vale: a do servidor, ou a reconstruída quando o registro veio sem sinal."
+  },
+  {
+   "fieldname": "offline",
+   "fieldtype": "Check",
+   "label": "Offline",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Feito sem sinal e enviado depois."
+  },
+  {
+   "fieldname": "contestavel",
+   "fieldtype": "Check",
+   "label": "Pode ser contestado",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Sem sinal, fora do raio ou sem localização confiável. Com foto e GPS dentro do raio, vale sempre."
+  },
+  {
+   "fieldname": "motivos",
+   "fieldtype": "Small Text",
+   "label": "Por que pode ser contestado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Contratante",
+   "read_only": 1,
+   "options": "Empresa",
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Contratado: Caminhoneiro",
+   "read_only": 1,
+   "options": "Caminhoneiro",
+   "search_index": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "read_only": 1,
+   "options": "Empresa",
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "secao_comprovante",
+   "fieldtype": "Section Break",
+   "label": "Comprovante da entrega",
+   "depends_on": "eval:['Canhoto', 'Confirmação'].includes(doc.tipo)"
+  },
+  {
+   "fieldname": "recebedor_nome",
+   "fieldtype": "Data",
+   "label": "Quem recebeu",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recebedor_cpf",
+   "fieldtype": "Data",
+   "label": "3 primeiros números do CPF",
+   "read_only": 1,
+   "length": 3,
+   "description": "Só os 3 primeiros: o app não pede nem guarda o resto."
+  },
+  {
+   "fieldname": "ressalva",
+   "fieldtype": "Small Text",
+   "label": "Ressalva",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recebedor",
+   "fieldtype": "Link",
+   "label": "Recebedor",
+   "read_only": 1,
+   "options": "Recebedor",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "secao_foto",
+   "fieldtype": "Section Break",
+   "label": "Foto"
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach",
+   "label": "Foto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "foto_hash",
+   "fieldtype": "Data",
+   "label": "SHA-256 da foto",
+   "read_only": 1,
+   "description": "Calculado pelo servidor e igual ao que o aparelho mandou."
+  },
+  {
+   "fieldname": "secao_posicao",
+   "fieldtype": "Section Break",
+   "label": "Posição"
+  },
+  {
+   "fieldname": "distancia_m",
+   "fieldtype": "Int",
+   "label": "Distância até o local da Parada (m)",
+   "read_only": 1,
+   "description": "Medida pelo servidor. Fica 0 quando os motivos dizem \"Sem localização\" ou \"Local da Parada sem confirmação\": aí não há medida."
+  },
+  {
+   "fieldname": "raio_m",
+   "fieldtype": "Int",
+   "label": "Raio na hora do registro (m)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "read_only": 1,
+   "precision": "6",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "read_only": 1,
+   "precision": "6",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "precisao_m",
+   "fieldtype": "Float",
+   "label": "Precisão (m)",
+   "read_only": 1,
+   "precision": "1",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "secao_recebido",
+   "fieldtype": "Section Break",
+   "label": "Como chegou"
+  },
+  {
+   "fieldname": "recebido_em",
+   "fieldtype": "Datetime",
+   "label": "Recebido em",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "relogios",
+   "fieldtype": "JSON",
+   "label": "Relógios do aparelho",
+   "read_only": 1,
+   "permlevel": 1,
+   "description": "O que o aparelho mandou: hora dele e relógio que só anda para a frente, no registro, no envio e no último contato com o servidor."
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "label": "Id no aparelho",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1,
+   "description": "O mesmo registro enviado duas vezes conta uma."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Registro da Parada",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

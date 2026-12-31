@@ -1,0 +1,63 @@
+import { a1DoNovo, capturar, entrarNoApp, escolherArquivo, expect, logins, percorrerTelas, preencherDaFoto, test } from './apoio';
+const pontuar = (c: string) => c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5'); // o CNPJ na tela vai pontuado
+
+test('o caminhoneiro com CNPJ novo entra com código, se cadastra, envia o A1, emite a primeira Nota, ganha o teste grátis e assina', async ({ page }) => {
+  test.slow(); // o caminho inteiro de quem chega, com todas as telas abertas antes, no meio e depois do cadastro
+  const novo = logins().novos.tac;
+  await entrarNoApp(page, 'novo', novo);
+  await percorrerTelas(page);
+  await page.goto('/emissor/documentos');
+  await page.getByRole('radio', { name: 'Tenho CNPJ' }).click();
+  const a1 = a1DoNovo('tac');
+  await escolherArquivo(page, 'Escolher o arquivo', 'a1-ficticio.pfx', a1.pfx);
+  await page.getByLabel('Senha do certificado').fill(a1.senha);
+  await expect(page.getByText(/PIN/)).toHaveCount(0); // a proteção é desligada por padrão
+  await page.getByRole('button', { name: 'Enviar certificado' }).click();
+  await expect(page.getByText(new RegExp(`^${novo.razao_social}, CNPJ ${pontuar(novo.cnpj!).replace(/[./]/g, '\\$&')}$`))).toBeVisible({ timeout: 15_000 });
+  await capturar(page, 'cadastro-voce');
+  // Parou no meio e voltou: nada quebra, e Documentos abre no passo seguinte, sem perguntar de novo como emite.
+  await percorrerTelas(page, ['inicio', 'notas', 'plano', 'eu', 'empresa', 'nota', 'documentos']);
+  await expect(page.getByRole('heading', { name: 'Passo 2 de 4: Você' })).toBeVisible();
+
+  await expect(page.getByRole('radio', { name: 'MEI', exact: true })).toBeChecked(); // o regime e o endereço vêm da Receita
+  await page.getByLabel('Inscrição estadual').fill('123456789');
+  await page.getByRole('radio', { name: 'Não, este é o primeiro' }).click();
+  await page.getByLabel('Celular').fill('61988887777');
+  await page.getByLabel('Nome', { exact: true }).fill('TAC NOVO DEMONSTRACAO');
+  await page.getByRole('textbox', { name: 'RNTRC' }).fill('12345678');
+  await page.getByRole('radio', { name: 'Sim, é o da empresa' }).click();
+  await page.getByLabel('Chave PIX onde recebe o frete').fill(novo.email);
+  await page.getByRole('button', { name: 'Vim por uma associação ou sindicato' }).click();
+  await page.getByRole('radio', { name: 'Entidade de demonstração' }).click();
+  await page.getByRole('checkbox', { name: /^Autorizo o Fechou Frete a guardar/ }).click(); // sem a autorização, a Entidade não é gravada (#118)
+  await page.getByRole('button', { name: 'Salvar e continuar' }).click();
+
+  await page.getByRole('radio', { name: 'Truck' }).click();
+  await page.getByRole('radio', { name: 'Baú' }).click();
+  await page.getByLabel('Placa', { exact: true }).fill('NOV1A23');
+  await page.getByLabel(/tara/).fill('8500');
+  await expect(page.getByLabel('UF da placa')).toHaveValue('GO');
+  await capturar(page, 'cadastro-caminhao');
+  await page.getByRole('button', { name: 'Salvar veículo' }).click();
+  await page.getByRole('button', { name: 'Não tenho apólice, terminar' }).click();
+  await expect(page).toHaveURL(/\/inicio$/);
+
+  await percorrerTelas(page);
+  await preencherDaFoto(page);
+  await expect(page.getByRole('heading', { name: 'Confira a sua Nota' })).toBeVisible();
+  await page.getByRole('button', { name: 'Emitir', exact: true }).click();
+  // Sem averbação ainda: o CT-e sai, e a tela diz o que falta para o MDF-e.
+  await expect(page.getByText(/Você ainda não pode sair/).first()).toBeVisible({ timeout: 30_000 });
+  await capturar(page, 'primeira-nota-averbacao');
+  await page.getByLabel('Número da averbação').fill('12345');
+  await page.getByRole('button', { name: 'Emitir o MDF-e' }).click();
+  await expect(page.getByRole('heading', { name: 'Autorizada. O caminhão pode sair.' })).toBeVisible({ timeout: 30_000 });
+  await capturar(page, 'primeira-nota');
+
+  await page.goto('/emissor/plano');
+  await expect(page.getByText(/^Acaba em \d{2}\/\d{2}\/\d{4}$/)).toBeVisible();
+  await capturar(page, 'plano-teste');
+  await page.getByRole('button', { name: 'Assinar', exact: true }).click(); // a página do Asaas não abre: o teste bloqueia hosts de fora
+  await expect(page.getByRole('heading', { name: /^(Plano assinado|Seu plano está em dia)$/ })).toBeVisible();
+  await capturar(page, 'plano-assinado');
+});

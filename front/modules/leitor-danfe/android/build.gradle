@@ -1,0 +1,20 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'br.com.bomtrecho.leitordanfe'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.leitordanfe"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // O modelo de texto latino vai dentro do app (uns 4 MB por arquitetura): lê sem rede e sem baixar nada na primeira vez.
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
+}

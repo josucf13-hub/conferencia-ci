@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 18:00:00.000000",
+ "description": "Certificado do Emitente. A chave fica cifrada em envelope fora deste documento (ADR 0007): aqui só o que é público.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "emitente",
+  "cnpj",
+  "titular",
+  "tipo",
+  "situacao",
+  "parceiro",
+  "cpf_titular",
+  "coluna_validade",
+  "validade",
+  "emissor",
+  "numero_serie",
+  "aviso_vencimento",
+  "revogacao_conferida_em",
+  "arquivo",
+  "removido_em",
+  "apagar_em",
+  "secao_publico",
+  "certificado_pem",
+  "emissor_pem"
+ ],
+ "fields": [
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "read_only": 1,
+   "description": "Vazio enquanto o certificado enviado por parceiro aguarda o titular."
+  },
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "length": 14,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "titular",
+   "fieldtype": "Data",
+   "label": "Titular",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Link",
+   "label": "Tipo",
+   "options": "Tipo de Certificado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Ativo\nVencido\nRevogado\nRemovido\nSubstituído\nAguardando o titular",
+   "default": "Ativo",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "parceiro",
+   "fieldtype": "Link",
+   "label": "Parceiro que enviou",
+   "options": "Parceiro de Certificado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cpf_titular",
+   "fieldtype": "Data",
+   "label": "CPF do titular",
+   "description": "No e-CPF do produtor rural, o titular do certificado. No enviado pelo parceiro, quem confirma no app.",
+   "length": 11,
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_validade",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "validade",
+   "fieldtype": "Date",
+   "label": "Vale até",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "emissor",
+   "fieldtype": "Data",
+   "label": "Certificadora (AC)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "numero_serie",
+   "fieldtype": "Data",
+   "label": "Número de série",
+   "read_only": 1
+  },
+  {
+   "description": "O último aviso de vencimento enviado: 30, 15 ou 7 dias antes.",
+   "fieldname": "aviso_vencimento",
+   "fieldtype": "Int",
+   "label": "Último aviso (dias antes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "revogacao_conferida_em",
+   "fieldtype": "Datetime",
+   "label": "Revogação conferida em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arquivo",
+   "fieldtype": "Data",
+   "label": "Nome do arquivo enviado",
+   "description": "Só o titular vê, no app.",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "removido_em",
+   "fieldtype": "Datetime",
+   "label": "Chave apagada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "apagar_em",
+   "fieldtype": "Date",
+   "label": "Apagar em",
+   "read_only": 1,
+   "description": "Enviado por parceiro e ainda não confirmado: é apagado nesta data. Marcada quando o titular é avisado (#84)."
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "secao_publico",
+   "fieldtype": "Section Break",
+   "label": "Parte pública, para a conferência diária"
+  },
+  {
+   "fieldname": "certificado_pem",
+   "fieldtype": "Long Text",
+   "label": "Certificado (PEM, sem a chave)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "emissor_pem",
+   "fieldtype": "Long Text",
+   "label": "Certificado da AC (PEM)",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Certificado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "titular",
+ "search_fields": "cnpj,titular"
+}

@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Cursor único da leitura do DFeDistPAA por NSU.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ult_nsu",
+  "max_nsu",
+  "ultimo_cstat",
+  "ultima_leitura",
+  "proxima_leitura"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "ult_nsu",
+   "fieldtype": "Data",
+   "label": "ultNSU",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_nsu",
+   "fieldtype": "Data",
+   "label": "maxNSU",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ultimo_cstat",
+   "fieldtype": "Data",
+   "label": "Último cStat",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ultima_leitura",
+   "fieldtype": "Datetime",
+   "label": "Última leitura",
+   "read_only": 1
+  },
+  {
+   "description": "3 minutos depois de 117 (nenhum documento) ou de uma rejeição.",
+   "fieldname": "proxima_leitura",
+   "fieldtype": "Datetime",
+   "label": "Próxima leitura",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Cursor do DFeDistPAA",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

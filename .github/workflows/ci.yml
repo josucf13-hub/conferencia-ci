@@ -1,0 +1,175 @@
+name: CI
+
+# Todo push passa pelos testes. Na main, a imagem vai para o GHCR e, se a
+# variável HOMOLOGACAO_ATIVA do repositório valer "true", para a homologação.
+# Em outro branch, a imagem só é construída (sem publicar) quando a mensagem
+# do commit tem [imagem].
+on:
+  push:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  regras:
+    name: Regras estáticas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # a regra do "modified" compara com os pais do commit e com a main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Testes das próprias regras
+        run: python -m unittest discover -s ci -v
+      - name: Auditor da trilha do Marco Civil (#73)
+        run: python -m unittest discover -s servicos/auditor-trilha -v
+      - name: Link de DocType, get_all/ignore_permissions no Emissor e no Frete (ADR 0004, ADR 0009), "modified" dos JSON e Version no Emissor
+        run: python ci/regras.py
+      - name: Imports entre módulos (import-linter)
+        run: |
+          pip install "import-linter~=2.18"
+          lint-imports
+
+  seguranca:
+    name: Trivy e Semgrep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Trivy nas dependências e segredos do repositório (docs/arquitetura.md, Segurança)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0, SHA fixo: a action já teve tags comprometidas (notas da v0.35.0)
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      # As mesmas regras e o mesmo comando do linter que o Frappe gera para apps (frappe/utils/boilerplate.py);
+      # Nenhuma regra fica de fora. Cada exceção é marcada na linha como "# nosemgrep: <id da regra>  # motivo";
+      # o texto depois de "nosemgrep:" é lido como id de regra, então o motivo vai num comentário à parte.
+      - name: Semgrep com as regras do Frappe
+        run: |
+          git clone --depth 1 https://github.com/frappe/semgrep-rules.git ../frappe-semgrep-rules
+          pip install semgrep
+          semgrep scan --error --config ../frappe-semgrep-rules/rules rota
+
+  front:
+    name: Front (Jest e export web)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v7
+        with:
+          name: emissor-web
+          path: rota/public/emissor
+          include-hidden-files: true
+
+  servidor:
+    name: Testes de integração (Frappe + MariaDB)
+    needs: front
+    runs-on: ubuntu-latest
+    services:
+      redis-cache:
+        image: redis:alpine
+        ports: ["13000:6379"]
+      redis-queue:
+        image: redis:alpine
+        ports: ["11000:6379"]
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=2s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Cliente MariaDB e Pango (PDF do DACTE)
+        run: sudo apt-get update && sudo apt-get install -y mariadb-client libpango-1.0-0 libpangoft2-1.0-0
+      - name: Bench
+        run: |
+          pip install frappe-bench
+          # Com os assets do Frappe, como na imagem: sem o sites/assets/assets.json o e-mail do segundo
+          # fator (CSS do e-mail) quebra com AttributeError e o login do Admin da CNTA volta 500.
+          bench init --skip-redis-config-generation --frappe-branch version-16 \
+            --python "$(which python)" ~/frappe-bench
+      - name: App e site
+        working-directory: /home/runner/frappe-bench
+        run: |
+          bench get-app --skip-assets rota "$GITHUB_WORKSPACE"
+          bench setup requirements --dev
+          bench new-site --db-root-password root --admin-password admin --install-app rota test_site
+          bench --site test_site set-config allow_tests true
+          bench --site test_site set-config developer_mode 1  # o seed (rota/emissor/demonstracao.py) exige os dois
+        env:
+          CI: "Yes"
+      - name: Front exportado dentro do app
+        uses: actions/download-artifact@v8
+        with:
+          name: emissor-web
+          path: /home/runner/frappe-bench/apps/rota/rota/public/emissor
+      - name: XML contra os XSD oficiais (CT-e, MDF-e, NFS-e/DPS)
+        working-directory: /home/runner/frappe-bench
+        run: bench --site test_site run-tests --module rota.emissor.test_validacao_xml
+      - name: Todos os testes do app
+        working-directory: /home/runner/frappe-bench
+        run: bench --site test_site run-tests --app rota
+
+  imagem:
+    name: Imagem
+    needs: [regras, seguranca, servidor]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      # O runner traz ferramentas que a imagem não usa; sem tirá-las, a construção e a cópia carregada para o Trivy enchem o disco.
+      - name: Liberar disco do runner
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL && df -h /
+      - uses: docker/setup-buildx-action@v4
+      # Constrói e carrega no Docker local para o Trivy olhar antes de publicar; a segunda
+      # construção sai do cache e só publica (na main) a imagem que passou.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          tags: rota:trivy
+          cache-from: type=gha
+      - name: Trivy na imagem (docs/arquitetura.md, Segurança)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0, SHA fixo: a action já teve tags comprometidas (notas da v0.35.0)
+        env:
+          TRIVY_IGNOREFILE: .trivyignore.yaml # exceções com motivo e prazo
+        with:
+          image-ref: rota:trivy
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH

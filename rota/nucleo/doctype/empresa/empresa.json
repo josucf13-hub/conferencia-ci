@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Embarcador ou Empresa de transporte que entra com o próprio A1. O CNPJ vem do certificado.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "emitente",
+  "cnpj",
+  "razao_social",
+  "rntrc",
+  "ciot_equiparada"
+ ],
+ "fields": [
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "read_only": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "razao_social",
+   "fieldtype": "Data",
+   "label": "Razão social",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rntrc",
+   "fieldtype": "Data",
+   "label": "RNTRC"
+  },
+  {
+   "fieldname": "ciot_equiparada",
+   "fieldtype": "Check",
+   "label": "Equiparada a TAC na ANTT (CIOT digitado)",
+   "description": "Marcado pelo app quando a ANTT recusa o CIOT gerado para si (rejeição 314, regra B115)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Empresa",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "razao_social"
+}

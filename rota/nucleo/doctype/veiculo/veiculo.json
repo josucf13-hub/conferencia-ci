@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 14:00:00.000000",
+ "description": "Veículo de tração ou reboque do Caminhoneiro ou da frota da Empresa, com o proprietário.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "caminhoneiro",
+  "empresa",
+  "tipo",
+  "placa",
+  "tara",
+  "cap_kg",
+  "eixos",
+  "tp_rod",
+  "tp_car",
+  "uf",
+  "proprietario_sou_eu",
+  "proprietario_nome",
+  "proprietario_documento",
+  "proprietario_rntrc"
+ ],
+ "fields": [
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "Tração\nReboque",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "placa",
+   "fieldtype": "Data",
+   "label": "Placa",
+   "reqd": 1,
+   "length": 7,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tara",
+   "fieldtype": "Int",
+   "label": "Tara (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cap_kg",
+   "fieldtype": "Int",
+   "label": "Capacidade (kg)",
+   "description": "Obrigatória no reboque (capKG do veicReboque no MDF-e)."
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Número de eixos",
+   "description": "Para o CIOT gerado pelo app: tração de 2 a 4, reboque de 1 a 4 (regra B101 do DCS PEF)."
+  },
+  {
+   "fieldname": "tp_rod",
+   "fieldtype": "Select",
+   "label": "Tipo de rodado (tpRod)",
+   "options": "\n01\n02\n03\n04\n05\n06"
+  },
+  {
+   "fieldname": "tp_car",
+   "fieldtype": "Select",
+   "label": "Tipo de carroceria (tpCar)",
+   "options": "\n00\n01\n02\n03\n04\n05",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Select",
+   "label": "UF do licenciamento",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proprietario_sou_eu",
+   "fieldtype": "Check",
+   "label": "O proprietário sou eu",
+   "default": "1"
+  },
+  {
+   "fieldname": "proprietario_nome",
+   "fieldtype": "Data",
+   "label": "Nome do proprietário"
+  },
+  {
+   "fieldname": "proprietario_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do proprietário",
+   "length": 14
+  },
+  {
+   "fieldname": "proprietario_rntrc",
+   "fieldtype": "Data",
+   "label": "RNTRC do proprietário",
+   "length": 8
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-24 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Veiculo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "placa",
+ "search_fields": "placa"
+}

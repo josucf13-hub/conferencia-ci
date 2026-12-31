@@ -1,0 +1,163 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 10:00:00.000000",
+ "description": "ICMS do CT-e do Simples com excesso de sublimite (CRT 2) e do regime normal (CRT 3), por UF e vigência, mantido pelo contador da plataforma no papel Contador (#58). Linha sem CST é UF a completar e não emite. Cada mudança fica na trilha (Version) e é revisada antes de produção (Configuração do Emissor, ICMS revisado).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tipo_servico",
+  "uf_inicio",
+  "uf_fim",
+  "inicio_vigencia",
+  "fim_vigencia",
+  "coluna_icms",
+  "cst",
+  "aliquota",
+  "reducao_base",
+  "fcp",
+  "credito_presumido",
+  "codigo_beneficio",
+  "percentual_desonerado",
+  "beneficio_fora_do_cte",
+  "fonte"
+ ],
+ "fields": [
+  {
+   "default": "Normal",
+   "description": "Subcontratação: a linha do CT-e do subcontratado (tpServ 1). Na subcontratação, o Convênio ICMS 25/90, cláusula primeira, atribui o imposto à transportadora contratante, desde que inscrita no cadastro de contribuintes do estado de início da prestação. Sem a linha de subcontratação da UF, o CT-e do subcontratado do regime normal ou do Simples com excesso de sublimite não sai.",
+   "fieldname": "tipo_servico",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tipo de serviço",
+   "options": "Normal\nSubcontratação",
+   "reqd": 1
+  },
+  {
+   "fieldname": "uf_inicio",
+   "fieldtype": "Select",
+   "label": "UF de início da prestação",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "uf_fim",
+   "fieldtype": "Select",
+   "label": "UF de fim da prestação",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO",
+   "in_list_view": 1,
+   "description": "Vazio: linha interna, vale dentro da UF de início. Uma linha com a UF de fim vence. Entre UFs sem linha própria, o CT-e usa o CST e a redução da linha interna com a alíquota interestadual da Resolução do Senado 22/1989 (12%; do Sul e Sudeste para Norte, Nordeste, Centro-Oeste e ES, 7%)."
+  },
+  {
+   "fieldname": "inicio_vigencia",
+   "fieldtype": "Date",
+   "label": "Início da vigência",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fim_vigencia",
+   "fieldtype": "Date",
+   "label": "Fim da vigência"
+  },
+  {
+   "fieldname": "coluna_icms",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cst",
+   "fieldtype": "Select",
+   "label": "CST do ICMS",
+   "options": "\n00\n20\n40\n41\n51\n60\n90",
+   "in_list_view": 1,
+   "description": "Vazio: UF a completar, não emite. 00 tributação normal; 20 com redução de base; 40 isenta; 41 não tributada; 51 diferida; 60 cobrada por substituição (retida pelo tomador); 90 outros, inclusive devida a outra UF. Na linha interna, confira se o CST vale também entre UFs (benefício, redução ou ST da UF de início podem não valer no interestadual); se não valer, crie a linha da UF de fim."
+  },
+  {
+   "fieldname": "aliquota",
+   "fieldtype": "Float",
+   "precision": "2",
+   "label": "Alíquota (%)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reducao_base",
+   "fieldtype": "Float",
+   "precision": "2",
+   "label": "Redução da base (%)"
+  },
+  {
+   "depends_on": "eval:!doc.uf_fim || doc.uf_fim==doc.uf_inicio",
+   "description": "Adicional do fundo de combate à pobreza sobre o frete, se o estado cobra (até 2%; ADCT, art. 82, § 1º). Só entra na partilha: frete entre estados pago por não contribuinte, quando este é o estado de destino (Convênio ICMS 236/21, cláusula segunda, § 4º). Vazio: não cobra.",
+   "fieldname": "fcp",
+   "fieldtype": "Float",
+   "label": "Fundo de combate à pobreza (%)"
+  },
+  {
+   "depends_on": "eval:['60','90'].includes(doc.cst)",
+   "description": "Crédito presumido do transportador (Convênio ICMS 106/96: 20% do ICMS). Só vai no CT-e de quem optou, no cadastro do Emitente. O leiaute só tem o campo nos CST 60 e 90. Vazio: o estado não dá.",
+   "fieldname": "credito_presumido",
+   "fieldtype": "Float",
+   "label": "Crédito presumido (% do ICMS)"
+  },
+  {
+   "depends_on": "eval:['20','40','41','51','60','90'].includes(doc.cst)",
+   "description": "cBenef, com 8 ou 10 caracteres, da tabela do estado. Vai no CT-e junto com o valor desonerado, e só no trecho desta linha: para o frete entre estados, crie a linha com a UF de fim. Vazio: o CT-e sai sem os dois.",
+   "fieldname": "codigo_beneficio",
+   "fieldtype": "Data",
+   "label": "Código do benefício fiscal (cBenef)",
+   "length": 10
+  },
+  {
+   "depends_on": "eval:doc.codigo_beneficio",
+   "description": "Quanto do valor do frete vai como ICMS desonerado (vICMSDeson). Quem define é o contador, pela regra do estado. Exemplo: 12 num frete de R$ 1.000,00 dá R$ 120,00. No RJ, salve sem preencher para ver o percentual pela fórmula do estado.",
+   "fieldname": "percentual_desonerado",
+   "fieldtype": "Float",
+   "label": "ICMS desonerado (% do frete)"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.uf_inicio=='RJ' && ['20','40'].includes(doc.cst) && !doc.codigo_beneficio",
+   "description": "No RJ, isenção e redução de base levam o código do benefício no CT-e (Resolução SEFAZ 720/2014, Parte II, Anexo XVIII). Marque só se este benefício não é declarado no documento: vai na EFD ou está dispensado no art. 7º do Anexo. O CT-e sai sem o código.",
+   "fieldname": "beneficio_fora_do_cte",
+   "fieldtype": "Check",
+   "label": "Este benefício não vai no CT-e"
+  },
+  {
+   "fieldname": "fonte",
+   "fieldtype": "Data",
+   "label": "Fonte (link do RICMS ou da norma)"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Aliquota de ICMS",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "create": 1
+  },
+  {
+   "role": "Contador",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash"
+}

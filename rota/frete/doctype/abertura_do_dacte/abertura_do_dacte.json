@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Quando o motorista abriu o DACTE para mostrar na fiscalização. O arquivo mostra o valor do frete. O dono do caminhão lê no app. Apagada em 6 meses.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "pessoa",
+  "hora",
+  "offline",
+  "recebido_em",
+  "relogio_alterado",
+  "id_local"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Quem abriu",
+   "options": "Pessoa",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "hora",
+   "fieldtype": "Datetime",
+   "label": "Abriu em",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "offline",
+   "fieldtype": "Check",
+   "label": "Feito sem sinal",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "recebido_em",
+   "fieldtype": "Datetime",
+   "label": "Chegou ao servidor em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "relogio_alterado",
+   "fieldtype": "Check",
+   "label": "Relógio do aparelho não conferido",
+   "read_only": 1
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "label": "Identificador no aparelho",
+   "description": "O mesmo registro pode chegar mais de uma vez: vale o primeiro.",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Abertura do DACTE",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

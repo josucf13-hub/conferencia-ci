@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 01:00:00.000000",
+ "description": "Limites da agenda e prazos das filas do Frete (#96). Os limites não passam do que a lei permite (CTB, art. 67-C; CLT, art. 235-C).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "secao_agenda",
+  "direcao_em_24h",
+  "direcao_continua",
+  "jornada_do_empregado",
+  "coluna_agenda",
+  "pausa_minutos",
+  "pausa_a_cada",
+  "descanso",
+  "secao_filas",
+  "prazo_da_revisao",
+  "prazo_do_cancelamento",
+  "prazo_do_recurso",
+  "prazo_da_carga_recusada",
+  "dias_sem_movimento",
+  "dias_para_responder",
+  "coluna_filas",
+  "expediente_inicio",
+  "expediente_fim",
+  "secao_viagem",
+  "raio_da_parada",
+  "dias_dos_pontos",
+  "secao_convite",
+  "convites_por_hora",
+  "convites_por_dia",
+  "secao_contrato",
+  "aviso_do_contrato",
+  "secao_dividida",
+  "carga_dividida"
+ ],
+ "fields": [
+  {
+   "fieldname": "secao_agenda",
+   "fieldtype": "Section Break",
+   "label": "Agenda: direção e descanso",
+   "description": "O app usa estes números só para recusar um Frete que não cabe. Nunca diz a ninguém quando dirigir ou descansar."
+  },
+  {
+   "fieldname": "direcao_em_24h",
+   "fieldtype": "Float",
+   "label": "Direção em 24 horas (horas)",
+   "default": "10",
+   "precision": "1",
+   "reqd": 1,
+   "description": "Até 12 horas, o que sobra do dia com as 11 horas de descanso e as pausas."
+  },
+  {
+   "fieldname": "direcao_continua",
+   "fieldtype": "Float",
+   "label": "Direção sem parar (horas)",
+   "default": "5.5",
+   "precision": "1",
+   "reqd": 1,
+   "description": "No máximo 5 horas e meia (CTB, art. 67-C)."
+  },
+  {
+   "fieldname": "jornada_do_empregado",
+   "fieldtype": "Float",
+   "label": "Jornada do motorista empregado em 24 horas (horas)",
+   "default": "10",
+   "precision": "1",
+   "reqd": 1,
+   "description": "Direção mais espera na coleta e na entrega. 8 horas mais 2 extras; até 12 só com convenção ou acordo coletivo (CLT, art. 235-C). A Empresa pode baixar para os motoristas dela."
+  },
+  {
+   "fieldname": "coluna_agenda",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "pausa_minutos",
+   "fieldtype": "Int",
+   "label": "Pausa (minutos)",
+   "default": "30",
+   "reqd": 1,
+   "description": "No mínimo 30 minutos."
+  },
+  {
+   "fieldname": "pausa_a_cada",
+   "fieldtype": "Float",
+   "label": "Uma pausa a cada (horas)",
+   "default": "6",
+   "precision": "1",
+   "reqd": 1,
+   "description": "No máximo 6 horas."
+  },
+  {
+   "fieldname": "descanso",
+   "fieldtype": "Float",
+   "label": "Descanso seguido em 24 horas (horas)",
+   "default": "11",
+   "precision": "1",
+   "reqd": 1,
+   "description": "No mínimo 11 horas, sem fracionar (CTB, art. 67-C, § 3º, depois da ADI 5.322)."
+  },
+  {
+   "fieldname": "secao_filas",
+   "fieldtype": "Section Break",
+   "label": "Filas da equipe",
+   "description": "O expediente conta de segunda a sexta. Prazo vencido abre um Alerta."
+  },
+  {
+   "fieldname": "prazo_da_revisao",
+   "fieldtype": "Float",
+   "label": "Revisão de agenda (horas de expediente)",
+   "default": "2",
+   "precision": "1",
+   "reqd": 1
+  },
+  {
+   "default": "24",
+   "description": "Quanto tempo quem emite tem para cancelar ou encerrar os documentos. Antes da saída, vale também o prazo da lei para cancelar o MDF-e, o que vencer primeiro.",
+   "fieldname": "prazo_do_cancelamento",
+   "fieldtype": "Float",
+   "label": "Cancelamento pendente (horas corridas)"
+  },
+  {
+   "default": "4",
+   "description": "Quanto tempo a equipe tem para decidir o recurso do Contratado sobre o valor e a culpa.",
+   "fieldname": "prazo_do_recurso",
+   "fieldtype": "Float",
+   "label": "Recurso da Viagem interrompida ou do cancelamento (horas corridas)"
+  },
+  {
+   "default": "5",
+   "description": "Quanto tempo a Empresa tem para dizer o destino da carga recusada na entrega. Depois disso o caso vai para a fila da equipe.",
+   "fieldname": "prazo_da_carga_recusada",
+   "fieldtype": "Float",
+   "label": "Carga recusada sem resposta da Empresa (horas corridas)"
+  },
+  {
+   "fieldname": "dias_sem_movimento",
+   "fieldtype": "Int",
+   "label": "Ocorrência sem movimento entra na fila depois de (dias)",
+   "default": "90",
+   "description": "As duas partes são avisadas."
+  },
+  {
+   "fieldname": "dias_para_responder",
+   "fieldtype": "Int",
+   "label": "Prazo das partes para responder ao aviso (dias)",
+   "default": "30",
+   "description": "Sem resposta, uma pessoa da equipe pode encerrar como sem solução registrada. Vale para os próximos avisos."
+  },
+  {
+   "fieldname": "coluna_filas",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "expediente_inicio",
+   "fieldtype": "Time",
+   "label": "O expediente começa",
+   "default": "08:00:00",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expediente_fim",
+   "fieldtype": "Time",
+   "label": "O expediente termina",
+   "default": "18:00:00",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secao_viagem",
+   "fieldtype": "Section Break",
+   "label": "Cheguei e Liberado"
+  },
+  {
+   "fieldname": "raio_da_parada",
+   "fieldtype": "Int",
+   "label": "Raio da Parada (metros)",
+   "default": "500",
+   "reqd": 1,
+   "description": "Dentro dele, o registro com foto e GPS vale sempre. Fora, entra com alerta e pode ser contestado. Vale para os próximos registros."
+  },
+  {
+   "fieldname": "dias_dos_pontos",
+   "fieldtype": "Int",
+   "label": "Guardar os pontos do trajeto por (dias)",
+   "default": "30",
+   "reqd": 1,
+   "description": "Contados da entrega. Os registros de Cheguei e Liberado ficam. Para segurar os de uma Viagem com Ocorrência ou processo, marque \"Guardar os pontos do trajeto\" nela."
+  },
+  {
+   "fieldname": "secao_convite",
+   "fieldtype": "Section Break",
+   "label": "Convite por CPF ou CNPJ"
+  },
+  {
+   "fieldname": "convites_por_hora",
+   "fieldtype": "Int",
+   "label": "Pesquisas por hora",
+   "default": "60",
+   "reqd": 1,
+   "non_negative": 1,
+   "description": "Por pessoa e por Empresa: vários logins da mesma Empresa somam. Conta cada CPF ou CNPJ digitado, achado ou não. No teto, a pessoa lê quando pode tentar de novo e a equipe recebe um Alerta."
+  },
+  {
+   "fieldname": "convites_por_dia",
+   "fieldtype": "Int",
+   "label": "Pesquisas por dia, por Empresa",
+   "default": "200",
+   "reqd": 1,
+   "non_negative": 1
+  },
+  {
+   "fieldname": "secao_contrato",
+   "fieldtype": "Section Break",
+   "label": "Contrato por período"
+  },
+  {
+   "fieldname": "aviso_do_contrato",
+   "fieldtype": "Int",
+   "label": "Aviso para encerrar antes (dias)",
+   "default": "3",
+   "reqd": 1,
+   "description": "Corridos, de qualquer lado e sem multa. Vale para as próximas propostas: cada contrato guarda o aviso com que foi proposto."
+  },
+  {
+   "fieldname": "secao_dividida",
+   "fieldtype": "Section Break",
+   "label": "Carga dividida"
+  },
+  {
+   "fieldname": "carga_dividida",
+   "fieldtype": "Check",
+   "label": "Liberar a Carga dividida entre duas Empresas",
+   "default": "0",
+   "description": "Desligada até duas respostas por escrito. Jurídico: se a Empresa pode anunciar meia carga por um valor abaixo do piso da viagem inteira. Parceiro do CIOT: se ele aceita dois contratantes no mesmo CIOT. Em Produção, só liga com o parecer registrado em Parecer. Desligar não muda os Fretes já fechados: só impede outra Carga de entrar (#117)."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-27 05:25:46.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Parametros do Frete",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

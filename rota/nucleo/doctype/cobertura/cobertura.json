@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 20:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cnpj",
+  "caminhoneiro",
+  "situacao",
+  "coluna_dias",
+  "inicio",
+  "entra_em",
+  "pago_desde",
+  "pago_ate",
+  "fim",
+  "motivo",
+  "aviso",
+  "cobranca",
+  "patrocinador"
+ ],
+ "fields": [
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ do TAC",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "read_only": 1,
+   "options": "Caminhoneiro",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "read_only": 1,
+   "options": "Convidada\nRetirada\nRecusada\nAtiva\nEncerrada",
+   "default": "Convidada",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Retirada: quem convidou desistiu antes da resposta. Ativa: aceita; só cobre depois de paga."
+  },
+  {
+   "fieldname": "coluna_dias",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "inicio",
+   "fieldtype": "Date",
+   "label": "Primeiro dia que o patrocinador paga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entra_em",
+   "fieldtype": "Date",
+   "label": "Entra na cobrança única em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pago_desde",
+   "fieldtype": "Date",
+   "label": "Pago desde",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pago_ate",
+   "fieldtype": "Date",
+   "label": "Pago até",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fim",
+   "fieldtype": "Date",
+   "label": "Último dia coberto",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Data",
+   "label": "Por que acabou",
+   "read_only": 1,
+   "permlevel": 1,
+   "report_hide": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "aviso",
+   "fieldtype": "Data",
+   "label": "Último aviso enviado",
+   "read_only": 1,
+   "description": "O mesmo aviso não sai duas vezes."
+  },
+  {
+   "fieldname": "cobranca",
+   "fieldtype": "Data",
+   "label": "Cobrança da entrada no Asaas",
+   "read_only": 1,
+   "search_index": 1,
+   "permlevel": 1,
+   "report_hide": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "patrocinador",
+   "fieldtype": "Link",
+   "label": "Patrocinador",
+   "read_only": 1,
+   "options": "Patrocinador",
+   "reqd": 1,
+   "search_index": 1,
+   "in_standard_filter": 0,
+   "permlevel": 1,
+   "report_hide": 1,
+   "print_hide": 1,
+   "description": "Quem paga pode ser uma Entidade, e aí este campo diz a filiação da pessoa. Por isso nenhum papel do Desk o lê.",
+   "ignore_user_permissions": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-30 23:05:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Cobertura",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "in_create": 1,
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "description": "O plano de um caminhoneiro com CNPJ pago por outro (#119). A trava do plano aceita Assinatura em dia ou Cobertura ativa.",
+ "title_field": "cnpj",
+ "search_fields": "cnpj"
+}

@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 00:30:00.000000",
+ "description": "CSV mensal de dados abertos do RNTRC da ANTT, anexado pela equipe da plataforma; o Emissor e o Frete consultam a mesma tabela (#54). O app não baixa nada sozinho.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "arquivo",
+  "situacao",
+  "andamento",
+  "motivo",
+  "em_uso_section",
+  "mes",
+  "linhas",
+  "enviado_por",
+  "carregada_em"
+ ],
+ "fields": [
+  {
+   "description": "O CSV do mês (separador \";\", latin1), do conjunto rntrc em dados.antt.gov.br. Toque em Atualizar depois de anexar; o arquivo é apagado depois da importação.",
+   "fieldname": "arquivo",
+   "fieldtype": "Attach",
+   "label": "CSV da ANTT"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Última atualização",
+   "options": "\nNa fila\nImportando\nCarregada\nFalhou",
+   "read_only": 1
+  },
+  {
+   "fieldname": "andamento",
+   "fieldtype": "Data",
+   "label": "Andamento",
+   "read_only": 1
+  },
+  {
+   "description": "Se a atualização falhou, a tabela anterior continua valendo.",
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo da falha",
+   "read_only": 1
+  },
+  {
+   "fieldname": "em_uso_section",
+   "fieldtype": "Section Break",
+   "label": "Tabela em uso"
+  },
+  {
+   "fieldname": "mes",
+   "fieldtype": "Data",
+   "label": "Mês do arquivo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "linhas",
+   "fieldtype": "Int",
+   "label": "Linhas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enviado_por",
+   "fieldtype": "Link",
+   "label": "Enviado por",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "carregada_em",
+   "fieldtype": "Datetime",
+   "label": "Carregada em",
+   "read_only": 1
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-25 00:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Tabela do RNTRC",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

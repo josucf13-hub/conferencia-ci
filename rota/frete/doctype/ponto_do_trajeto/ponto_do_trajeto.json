@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Um ponto do trajeto, só de quem escolheu compartilhar (#103). Sem permissão para ninguém: a Empresa lê a última posição pelo app, e cada consulta fica registrada. Apagado no prazo dos Parâmetros do Frete.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "hora",
+  "hora_do_aparelho",
+  "recebido_em",
+  "latitude",
+  "longitude",
+  "precisao_m",
+  "simulada",
+  "relogio_nao_conferido",
+  "id_local"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "reqd": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "hora",
+   "fieldtype": "Datetime",
+   "label": "Hora",
+   "reqd": 1,
+   "description": "A que vale, pela mesma conta do Cheguei sem sinal.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hora_do_aparelho",
+   "fieldtype": "Datetime",
+   "label": "Hora do aparelho",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recebido_em",
+   "fieldtype": "Datetime",
+   "label": "Recebido em",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "precisao_m",
+   "fieldtype": "Float",
+   "label": "Precisão (m)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "simulada",
+   "fieldtype": "Check",
+   "label": "Localização simulada no aparelho",
+   "read_only": 1
+  },
+  {
+   "fieldname": "relogio_nao_conferido",
+   "fieldtype": "Check",
+   "label": "Relógio do aparelho não conferido",
+   "read_only": 1
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "label": "Id no aparelho",
+   "reqd": 1,
+   "unique": 1,
+   "description": "O mesmo ponto enviado duas vezes conta um.",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Ponto do Trajeto",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

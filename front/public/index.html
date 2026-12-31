@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>%WEB_TITLE%</title>
+    <link rel="manifest" href="/emissor/manifest.json" />
+    <link rel="apple-touch-icon" href="/emissor/icon.png" />
+    <link rel="icon" href="/emissor/fechou-nota.svg" type="image/svg+xml" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preload" href="/emissor/fontes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/emissor/fontes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Letras da linha visual (OFL 1.1, licenças em fontes/), só latim; a Bricolage só no peso 800. -->
+    <style id="letras">
+      @font-face { font-family: "Bricolage Grotesque"; src: url(/emissor/fontes/bricolage-grotesque.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+      @font-face { font-family: "Atkinson Hyperlegible Next"; src: url(/emissor/fontes/atkinson-hyperlegible-next.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+      /* Antes do JavaScript, o fundo do tema do aparelho, sem piscar claro à noite. */
+      html { background: #F6F1E3; }
+      @media (prefers-color-scheme: dark) { html { background: #0D1A13; } }
+    </style>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript> Ative o JavaScript para usar o Nota Fácil Caminhoneiro. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  </body>
+</html>

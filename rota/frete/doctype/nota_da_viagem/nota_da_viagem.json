@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 18:00:00.000000",
+ "description": "As Notas da Viagem depois da primeira (#115): uma por estado de coleta e uma por entrega dentro da cidade. A primeira fica em Viagem.nota_referencia.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "parte",
+  "referencia"
+ ],
+ "fields": [
+  {
+   "fieldname": "parte",
+   "fieldtype": "Int",
+   "label": "Parte da carga",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "referencia",
+   "fieldtype": "Data",
+   "label": "Referência da Nota",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Nota da Viagem",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

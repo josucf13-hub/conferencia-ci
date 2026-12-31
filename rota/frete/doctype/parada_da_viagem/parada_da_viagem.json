@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 05:00:00.000000",
+ "description": "A chegada e a saída de uma Parada, com o estado dela (#100). O local e a janela ficam na Parada da Carga.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ordem",
+  "tipo",
+  "parada",
+  "situacao",
+  "chegou_em",
+  "saiu_em",
+  "previsao",
+  "atraso_avisado_em",
+  "capacidade_contestada_em",
+  "contestacao_da_capacidade"
+ ],
+ "fields": [
+  {
+   "fieldname": "ordem",
+   "fieldtype": "Int",
+   "label": "Ordem",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "read_only": 1,
+   "options": "Coleta\nEntrega",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Parada da Carga",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "description": "O nome da linha em Parada da Carga."
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "read_only": 1,
+   "options": "Pendente\nChegou\nConcluída\nConcluída com ressalva\nRecusada",
+   "default": "Pendente",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "chegou_em",
+   "fieldtype": "Datetime",
+   "label": "Chegou em",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "saiu_em",
+   "fieldtype": "Datetime",
+   "label": "Liberado em",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "previsao",
+   "fieldtype": "Datetime",
+   "label": "Previsão de chegada",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "atraso_avisado_em",
+   "fieldtype": "Datetime",
+   "label": "Atraso avisado em",
+   "description": "Vazio de novo quando a previsão volta para dentro da janela.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "capacidade_contestada_em",
+   "fieldtype": "Datetime",
+   "label": "Capacidade contestada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contestacao_da_capacidade",
+   "fieldtype": "Small Text",
+   "label": "Por que a Empresa contestou a capacidade",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Parada da Viagem",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

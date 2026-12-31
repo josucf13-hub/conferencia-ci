@@ -1,0 +1,21 @@
+<p>Esta página vale para o app Nota Fácil Caminhoneiro e para o app Fechou Frete. Você não precisa do app para pedir a exclusão: pode fazer tudo pelo navegador.</p>
+
+<h2>Como excluir</h2>
+<ol>
+<li>Entre em <a href="/emissor/entrar">/emissor/entrar</a> com o seu CPF e o código que chega por e-mail. No app, é a mesma tela de entrada.</li>
+<li>Abra <strong>Eu</strong> e toque em <strong>Quero excluir a conta</strong>.</li>
+<li>O app mostra o que será apagado, o que a lei manda guardar e o que falta resolver antes (por exemplo, baixar o ZIP das suas notas ou encerrar um MDF-e aberto).</li>
+<li>Toque em <strong>Excluir a conta</strong> e confirme. A exclusão é feita na hora e não dá para desfazer.</li>
+</ol>
+<p>Sem acesso à conta? Escreva para {% if dpo_email %}<a href="mailto:{{ dpo_email | e }}">{{ dpo_email | e }}</a>{% else %}o canal de atendimento da operadora, identificada acima{% endif %}. A resposta vem em até 15 dias.</p>
+
+<h2>O que é apagado</h2>
+<ul>
+{% for t in apaga %}<li>{{ t | e }}</li>
+{% endfor %}</ul>
+
+<h2>O que fica guardado, e por quê</h2>
+<ul>
+{% for t in fica %}<li>{{ t | e }}</li>
+{% endfor %}</ul>
+<p class="rascunho">Rascunho até a revisão do jurídico.</p>

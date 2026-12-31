@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Helpdesk do modo Simulado: o chamado fica aqui e não sai para a rede. Para ver o app acompanhar, mude a situação e escreva a resposta da equipe.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assunto",
+  "descricao",
+  "situacao",
+  "resposta"
+ ],
+ "fields": [
+  {
+   "fieldname": "assunto",
+   "fieldtype": "Data",
+   "label": "Assunto",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Small Text",
+   "label": "Descrição",
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aberto\nRespondido\nResolvido",
+   "default": "Aberto",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Resposta da equipe"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Chamado Simulado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "write": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "in_create": 1
+}

@@ -1,0 +1,259 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "A carga recusada na entrega espera destino: a devolução paga, outro caminhão ou outro lugar (#111).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ocorrencia",
+  "viagem",
+  "frete",
+  "carga",
+  "parada",
+  "coluna_partes",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "secao_caso",
+  "recusaram",
+  "responder_ate",
+  "coluna_caso",
+  "devolucao",
+  "oferta_recusada_em",
+  "secao_decisao",
+  "situacao",
+  "destino",
+  "cep",
+  "uf",
+  "municipio",
+  "cod_mun",
+  "endereco",
+  "coluna_decisao",
+  "resposta",
+  "decidir_ate",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "ocorrencia",
+   "fieldtype": "Link",
+   "label": "Ocorrência",
+   "options": "Ocorrencia",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Parada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_partes",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "secao_caso",
+   "fieldtype": "Section Break",
+   "label": "O caso"
+  },
+  {
+   "fieldname": "recusaram",
+   "fieldtype": "Select",
+   "label": "O que o destinatário recusou",
+   "options": "Total\nParcial",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "responder_ate",
+   "fieldtype": "Datetime",
+   "label": "A Empresa responde até",
+   "read_only": 1,
+   "description": "Depois disso o caso vem para esta fila. No Frete externo não há prazo."
+  },
+  {
+   "fieldname": "coluna_caso",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "devolucao",
+   "fieldtype": "Link",
+   "label": "Carga da devolução",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "oferta_recusada_em",
+   "fieldtype": "Datetime",
+   "label": "Oferta recusada por quem trouxe a carga em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão",
+   "description": "A Empresa que contratou não respondeu no prazo. Fale com ela e com quem leva, e diga onde a carga fica. A Estadia conta até o Liberado. Em outro município, quem emite encerra o MDF-e e emite outro antes de o caminhão sair."
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Com a Empresa\nOferta feita\nCom a plataforma\nCom destino\nRecebida\nCancelada",
+   "default": "Com a Empresa",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Para decidir, escolha Com destino.",
+   "search_index": 1
+  },
+  {
+   "fieldname": "destino",
+   "fieldtype": "Select",
+   "label": "Destino",
+   "options": "\nDevolução\nOutro caminhão\nOutro lugar",
+   "description": "Pela plataforma, só Outro lugar."
+  },
+  {
+   "fieldname": "cep",
+   "fieldtype": "Data",
+   "label": "CEP do lugar"
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Data",
+   "label": "UF do lugar"
+  },
+  {
+   "fieldname": "municipio",
+   "fieldtype": "Data",
+   "label": "Município do lugar"
+  },
+  {
+   "fieldname": "cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município",
+   "read_only": 1
+  },
+  {
+   "fieldname": "endereco",
+   "fieldtype": "Small Text",
+   "label": "Endereço do lugar e quem recebe"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 20:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Carga Recusada",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

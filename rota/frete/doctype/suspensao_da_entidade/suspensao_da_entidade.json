@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "A Entidade suspende os benefícios dela para um membro, e ele recorre à plataforma em 7 dias. Decidir em 5 dias. Nunca impede de trabalhar.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entidade",
+  "caminhoneiro",
+  "nome",
+  "coluna_prazo",
+  "suspenso_em",
+  "recurso_ate",
+  "pedido_em",
+  "decidir_ate",
+  "secao_motivo",
+  "motivo",
+  "descricao",
+  "secao_pedido",
+  "pedido",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "entidade",
+   "fieldtype": "Link",
+   "label": "Entidade",
+   "options": "Entidade",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "fetch_from": "caminhoneiro.nome",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "suspenso_em",
+   "fieldtype": "Datetime",
+   "label": "Suspenso em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recurso_ate",
+   "fieldtype": "Date",
+   "label": "Recurso até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Recurso pedido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "5 dias depois do pedido."
+  },
+  {
+   "fieldname": "secao_motivo",
+   "fieldtype": "Section Break",
+   "label": "O que a Entidade disse"
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Select",
+   "label": "Motivo",
+   "options": "Dados do cadastro não conferem\nNão faz parte da categoria que a Entidade representa\nDescumpriu o estatuto ou o regulamento da Entidade\nUso indevido de um benefício",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Small Text",
+   "label": "O que aconteceu",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_pedido",
+   "fieldtype": "Section Break",
+   "label": "O recurso"
+  },
+  {
+   "fieldname": "pedido",
+   "fieldtype": "Small Text",
+   "label": "O que a pessoa escreveu",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Sem recurso\nAberta\nMantida\nAnulada\nRetirada",
+   "default": "Sem recurso",
+   "reqd": 1,
+   "search_index": 1,
+   "in_standard_filter": 1,
+   "description": "Aberta: há recurso para decidir. Anulada devolve os benefícios. Mantida confirma a suspensão. Retirada: a própria Entidade voltou atrás."
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão",
+   "description": "Obrigatório nas duas decisões. A pessoa lê este texto."
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 10:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Suspensao da Entidade",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "nome"
+}

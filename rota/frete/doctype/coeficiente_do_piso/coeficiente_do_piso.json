@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 21:00:00.000000",
+ "description": "Uma linha da tabela do piso: CCD (R$ por km) e CC (R$) de um tipo de carga e de um número de eixos.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tipo_carga",
+  "eixos",
+  "ccd",
+  "cc"
+ ],
+ "fields": [
+  {
+   "fieldname": "tipo_carga",
+   "fieldtype": "Select",
+   "label": "Tipo de carga",
+   "options": "Granel sólido\nGranel líquido\nFrigorificada ou Aquecida\nConteinerizada\nCarga Geral\nNeogranel\nPerigosa (granel sólido)\nPerigosa (granel líquido)\nPerigosa (frigorificada ou aquecida)\nPerigosa (conteinerizada)\nPerigosa (carga geral)\nCarga Granel Pressurizada",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ccd",
+   "fieldtype": "Float",
+   "label": "CCD (R$ por km)",
+   "precision": "4",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cc",
+   "fieldtype": "Currency",
+   "label": "CC (R$)",
+   "precision": "2",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-25 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Coeficiente do Piso",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

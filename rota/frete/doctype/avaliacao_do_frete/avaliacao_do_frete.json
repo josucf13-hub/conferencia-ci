@@ -1,0 +1,174 @@
+{
+ "actions": [],
+ "autoname": "format:{frete}-{lado}",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "A nota que um lado do Frete concluído deu ao outro. Uma por lado e por Frete, e ninguém muda.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "carga",
+  "lado",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "coluna_quando",
+  "avaliada_em",
+  "aparece_em",
+  "secao_notas",
+  "pagamento_em_dia",
+  "espera",
+  "informacao_correta",
+  "pontualidade",
+  "cuidado_com_a_carga",
+  "comunicacao"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "in_list_view": 1,
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "lado",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Quem avaliou",
+   "options": "Contratante\nContratado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_quando",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "avaliada_em",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Avaliada em",
+   "read_only": 1
+  },
+  {
+   "description": "Quando o outro lado também avalia, ou no fim do prazo. Antes disso ninguém vê a nota.",
+   "fieldname": "aparece_em",
+   "fieldtype": "Datetime",
+   "label": "Aparece em",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "secao_notas",
+   "fieldtype": "Section Break",
+   "label": "Notas de 1 a 5"
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratado'",
+   "fieldname": "pagamento_em_dia",
+   "fieldtype": "Int",
+   "label": "Pagamento em dia",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratado'",
+   "fieldname": "espera",
+   "fieldtype": "Int",
+   "label": "Espera",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratado'",
+   "fieldname": "informacao_correta",
+   "fieldtype": "Int",
+   "label": "Informação correta",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratante'",
+   "fieldname": "pontualidade",
+   "fieldtype": "Int",
+   "label": "Pontualidade",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratante'",
+   "fieldname": "cuidado_com_a_carga",
+   "fieldtype": "Int",
+   "label": "Cuidado com a carga",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.lado=='Contratante'",
+   "fieldname": "comunicacao",
+   "fieldtype": "Int",
+   "label": "Comunicação",
+   "non_negative": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Avaliacao do Frete",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "avaliada_em",
+ "sort_order": "DESC",
+ "states": []
+}

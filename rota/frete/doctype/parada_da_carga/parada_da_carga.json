@@ -1,0 +1,134 @@
+{
+ "actions": [],
+ "creation": "2026-12-25 21:00:00.000000",
+ "description": "Um ponto de coleta ou de entrega da Carga, na ordem da rota.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ordem",
+  "ordem_no_pai",
+  "tipo",
+  "cep",
+  "municipio",
+  "uf",
+  "cod_mun",
+  "endereco",
+  "latitude",
+  "longitude",
+  "janela_inicio",
+  "janela_fim",
+  "tem_internet"
+ ],
+ "fields": [
+  {
+   "fieldname": "ordem",
+   "fieldtype": "Int",
+   "label": "Ordem",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ordem_no_pai",
+   "fieldtype": "Int",
+   "label": "Ordem no Frete da Transportadora",
+   "description": "No repasse da carga que parou na estrada, a ordem desta Parada na Carga da Transportadora.",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "Coleta\nEntrega",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cep",
+   "fieldtype": "Data",
+   "label": "CEP",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "municipio",
+   "fieldtype": "Data",
+   "label": "Município",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Select",
+   "label": "UF",
+   "options": "AC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município",
+   "length": 7,
+   "read_only": 1,
+   "description": "Da tabela Ponto do CEP, conferido contra o município e a UF digitados. Vazio quando a tabela não tem o município."
+  },
+  {
+   "fieldname": "endereco",
+   "fieldtype": "Data",
+   "label": "Endereço",
+   "reqd": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6",
+   "permlevel": 1,
+   "description": "O ponto que a Empresa confirmou ao publicar. Só a equipe e carga.ler mostram."
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "janela_inicio",
+   "fieldtype": "Datetime",
+   "label": "Janela: início",
+   "reqd": 1
+  },
+  {
+   "fieldname": "janela_fim",
+   "fieldtype": "Datetime",
+   "label": "Janela: fim",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tem_internet",
+   "fieldtype": "Check",
+   "label": "Tem internet no local"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-30 23:54:30.689331",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Parada da Carga",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

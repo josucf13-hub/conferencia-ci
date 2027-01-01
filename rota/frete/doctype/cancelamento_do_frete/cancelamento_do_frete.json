@@ -1,0 +1,434 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Um Frete cancelado, com o motivo, a culpa e o que ficou por resolver. Na fila: quem emite não resolveu os documentos no prazo.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "carga",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "coluna_pedido",
+  "lado",
+  "motivo",
+  "culpa",
+  "pedido_em",
+  "concluido_em",
+  "secao_documentos",
+  "acao",
+  "limite",
+  "decidir_ate",
+  "coluna_documentos",
+  "nfse_cancelada",
+  "para_o_contador",
+  "secao_espera",
+  "espera_desde",
+  "coluna_espera",
+  "espera_ate",
+  "secao_conta",
+  "conta",
+  "conta_em",
+  "vazio",
+  "parou_em",
+  "saiu_de",
+  "estava_em",
+  "ate_onde",
+  "km",
+  "coluna_conta",
+  "valor_do_trecho",
+  "piso_do_trecho",
+  "valor_devido",
+  "valor_visto",
+  "secao_volta",
+  "novo_destino",
+  "destino_da_volta",
+  "coluna_volta",
+  "km_da_volta",
+  "valor_da_volta",
+  "secao_carga",
+  "espera_devolucao",
+  "coluna_carga",
+  "devolvida_em",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "read_only": 1,
+   "options": "Frete",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "read_only": 1,
+   "options": "Carga",
+   "search_index": 1
+  },
+  {
+   "fieldname": "contratante",
+   "search_index": 1,
+   "fieldtype": "Link",
+   "label": "Empresa que contratou",
+   "read_only": 1,
+   "options": "Empresa",
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "search_index": 1,
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "read_only": 1,
+   "options": "Caminhoneiro",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "search_index": 1,
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "read_only": 1,
+   "options": "Empresa",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "coluna_pedido",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "lado",
+   "fieldtype": "Select",
+   "label": "Quem cancelou",
+   "read_only": 1,
+   "options": "Contratante\nContratado",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Select",
+   "label": "Motivo",
+   "read_only": 1,
+   "options": "Caminhoneiro desistiu\nVeículo indisponível\nCarga cancelada\nDados da carga errados\nForça maior\n24 horas sem carregar\nValor abaixo do piso da ANTT\nCarga da Transportadora cancelada",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "culpa",
+   "fieldtype": "Select",
+   "label": "De quem é a culpa",
+   "read_only": 1,
+   "options": "Ninguém\nContratado\nPublicador"
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Pedido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "concluido_em",
+   "fieldtype": "Datetime",
+   "label": "Frete cancelado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_documentos",
+   "fieldtype": "Section Break",
+   "label": "Documentos"
+  },
+  {
+   "fieldname": "acao",
+   "fieldtype": "Select",
+   "label": "O que falta",
+   "read_only": 1,
+   "options": "\nEsperar\nCancelar\nCancelar a NFS-e\nEncerrar",
+   "description": "O que quem emite ainda faz para o cancelamento valer."
+  },
+  {
+   "fieldname": "limite",
+   "fieldtype": "Datetime",
+   "label": "Hora limite de quem emite",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coluna_documentos",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "nfse_cancelada",
+   "fieldtype": "Check",
+   "label": "Quem emite disse que cancelou a NFS-e na prefeitura",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "para_o_contador",
+   "fieldtype": "Small Text",
+   "label": "Pendência para o contador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_espera",
+   "fieldtype": "Section Break",
+   "label": "Espera na coleta"
+  },
+  {
+   "fieldname": "espera_desde",
+   "fieldtype": "Datetime",
+   "label": "Chegou à coleta em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_espera",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "espera_ate",
+   "fieldtype": "Datetime",
+   "label": "Esperou até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_conta",
+   "fieldtype": "Section Break",
+   "label": "Trecho feito"
+  },
+  {
+   "fieldname": "conta",
+   "fieldtype": "Select",
+   "label": "Conta do trecho",
+   "read_only": 1,
+   "options": "\nA fazer\nFeita\nSem local",
+   "description": "Sem local: o app não sabe de onde o caminhão saiu ou até onde ele foi, e os dois lados combinam o valor.",
+   "search_index": 1
+  },
+  {
+   "fieldname": "conta_em",
+   "fieldtype": "Datetime",
+   "label": "Conta feita em",
+   "read_only": 1,
+   "description": "O prazo de 48 horas para recorrer conta daqui, se a conta saiu depois da escolha."
+  },
+  {
+   "fieldname": "vazio",
+   "fieldtype": "Check",
+   "label": "O caminhão não tinha saído com a carga",
+   "read_only": 1,
+   "default": "0",
+   "description": "A conta é a ida rodada até a coleta e a volta, pelo valor por km do piso da ANTT. Com a carga no caminhão, soma a parte fixa."
+  },
+  {
+   "fieldname": "parou_em",
+   "fieldtype": "Data",
+   "label": "Município em que o MDF-e foi encerrado (IBGE)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saiu_de",
+   "fieldtype": "Data",
+   "label": "Saiu de, pelo que quem dirige informou",
+   "read_only": 1,
+   "description": "Vazio: o app leu a posição ao sair para a coleta."
+  },
+  {
+   "fieldname": "estava_em",
+   "fieldtype": "Data",
+   "label": "Cidade em que o caminhão estava, informada por quem leva (IBGE)",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "ate_onde",
+   "fieldtype": "Data",
+   "label": "Contado até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "km",
+   "fieldtype": "Float",
+   "label": "Trecho feito (km)",
+   "read_only": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "coluna_conta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valor_do_trecho",
+   "fieldtype": "Currency",
+   "label": "Trecho por km (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "piso_do_trecho",
+   "fieldtype": "Currency",
+   "label": "Piso da ANTT dos km rodados (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor_devido",
+   "fieldtype": "Currency",
+   "label": "Valor devido (R$)",
+   "read_only": 1
+  },
+  {
+   "description": "O valor na tela da Empresa quando ela cancelou. Na conta do caminhão vazio, é o máximo.",
+   "fieldname": "valor_visto",
+   "fieldtype": "Currency",
+   "label": "Valor que a Empresa viu (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_volta",
+   "fieldtype": "Section Break",
+   "label": "Volta ou novo destino",
+   "description": "Só quando a Empresa cancelou com o caminhão carregado na estrada: ela paga também este trecho."
+  },
+  {
+   "fieldname": "novo_destino",
+   "fieldtype": "Data",
+   "label": "CEP do novo destino",
+   "read_only": 1,
+   "description": "Vazio: a mercadoria volta para a coleta."
+  },
+  {
+   "fieldname": "destino_da_volta",
+   "fieldtype": "Data",
+   "label": "Contado até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_volta",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "km_da_volta",
+   "fieldtype": "Float",
+   "label": "Volta (km)",
+   "read_only": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "valor_da_volta",
+   "fieldtype": "Currency",
+   "label": "Valor devido pela volta (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_carga",
+   "fieldtype": "Section Break",
+   "label": "Mercadoria"
+  },
+  {
+   "fieldname": "espera_devolucao",
+   "fieldtype": "Check",
+   "label": "A mercadoria já tinha sido coletada",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "coluna_carga",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "devolvida_em",
+   "fieldtype": "Datetime",
+   "label": "Devolvida em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Com quem emite\nAberta\nMantido\nDesfeito\nConcluído",
+   "default": "Com quem emite",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Mantido: o Frete fica cancelado, mesmo sem os documentos resolvidos. Desfeito: o Frete volta a correr.",
+   "search_index": 1
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "read_only": 1,
+   "options": "User",
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 13:03:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Cancelamento do Frete",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

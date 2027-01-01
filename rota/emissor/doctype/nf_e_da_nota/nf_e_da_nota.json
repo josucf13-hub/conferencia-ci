@@ -1,0 +1,35 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Chave de cada NF-e da carga.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "chave"
+ ],
+ "fields": [
+  {
+   "fieldname": "chave",
+   "fieldtype": "Data",
+   "label": "Chave de acesso da NF-e",
+   "options": "Barcode",
+   "reqd": 1,
+   "length": 44,
+   "in_list_view": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "NF-e da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

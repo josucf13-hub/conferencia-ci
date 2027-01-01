@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "format:{frete}-{parcela}",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Uma parcela do Frete, desde que alguém marca Recebi ou Não recebi. O dinheiro não passa pela plataforma.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "parcela",
+  "carga",
+  "coluna_partes",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "secao_valor",
+  "valor",
+  "coluna_vence",
+  "vence_em",
+  "secao_situacao",
+  "situacao",
+  "correcao",
+  "coluna_quem",
+  "informado_por",
+  "marcado_em",
+  "resultado"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "parcela",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parcela",
+   "read_only": 1,
+   "reqd": 1,
+   "description": "Adiantamento, Pagamento final ou a Estadia de uma Parada. Com várias coletas ou entregas, a da Estadia leva o número da Parada."
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_partes",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "secao_valor",
+   "fieldtype": "Section Break",
+   "label": "Valor e vencimento"
+  },
+  {
+   "description": "Lido da Nota quando a pessoa marcou.",
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Valor (R$)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_vence",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "vence_em",
+   "fieldtype": "Datetime",
+   "label": "Venceu em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_situacao",
+   "fieldtype": "Section Break",
+   "label": "Situação"
+  },
+  {
+   "default": "A pagar",
+   "description": "Aqui a equipe só volta um Recebido marcado por engano para A pagar.",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "A pagar\nRecebido\nNão recebido",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Obrigatório para voltar de Recebido para A pagar.",
+   "fieldname": "correcao",
+   "fieldtype": "Small Text",
+   "label": "Motivo da correção"
+  },
+  {
+   "fieldname": "coluna_quem",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "informado_por",
+   "fieldtype": "Select",
+   "label": "Informado por",
+   "options": "\nContratado\nPlataforma",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marcado_em",
+   "fieldtype": "Datetime",
+   "label": "Marcado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resultado",
+   "fieldtype": "Select",
+   "label": "Resultado no histórico",
+   "options": "\nSem atraso\nCom atraso\nDívida confirmada",
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Pagamento do Frete",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,138 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "A NF-e de uma entrega e o link mandado ao e-mail do destinatário que está no XML dela. O app não lê por aqui.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "parada",
+  "nfe_chave",
+  "documento",
+  "razao_social",
+  "contratante",
+  "email",
+  "codigo",
+  "envios",
+  "enviado_em",
+  "vence_em",
+  "usado_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "read_only": 1,
+   "options": "Viagem",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "parada",
+   "fieldtype": "Data",
+   "label": "Parada da Carga",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "description": "O nome da linha em Parada da Carga."
+  },
+  {
+   "fieldname": "nfe_chave",
+   "fieldtype": "Data",
+   "label": "Chave da NF-e",
+   "read_only": 1,
+   "length": 44,
+   "reqd": 1
+  },
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CNPJ ou CPF do destinatário",
+   "read_only": 1,
+   "length": 14,
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "razao_social",
+   "fieldtype": "Data",
+   "label": "Destinatário",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Empresa que mandou o XML",
+   "read_only": 1,
+   "options": "Empresa",
+   "description": "A Empresa que mandou o XML da NF-e."
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail do destinatário no XML",
+   "read_only": 1,
+   "description": "Vazio: o XML não traz e-mail, e a entrega se prova com o canhoto."
+  },
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "label": "Código do link (SHA-256)",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "envios",
+   "fieldtype": "Int",
+   "label": "Links enviados",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enviado_em",
+   "fieldtype": "Datetime",
+   "label": "Último envio",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vence_em",
+   "fieldtype": "Datetime",
+   "label": "O link vale até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usado_por",
+   "fieldtype": "Link",
+   "label": "Usado por",
+   "read_only": 1,
+   "options": "Pessoa"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2027-01-01 07:53:06.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Convite do Recebedor",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "razao_social",
+ "track_changes": 1
+}

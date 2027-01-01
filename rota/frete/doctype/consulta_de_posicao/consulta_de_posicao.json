@@ -1,0 +1,100 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Quem viu a posição do caminhão, e quando. Fica fora da trilha de auditoria e é apagada em 6 meses. O Caminhoneiro lê no app.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "carga",
+  "caminhoneiro",
+  "condutor",
+  "consultou",
+  "papel",
+  "pessoa",
+  "quando",
+  "posicao_de"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "reqd": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "condutor",
+   "fieldtype": "Link",
+   "label": "Quem dirigia",
+   "options": "Pessoa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "consultou",
+   "fieldtype": "Link",
+   "label": "Empresa que consultou",
+   "options": "Empresa",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "papel",
+   "fieldtype": "Data",
+   "label": "Papel de quem consultou",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa que consultou",
+   "options": "Pessoa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quando",
+   "fieldtype": "Datetime",
+   "label": "Quando",
+   "reqd": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "posicao_de",
+   "fieldtype": "Datetime",
+   "label": "Hora da posição mostrada",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Consulta de Posicao",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

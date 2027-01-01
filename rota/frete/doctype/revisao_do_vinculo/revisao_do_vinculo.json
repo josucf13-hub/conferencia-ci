@@ -1,0 +1,149 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Quem foi marcado como empregado por uma Transportadora e discorda. Liberada tira a marca do cadastro do Motorista.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "motorista",
+  "nome",
+  "empresa",
+  "coluna_prazo",
+  "pedido_em",
+  "decidir_ate",
+  "secao_pedido",
+  "pedido",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "motorista",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Motorista",
+   "options": "Motorista",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Nome",
+   "read_only": 1
+  },
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Transportadora",
+   "read_only": 1,
+   "options": "Empresa",
+   "reqd": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Pedido em",
+   "read_only": 1
+  },
+  {
+   "description": "Em horas de expediente, pelo prazo da revisão nos Parâmetros do Frete.",
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Decidir até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_pedido",
+   "fieldtype": "Section Break",
+   "label": "O pedido"
+  },
+  {
+   "fieldname": "pedido",
+   "fieldtype": "Small Text",
+   "label": "O que a pessoa escreveu",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "default": "Aberta",
+   "description": "Liberada tira a marca de empregado. Mantida confirma, e o Frete entre os dois segue barrado.",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Aberta\nLiberada\nMantida",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Obrigatório nas duas decisões. A pessoa lê este texto.",
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Revisao do Vinculo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "nome",
+ "track_changes": 1
+}

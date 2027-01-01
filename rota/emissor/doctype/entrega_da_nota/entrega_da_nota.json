@@ -1,0 +1,201 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 18:00:00.000000",
+ "description": "Uma coleta e uma entrega da Nota: um CT-e por remetente e destinatário.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "remetente",
+  "remetente_ie",
+  "destinatario",
+  "destinatario_ie",
+  "nfes",
+  "coleta_cod_mun",
+  "coleta_municipio",
+  "coleta_uf",
+  "cep_coleta",
+  "col_descarga",
+  "descarga_cod_mun",
+  "descarga_municipio",
+  "descarga_uf",
+  "cep_descarga",
+  "cte_transportadora",
+  "sec_valores",
+  "peso",
+  "valor_carga",
+  "distancia_km",
+  "valor_frete",
+  "valor_estadia",
+  "valor_pedagio",
+  "tomador",
+  "ajuste_motivo",
+  "cte_complementado"
+ ],
+ "fields": [
+  {
+   "fieldname": "remetente",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do remetente",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remetente_ie",
+   "fieldtype": "Data",
+   "label": "Inscrição estadual do remetente",
+   "description": "Diz qual é o participante, quando o mesmo CPF ou CNPJ tem mais de um endereço."
+  },
+  {
+   "fieldname": "destinatario",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do destinatário",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "destinatario_ie",
+   "fieldtype": "Data",
+   "label": "Inscrição estadual do destinatário",
+   "description": "Diz qual é o participante, quando o mesmo CPF ou CNPJ tem mais de um endereço."
+  },
+  {
+   "fieldname": "nfes",
+   "fieldtype": "Small Text",
+   "label": "Chaves das NF-e",
+   "description": "As NF-e deste remetente para este destinatário, separadas por vírgula. Sem NF-e, vale a descrição da carga da Nota."
+  },
+  {
+   "fieldname": "coleta_cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE da coleta",
+   "length": 7,
+   "hidden": 1
+  },
+  {
+   "fieldname": "coleta_municipio",
+   "fieldtype": "Data",
+   "label": "Município da coleta",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coleta_uf",
+   "fieldtype": "Select",
+   "label": "UF da coleta",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "cep_coleta",
+   "fieldtype": "Data",
+   "label": "CEP da coleta",
+   "length": 8
+  },
+  {
+   "fieldname": "col_descarga",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "descarga_cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE da descarga",
+   "length": 7,
+   "hidden": 1
+  },
+  {
+   "fieldname": "descarga_municipio",
+   "fieldtype": "Data",
+   "label": "Município da descarga",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "descarga_uf",
+   "fieldtype": "Select",
+   "label": "UF da descarga",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "cep_descarga",
+   "fieldtype": "Data",
+   "label": "CEP da descarga",
+   "length": 8
+  },
+  {
+   "description": "Na subcontratação: o CT-e dela para este mesmo remetente e destinatário.",
+   "fieldname": "cte_transportadora",
+   "fieldtype": "Data",
+   "label": "Chave do CT-e da transportadora",
+   "length": 44
+  },
+  {
+   "fieldname": "sec_valores",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "peso",
+   "fieldtype": "Float",
+   "label": "Peso bruto (kg)"
+  },
+  {
+   "fieldname": "valor_carga",
+   "fieldtype": "Currency",
+   "label": "Valor da carga"
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Int",
+   "label": "Distância da entrega (km)",
+   "description": "Da coleta até esta descarga. Entra na divisão do frete e no CIOT."
+  },
+  {
+   "fieldname": "valor_frete",
+   "fieldtype": "Currency",
+   "label": "Valor do frete deste CT-e",
+   "in_list_view": 1,
+   "description": "Sai do frete combinado pela divisão por peso vezes distância. Para mudar, escreva o motivo."
+  },
+  {
+   "fieldname": "valor_estadia",
+   "fieldtype": "Currency",
+   "label": "Estadia deste CT-e",
+   "read_only": 1,
+   "description": "A parte da Estadia da coleta, pela divisão por peso vezes distância."
+  },
+  {
+   "fieldname": "valor_pedagio",
+   "fieldtype": "Currency",
+   "label": "Pedágio deste CT-e",
+   "read_only": 1,
+   "description": "A parte do pedágio da viagem, destacada no CT-e e somada ao valor a pagar, quando não há Vale-Pedágio."
+  },
+  {
+   "fieldname": "tomador",
+   "fieldtype": "Data",
+   "label": "Quem paga este CT-e (documento)",
+   "read_only": 1,
+   "description": "Só com mais de um contratante na mesma viagem."
+  },
+  {
+   "fieldname": "ajuste_motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo do ajuste do valor"
+  },
+  {
+   "description": "Na Nota só da Estadia: o CT-e do frete que esta linha complementa.",
+   "fieldname": "cte_complementado",
+   "fieldtype": "Data",
+   "label": "Chave do CT-e complementado",
+   "length": 44,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Entrega da Nota",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

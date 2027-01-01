@@ -1,0 +1,8 @@
+{
+ "detail": "Classificação tributária não encontrada para código 999999 e data 2026-12-24 (CBS e IBS)",
+ "instance": "/servico/calculadora-consumo/api/calculadora/regime-geral",
+ "status": 404,
+ "title": "Classificação tributária não encontrada",
+ "type": "https://piloto-cbs.tributos.gov.br/errors/classificacao-tributaria-nao-encontrada",
+ "timestamp": "2026-12-24T12:50:08.499456474Z"
+}

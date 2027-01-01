@@ -1,0 +1,68 @@
+{
+ "actions": [],
+ "autoname": "field:nome",
+ "creation": "2026-12-23 18:00:00.000000",
+ "description": "Tipos de certificado aceitos para emitir, com as regras de cada um. O selo eletrônico, que substitui o A1, entra aqui sem mudar código.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nome",
+  "aceito",
+  "politica_oid",
+  "usar_ate"
+ ],
+ "fields": [
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "aceito",
+   "fieldtype": "Check",
+   "label": "Aceito para emitir",
+   "in_list_view": 1
+  },
+  {
+   "description": "Arco das políticas de certificado deste tipo (DOC-ICP-04.01). O certificado é deste tipo quando uma das políticas dele começa por este arco. A1: 2.16.76.1.2.1.",
+   "fieldname": "politica_oid",
+   "fieldtype": "Data",
+   "label": "OID da política (arco)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "description": "Depois desta data o tipo deixa de ser aceito. A1: 02/03/2029 (Resolução CG ICP-Brasil 211/2024, art. 13).",
+   "fieldname": "usar_ate",
+   "fieldtype": "Date",
+   "label": "Aceito até",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Tipo de Certificado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome"
+}

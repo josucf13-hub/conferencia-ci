@@ -1,0 +1,86 @@
+// A casca do Nota Fácil Caminhoneiro, a do protótipo aprovado. No celular, o topo com a marca e o menu Início, Notas, Plano e Eu
+// embaixo; a partir de 960 px, o painel do lado (lado.tsx) e a tela numa folha clara. Entrar e o Frete não têm casca.
+import { Link, usePathname, type Href } from 'expo-router';
+import type { ReactNode } from 'react';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Icone } from './icone';
+import type { NomeIcone } from './icones';
+import { Lado } from './lado';
+import { useLargo } from './pecas';
+import { alvo, cor, letra, raio } from './tema';
+
+const ABAS: [Href, string, NomeIcone, string[]][] = [
+  ['/inicio', 'Início', 'house', ['/inicio']],
+  ['/notas', 'Notas', 'files', ['/notas', '/nota', '/preparada', '/preparadas']],
+  ['/plano', 'Plano', 'receipt', ['/plano']],
+  ['/eu', 'Eu', 'user', ['/eu', '/documentos', '/chamados', '/empresa']],
+];
+
+// Entidade e contador (do Frete) não são de caminhoneiro e ficam fora do menu Início, Notas, Plano, Eu.
+const SEM_CASCA = (caminho: string) =>
+  caminho === '/' || caminho === '/entrar' || ['/frete', '/entidade', '/contador'].some((c) => caminho.startsWith(c));
+
+/** No computador a etiqueta do Simulado fica no menu do lado; nas telas sem ele, e no celular, na faixa do topo. */
+export const useComLado = () => {
+  const largo = useLargo();
+  return !SEM_CASCA(usePathname()) && largo;
+};
+
+export function Casca({ children, marca }: { children: ReactNode; marca?: string | null }) {
+  const caminho = usePathname();
+  const largo = useLargo();
+  const sem = SEM_CASCA(caminho);
+  const estreita = !sem && !largo;
+  // A tela fica sempre no mesmo lugar da árvore: se a moldura muda (Entrar não tem menu, o celular virou de lado), ela não
+  // é montada de novo e não perde o que a pessoa preencheu.
+  return (
+    <View style={estreita ? e.casca : sem ? e.conteudo : e.painel}>
+      {!sem && largo ? <Lado marca={marca} /> : null}
+      {estreita ? (
+        <View style={e.topo}>
+          <Link href="/inicio" asChild>
+            <Pressable role="link" aria-label="Nota Fácil Caminhoneiro, Início" style={e.marca}>
+              <Image source={require('../assets/simbolo-claro.png')} style={e.simbolo} aria-hidden accessible={false} />
+              <Text style={e.nomeMarca}>{'Nota Fácil\nCaminhoneiro'}</Text>
+            </Pressable>
+          </Link>
+        </View>
+      ) : null}
+      <View style={!sem && largo ? e.folha : e.conteudo} {...(!sem && largo ? ({ dataSet: { folha: '' } } as object) : null)}>
+        {children}
+      </View>
+      {estreita ? (
+        <View role="navigation" aria-label="Menu" style={e.menuBaixo}>
+          {ABAS.map(([href, nome, icone, caminhos]) => {
+            const aqui = caminhos.includes(caminho);
+            return (
+              <Link key={nome} href={href} asChild>
+                <Pressable role="link" aria-current={aqui ? 'page' : undefined} style={StyleSheet.flatten([e.aba, aqui && e.abaAqui])}>
+                  <Icone nome={icone} tamanho={26} cor={aqui ? cor.acao : cor.tinta2} />
+                  <Text style={[e.nomeAba, aqui && e.nomeAbaAqui]}>{nome}</Text>
+                </Pressable>
+              </Link>
+            );
+          })}
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+const e = StyleSheet.create({
+  painel: { flex: 1, flexDirection: 'row', backgroundColor: cor.lado },
+  folha: { flex: 1, minWidth: 0, margin: 12, marginLeft: 0, borderRadius: raio.placa, overflow: 'hidden', backgroundColor: cor.placa },
+  casca: { flex: 1, backgroundColor: cor.fundo },
+  topo: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: cor.marca },
+  marca: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: alvo.minimo },
+  simbolo: { width: 34, height: 34 },
+  nomeMarca: { fontFamily: letra.titulo, fontWeight: letra.pesoTitulo, fontSize: 19, lineHeight: 21, color: cor.sobreMarca },
+  conteudo: { flex: 1, minWidth: 0 },
+  menuBaixo: { flexDirection: 'row', backgroundColor: cor.placa, paddingHorizontal: 8, paddingVertical: 6, borderTopWidth: 1, borderTopColor: cor.linha },
+  aba: { flex: 1, minHeight: 60, alignItems: 'center', justifyContent: 'center', gap: 2, borderRadius: raio.campo },
+  abaAqui: { backgroundColor: cor.acaoFundo },
+  nomeAba: { fontFamily: letra.texto, fontSize: 15, lineHeight: 17, color: cor.tinta2 },
+  nomeAbaAqui: { color: cor.acao, fontWeight: '700' },
+});

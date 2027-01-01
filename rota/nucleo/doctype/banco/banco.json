@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "autoname": "field:codigo",
+ "creation": "2026-12-31 12:00:00.000000",
+ "description": "Bancos da lista do Banco Central (participantes do STR). O app atualiza sozinho.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "codigo",
+  "nome",
+  "ispb",
+  "ativo"
+ ],
+ "fields": [
+  {
+   "fieldname": "codigo",
+   "fieldtype": "Data",
+   "label": "Código",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "read_only": 1,
+   "in_list_view": 1,
+   "length": 255
+  },
+  {
+   "fieldname": "ispb",
+   "fieldtype": "Data",
+   "label": "ISPB",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ativo",
+   "fieldtype": "Check",
+   "label": "Ativo",
+   "read_only": 1,
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Desmarcado: saiu da lista oficial. Não some do que já foi salvo."
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-31 13:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Banco",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "nome",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "nome"
+}

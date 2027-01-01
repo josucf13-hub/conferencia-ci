@@ -1,0 +1,380 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 18:00:00.000000",
+ "description": "Quem emite em nome próprio (CNPJ do certificado) e os dados que o titular informa para a numeração e os tributos.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pessoa",
+  "cnpj",
+  "razao_social",
+  "certificado",
+  "cpf",
+  "vinculo_paa",
+  "suspenso",
+  "motivo_suspensao",
+  "coluna_dados",
+  "regime",
+  "inscricao_estadual",
+  "inscricao_municipal",
+  "regime_regular_ibscbs",
+  "aliquota_simples",
+  "aliquota_ibs_simples",
+  "aliquota_cbs_simples",
+  "credito_presumido_icms",
+  "secao_numeracao",
+  "serie_cte",
+  "ultimo_numero_cte",
+  "coluna_numeracao",
+  "serie_mdfe",
+  "ultimo_numero_mdfe",
+  "serie_dps",
+  "ultimo_numero_dps",
+  "secao_endereco",
+  "logradouro",
+  "numero",
+  "complemento",
+  "bairro",
+  "coluna_endereco",
+  "codigo_municipio",
+  "municipio",
+  "uf",
+  "cep",
+  "secao_liberacao",
+  "liberacao_cte",
+  "liberacao_uf",
+  "coluna_liberacao",
+  "liberacao_testada_em",
+  "liberacao_confirmada_em",
+  "inscricoes_achadas",
+  "inscricao_buscada_em",
+  "rntrc_antt"
+ ],
+ "fields": [
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Conta (Pessoa)",
+   "options": "Pessoa",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ",
+   "length": 14,
+   "unique": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "razao_social",
+   "fieldtype": "Data",
+   "label": "Razão social",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "certificado",
+   "fieldtype": "Link",
+   "label": "Certificado atual",
+   "options": "Certificado",
+   "read_only": 1
+  },
+  {
+   "description": "Autônomo (TAC): emite pelo PAA da CNTA com o vínculo abaixo.",
+   "fieldname": "cpf",
+   "in_list_view": 1,
+   "fieldtype": "Data",
+   "label": "CPF",
+   "length": 11,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vinculo_paa",
+   "fieldtype": "Link",
+   "label": "Vínculo PAA vigente",
+   "options": "Vinculo PAA",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suspenso",
+   "fieldtype": "Check",
+   "label": "Suspenso",
+   "read_only": 1,
+   "default": "0",
+   "description": "Suspensão do Emitente: bloqueia só criar e emitir Nota. Encerrar MDF-e, cancelar, corrigir e incluir condutor continuam."
+  },
+  {
+   "fieldname": "motivo_suspensao",
+   "fieldtype": "Data",
+   "label": "Motivo da suspensão",
+   "read_only": 1,
+   "depends_on": "suspenso"
+  },
+  {
+   "fieldname": "coluna_dados",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "CRT do CT-e: 1 Simples Nacional; 2 Simples Nacional, excesso de sublimite; 3 Regime Normal; 4 MEI.",
+   "fieldname": "regime",
+   "fieldtype": "Select",
+   "label": "Regime tributário (CRT)",
+   "options": "\n1\n2\n3\n4"
+  },
+  {
+   "fieldname": "inscricao_estadual",
+   "fieldtype": "Data",
+   "label": "Inscrição estadual",
+   "length": 14
+  },
+  {
+   "fieldname": "inscricao_municipal",
+   "fieldtype": "Data",
+   "label": "Inscrição municipal",
+   "length": 15,
+   "description": "Vai na NFS-e. Para CPF é obrigatória: o cadastro do município no sistema nacional (CNC) é achado por CPF e inscrição (E0099)."
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['1','2'].includes(doc.regime) || (doc.cpf && !doc.cnpj)",
+   "description": "Autônomo pela CNTA que optou pelo IBS e pela CBS (LC 214/2025, art. 26, § 1º, V): o app não emite por esse caminho. Simples Nacional (CRT 1 ou 2) que optou pelo regime regular do IBS e da CBS: a partir de 01/03/2027 o CT-e informa tpRegimeIBSCBS 1 e não leva o grupo gTribSN (NT CT-e 2026.005 v1.02, seção 2.1, regra 1102).",
+   "fieldname": "regime_regular_ibscbs",
+   "fieldtype": "Check",
+   "label": "Optou pelo regime regular do IBS e da CBS"
+  },
+  {
+   "depends_on": "eval:['1','2'].includes(doc.regime)",
+   "description": "Vai na NFS-e do frete dentro da cidade, no total aproximado dos tributos (Lei 12.741/2012; Anexo I da NFS-e, E0712). Quem informa é o contador. Em branco, o app põe 6%, a 1ª faixa do Anexo III da LC 123/2006.",
+   "fieldname": "aliquota_simples",
+   "fieldtype": "Float",
+   "label": "Alíquota efetiva do Simples (%)",
+   "precision": "2"
+  },
+  {
+   "depends_on": "eval:doc.regime=='1' && !doc.regime_regular_ibscbs",
+   "description": "Alíquota efetiva do IBS no Simples, informada pelo contador. A partir de 01/03/2027 vai no gTribSN do CT-e do CRT 1 (regra 1101).",
+   "fieldname": "aliquota_ibs_simples",
+   "fieldtype": "Float",
+   "label": "Alíquota efetiva do IBS no Simples (%)",
+   "precision": "4"
+  },
+  {
+   "depends_on": "eval:['1','2'].includes(doc.regime) && !doc.regime_regular_ibscbs",
+   "description": "Alíquota efetiva da CBS no Simples, informada pelo contador. A partir de 01/03/2027 vai no gTribSN do CT-e do CRT 1 e do CRT 2 (regras 1101 e 1103).",
+   "fieldname": "aliquota_cbs_simples",
+   "fieldtype": "Float",
+   "label": "Alíquota efetiva da CBS no Simples (%)",
+   "precision": "4"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['2','3'].includes(doc.regime)",
+   "description": "Convênio ICMS 106/96: a opção vale para todos os estabelecimentos e impede outros créditos. Com ela, o CT-e dos CST 60 e 90 leva o crédito (vCred) da tabela Aliquota de ICMS. Quem marca é a equipe, com o aval do contador.",
+   "fieldname": "credito_presumido_icms",
+   "fieldtype": "Check",
+   "label": "Optou pelo crédito presumido do ICMS"
+  },
+  {
+   "description": "Já usados em outro sistema: a próxima Nota sai na série informada (ou na 1), com o número seguinte.",
+   "fieldname": "secao_numeracao",
+   "fieldtype": "Section Break",
+   "label": "Numeração"
+  },
+  {
+   "default": "1",
+   "fieldname": "serie_cte",
+   "fieldtype": "Int",
+   "label": "Série do CT-e"
+  },
+  {
+   "default": "0",
+   "fieldname": "ultimo_numero_cte",
+   "fieldtype": "Int",
+   "label": "Último número do CT-e"
+  },
+  {
+   "fieldname": "coluna_numeracao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "serie_mdfe",
+   "fieldtype": "Int",
+   "label": "Série do MDF-e"
+  },
+  {
+   "default": "0",
+   "fieldname": "ultimo_numero_mdfe",
+   "fieldtype": "Int",
+   "label": "Último número do MDF-e"
+  },
+  {
+   "default": "1",
+   "description": "Série da DPS da NFS-e do frete dentro da cidade.",
+   "fieldname": "serie_dps",
+   "fieldtype": "Int",
+   "label": "Série da DPS"
+  },
+  {
+   "default": "0",
+   "fieldname": "ultimo_numero_dps",
+   "fieldtype": "Int",
+   "label": "Último número da DPS"
+  },
+  {
+   "fieldname": "secao_endereco",
+   "fieldtype": "Section Break",
+   "label": "Endereço (vai no CT-e e no MDF-e)"
+  },
+  {
+   "fieldname": "logradouro",
+   "fieldtype": "Data",
+   "label": "Logradouro"
+  },
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Número"
+  },
+  {
+   "fieldname": "complemento",
+   "fieldtype": "Data",
+   "label": "Complemento"
+  },
+  {
+   "fieldname": "bairro",
+   "fieldtype": "Data",
+   "label": "Bairro"
+  },
+  {
+   "fieldname": "coluna_endereco",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "codigo_municipio",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município",
+   "length": 7
+  },
+  {
+   "fieldname": "municipio",
+   "fieldtype": "Data",
+   "label": "Município"
+  },
+  {
+   "fieldname": "uf",
+   "fieldtype": "Select",
+   "label": "UF",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "cep",
+   "fieldtype": "Data",
+   "label": "CEP",
+   "length": 8
+  },
+  {
+   "fieldname": "secao_liberacao",
+   "fieldtype": "Section Break",
+   "label": "Liberação para emitir CT-e"
+  },
+  {
+   "fieldname": "liberacao_cte",
+   "fieldtype": "Select",
+   "label": "Situação da liberação",
+   "read_only": 1,
+   "options": "\nLiberado\nNão liberado\nSem informação\nConfirmado pela pessoa\nRecusado (203)",
+   "description": "Teste do CNPJ por estado: resultado da consulta ao cadastro da SEFAZ (indCredCTe) ou da confirmação da pessoa. Não bloqueia a emissão: a certeza vem no primeiro CT-e."
+  },
+  {
+   "fieldname": "liberacao_uf",
+   "fieldtype": "Data",
+   "label": "UF testada",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_liberacao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "liberacao_testada_em",
+   "fieldtype": "Datetime",
+   "label": "Testada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "liberacao_confirmada_em",
+   "fieldtype": "Datetime",
+   "label": "Confirmada pela pessoa em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "inscricoes_achadas",
+   "fieldtype": "Small Text",
+   "label": "Inscrições estaduais ativas achadas",
+   "read_only": 1,
+   "description": "Do CNPJ.ws, separadas por vírgula. Com mais de uma, a pessoa escolhe no cadastro."
+  },
+  {
+   "fieldname": "inscricao_buscada_em",
+   "fieldtype": "Datetime",
+   "label": "Inscrição estadual buscada em",
+   "read_only": 1
+  },
+  {
+   "description": "A última resposta da ANTT sobre o RNTRC deste CNPJ.",
+   "fieldname": "rntrc_antt",
+   "fieldtype": "Code",
+   "options": "JSON",
+   "label": "RNTRC na ANTT",
+   "read_only": 1
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Certificado",
+   "link_fieldname": "emitente",
+   "group": "Cadastro"
+  },
+  {
+   "link_doctype": "Assinatura",
+   "link_fieldname": "emitente",
+   "group": "Cadastro"
+  },
+  {
+   "link_doctype": "Nota",
+   "link_fieldname": "emitente",
+   "group": "Uso"
+  },
+  {
+   "link_doctype": "Suspensao do Emitente",
+   "link_fieldname": "emitente",
+   "group": "Uso"
+  }
+ ],
+ "modified": "2027-01-01 12:44:30.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Emitente",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "razao_social",
+ "search_fields": "cnpj,razao_social",
+ "show_title_field_in_link": 1
+}

@@ -1,0 +1,245 @@
+{
+	"AC": {
+		"com_inscricao": "A empresa que envia a carga paga.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/AC Dec. 008/1998, art. 29, VI: https://sefaz.ac.gov.br/2021/?mdocs-file=22390\nRICMS/AC Dec. 008/1998, art. 93, I, c: https://sefaz.ac.gov.br/2021/?mdocs-file=22390\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"AL": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "Texto lido em cópia: o site oficial não abriu.",
+		"fonte": "RICMS/AL, Decreto 35.245/1991, art. 492 (cópia): https://www.legisweb.com.br/legislacao/?id=250050\nRICMS/AL, Decreto 35.245/1991, art. 493 (cópia): https://www.legisweb.com.br/legislacao/?id=250050"
+	},
+	"AM": {
+		"com_inscricao": "Quem contrata paga.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa com inscrição no estado. Há exceções, como combustível, bebida e cimento.",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/AM Dec. 20.686/1999, art. 110, III, d: https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=cc3888c0-e1b9-4433-b513-3c0f29cc625a\nRICMS/AM Dec. 20.686/1999, art. 110,, § 7: https://sistemas.sefaz.am.gov.br/get/Normas.do?metodo=viewDoc&uuidDoc=cc3888c0-e1b9-4433-b513-3c0f29cc625a\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"AP": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for produtor rural ou microempresa: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "O texto oficial disponível é de julho de 2021.",
+		"fonte": "RICMS/AP Dec. 2.269/1998, art. 374, caput e I a III: https://sigdoc.ap.gov.br/public/arquivo/35f6952d-3b86-4938-9976-4ac99906b297/download\nRICMS/AP Dec. 2.269/1998, art. 375, caput e, § 1: https://sigdoc.ap.gov.br/public/arquivo/35f6952d-3b86-4938-9976-4ac99906b297/download"
+	},
+	"BA": {
+		"com_inscricao": "A empresa que contrata paga, se estiver inscrita no regime normal.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se quem contrata é empresa inscrita no regime normal de apuração.",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/BA, Decreto 13.780/2012, art. 298, caput e I: https://mbusca.sefaz.ba.gov.br/DITRI/normas_complementares/decretos/decreto_2012_13780_ricms_texto_2021.pdf\nRICMS/BA, art. 332, VI, a: https://mbusca.sefaz.ba.gov.br/DITRI/normas_complementares/decretos/decreto_2012_13780_ricms_texto_2021.pdf\nRICMS/BA, art. 265, CXIII: https://mbusca.sefaz.ba.gov.br/DITRI/normas_complementares/decretos/decreto_2012_13780_ricms_texto_2021.pdf"
+	},
+	"CE": {
+		"com_inscricao": "A empresa que envia a carga e contrata paga. Não vale para produtor rural, microempresa e empresa de pequeno porte. Nesses casos, pela regra nacional, quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "Pode ser isento se a carga vai para empresa inscrita. Confirme o prazo na Fazenda.",
+		"isencao_fim": null,
+		"a_conferir": "Texto lido em cópia: o site oficial não abriu. Prazo da isenção interna não encontrado.",
+		"fonte": "Decreto 24.569/1997, art. 432, IV (cópia): https://www.legisweb.com.br/legislacao/?id=121998\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"DF": {
+		"com_inscricao": "Quem contrata ou envia a carga paga. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "A regra lida é do frete para outro estado.",
+		"fonte": "RICMS/DF, Decreto 18.955/1997, Anexo IV, Caderno IV, subitens 1.2 e 1.3: https://ww1.receita.fazenda.df.gov.br/legislacao/visualizar-legislacao?txtNumero=18955&txtAno=1997&txtTipo=6&txtParte=ANEXO+04+CADERNO+04\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"ES": {
+		"com_inscricao": "A empresa que envia a carga paga, por mês. No frete dentro do estado, pode ser a que recebe e contrata. Se ela for MEI ou produtor rural, confirme na Fazenda: a norma não diz quem paga.",
+		"sem_inscricao": "Quem paga é você, antes de sair. O comprovante viaja com a carga.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "A norma não diz quem paga quando o contratante é MEI ou produtor rural com inscrição.",
+		"fonte": "RICMS/ES Decreto 1.090-R/2002, art. 220 I: https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/ricms-consolidado-texto-para-consulta-atualizado-4.pdf\nRICMS/ES, art. 220-A III: https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/ricms-consolidado-texto-para-consulta-atualizado-4.pdf\nRICMS/ES, art. 220, § 2: https://sefaz.es.gov.br/media/Legisla%C3%A7%C3%A3o/Destaques/ricms-consolidado-texto-para-consulta-atualizado-4.pdf"
+	},
+	"GO": {
+		"com_inscricao": "Quem contrata ou entrega a carga a você paga. Não vale se for MEI: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, na agência da Fazenda, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa inscrita em Goiás.",
+		"isencao_fim": "2028-12-31",
+		"a_conferir": "",
+		"fonte": "RCTE/GO, Decreto 4.852/1997, Anexo VIII, art. 24: https://appasp.economia.go.gov.br/legislacao/arquivos/rcte/Anexos/ANEXO_08_Substituicao_Tributaria.htm\nIN 155/94-GSF, art. 3º, I, b: https://appasp.economia.go.gov.br/Legislacao/arquivos/secretario/in/IN_0155_1994.htm\nRCTE/GO, Anexo IX, art. 7º, XLI: https://appasp.economia.go.gov.br/legislacao/arquivos/rcte/Anexos/ANEXO_09_Beneficio_Fiscal.htm"
+	},
+	"MA": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural que não emite nota: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair. O comprovante viaja com a carga.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa inscrita.",
+		"isencao_fim": "2028-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/MA Anexo 4.20, art. 2, caput e I a III: https://portal-sgc.sefaz.ma.gov.br/sgc/api/portal/arquivos/public/identificador?identificador=a47ef0d0-823d-46bb-bfec-6eb3729b6491\nRICMS/MA Anexo 4.20, art. 3, caput e, § 1: https://portal-sgc.sefaz.ma.gov.br/sgc/api/portal/arquivos/public/identificador?identificador=a47ef0d0-823d-46bb-bfec-6eb3729b6491\nRICMS/MA Anexo 1.2, art. 1, XXVI: https://portal-sgc.sefaz.ma.gov.br/sgc/api/portal/arquivos/public/identificador?identificador=2542e265-d3a3-4917-ad21-8b5806720917"
+	},
+	"MG": {
+		"com_inscricao": "A empresa que envia a carga paga. Não vale para produtor rural e, em regra, microempresa: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se quem contrata tem inscrição em Minas e não é do Simples Nacional.",
+		"isencao_fim": "2026-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/MG Decreto 48.589/2023 Anexo VII Parte 1, art. 3: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexovii2023_2.html\nRICMS/MG Regulamento, art. 112 IV: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/regulamento2023_2.html\nRICMS/MG, Anexo X, item 122: https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/ricms_2023_seco/anexox2023_2.html"
+	},
+	"MS": {
+		"com_inscricao": "A empresa só paga se tiver acordo com o estado. Sem acordo, você paga antes de sair.",
+		"sem_inscricao": "Quem paga é você, antes de sair. O comprovante viaja com a carga.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se quem contrata tem inscrição no estado. Não vale para calcário.",
+		"isencao_fim": "2028-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/MS Decreto 9.203/1998 Anexo III, art. 34-A: https://aacpdappls.net.ms.gov.br/appls/legislacao/serc/legato.nsf/34248fea4d6a6d2a04256b210079ce20/31511cecb1ac450a04256d6400483d13?OpenDocument\nIsenção: Anexo I, art. 44-A, prorrogado pelo Decreto 16.825/2026, art. 2º, I, j (DOE 12.374, de 30/12/2026): https://assets.imprensaoficial.ms.gov.br/public/prd/Diario%20Oficial/2026/12/30/DO12374_30_12_2026.pdf\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"MT": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for produtor rural ou microempresa: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você a cada frete.",
+		"texto_estadual": 1,
+		"isencao_interna": "Em alguns casos, como carga para exportação e gado para frigorífico, o imposto fica para depois.",
+		"isencao_fim": null,
+		"a_conferir": "Texto lido em cópia: o site oficial bloqueou a leitura.",
+		"fonte": "RICMS/MT Decreto 2.212/2014, art. 448 V (cópia): https://www.legisweb.com.br/legislacao/?id=272910\nRICMS/MT, art. 132 III (cópia): https://www.legisweb.com.br/legislacao/?id=272910\nRICMS/MT Anexo VII, art. 37 (cópia): https://www.legisweb.com.br/legislacao/?id=272920"
+	},
+	"PA": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "Texto lido em cópia: o site oficial não abriu.",
+		"fonte": "RICMS/PA Dec. 4.676/2001, art. 722-A, caput e I a IV (cópia): https://www.legisweb.com.br/legislacao/?id=250734\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"PB": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa inscrita e o frete começa ou termina no Porto de Cabedelo ou em indústria da Paraíba.",
+		"isencao_fim": "2026-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/PB, Decreto 18.930/1997, art. 541: https://www.sefaz.pb.gov.br/attachments/article/1472/RICMS%20SEM%20HIST%C3%93RICO%20-%20ATUALIZADO%20EM%2012.11.2026.pdf\nRICMS/PB, art. 542: https://www.sefaz.pb.gov.br/attachments/article/1472/RICMS%20SEM%20HIST%C3%93RICO%20-%20ATUALIZADO%20EM%2012.11.2026.pdf\nIsenção: RICMS/PB, Decreto 18.930/1997, art. 6º, L"
+	},
+	"PE": {
+		"com_inscricao": "A empresa que contrata paga, até o dia 15 do mês seguinte.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se quem contrata é contribuinte do estado.",
+		"isencao_fim": "2028-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/PE, Decreto 44.650/2017, art. 81, II e IV: https://legis.alepe.pe.gov.br/texto.aspx?id=29688\nRICMS/PE, art. 59, III, a: https://legis.alepe.pe.gov.br/texto.aspx?id=29688\nPrazo da isenção: RICMS/PE, art. 59, III, e Convênio ICMS 131/26, cláusula primeira, LXX: https://www.confaz.fazenda.gov.br/legislacao/convenios/2026/CV131_26"
+	},
+	"PI": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/PI Dec. 21.866/2023, Anexo IX, art. 8, caput e I a III: https://portaldalegislacao.sefaz.pi.gov.br/Arquivos/ARQUIVOS_CHRONUS/ARQUIVO_PRINCIPAL_LEGISLACAO/1388/Decreto_n_21.866_2023_-_ANEXO_IX.pdf\nRICMS/PI Dec. 21.866/2023, Anexo IX, art. 8,, § 2 e 3: https://portaldalegislacao.sefaz.pi.gov.br/Arquivos/ARQUIVOS_CHRONUS/ARQUIVO_PRINCIPAL_LEGISLACAO/1388/Decreto_n_21.866_2023_-_ANEXO_IX.pdf"
+	},
+	"PR": {
+		"com_inscricao": "A empresa que contrata paga, se você escolheu o crédito presumido e escreveu isso no recibo do frete. Não vale para empresa do Simples e produtor rural.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se quem contrata tem inscrição no estado.",
+		"isencao_fim": "2026-12-31",
+		"a_conferir": "Parte do texto foi lida em cópia, e a regra do pagamento pelo autônomo, em texto oficial de 2020.",
+		"fonte": "RICMS/PR Decreto 7.871/2017 Anexo IX, art. 142 (cópia): https://www.legisweb.com.br/legislacao/?id=351312\nRICMS/PR Regulamento, art. 314: https://www.fazenda.pr.gov.br/sites/default/arquivos_restritos/files/documento/2020-06/106201707871.pdf\nRICMS/PR Anexo V, item 124 (cópia): https://www.legisweb.com.br/legislacao/?id=351275"
+	},
+	"RJ": {
+		"com_inscricao": "A empresa que envia a carga e contrata paga, mesmo se for do Simples. No frete dentro do estado, pode ser a que recebe e contrata. Não vale se ela for MEI ou produtor rural pessoa física: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "Texto lido em cópia: o site oficial bloqueou a leitura. O decreto fala em guia GNRE e a resolução em DARJ: confirmar qual usar.",
+		"fonte": "RICMS/RJ Decreto 27.427/2000 Livro IX, art. 82-B I (cópia): https://www.legisweb.com.br/legislacao/?id=246261\nRICMS/RJ Livro IX, art. 82-B II e, § 1 (cópia): https://www.legisweb.com.br/legislacao/?id=246261"
+	},
+	"RN": {
+		"com_inscricao": "A empresa que envia a carga paga. No frete dentro do estado, pode ser a que recebe. Não vale se ela for MEI ou produtor rural: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa inscrita.",
+		"isencao_fim": "2027-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/RN, Decreto 31.825/2022, art. 526: https://www.sefaz.rn.gov.br/wp-json/nextcloud/v1/download?filePath=SEFAZ-GOVRN%2FImpostos%2FLegisla%C3%A7%C3%A3o%2FICMS%2FRegulamentos%2FRegulamentos%20do%20ICMS%2FRegulamento%20do%20ICMS%20RN%20-%20Vigente%20-%20Decreto%2031.825-2022.doc\nRICMS/RN, art. 527: https://www.sefaz.rn.gov.br/wp-json/nextcloud/v1/download?filePath=SEFAZ-GOVRN%2FImpostos%2FLegisla%C3%A7%C3%A3o%2FICMS%2FRegulamentos%2FRegulamentos%20do%20ICMS%2FRegulamento%20do%20ICMS%20RN%20-%20Vigente%20-%20Decreto%2031.825-2022.doc\nAnexo 001 do Dec. 31.825/2022, redacao do Dec. 36.142/2026, art. 96, VI: https://webdisk.diariooficial.rn.gov.br/Jornal/12026-12-22.pdf"
+	},
+	"RO": {
+		"com_inscricao": "Quem envia a carga paga. Quem contrata também responde.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "Não paga ICMS se a carga vai para empresa inscrita.",
+		"isencao_fim": "2026-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/RO Dec. 22.721/2018, art. 104, II, f: https://legislacao.sefin.ro.gov.br/normas/128\nRICMS/RO Dec. 22.721/2018, art. 97: https://legislacao.sefin.ro.gov.br/normas/128\nRICMS/RO Dec. 22.721/2018, Anexo I, Parte 3, item 24: https://legislacao.sefin.ro.gov.br/normas/136\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"RR": {
+		"com_inscricao": "A empresa que envia a carga e contrata paga. Não vale para produtor rural e microempresa. Nesses casos, pela regra nacional, quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/RR Dec. 4.335-E/2001, art. 728, IV: https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F03%20-%20REGULAMENTO%20DE%20ICMS%20-%20ATUALIZADO%20-%20DECRETO%204.335%202001%2FREGULAMENTO%20DE%20ICMS%20-%20DECRETO%204.335%20DE%2003.08.01%20-%20ATUALIZADO%20ATE%20OUTUBRO%202026.pdf\nRICMS/RR Dec. 4.335-E/2001, art. 71, III, h: https://www.sefaz.rr.gov.br/downloads/legislacao?file=02%20-%20LEGISLACAO%20ESTADUAL%2F03%20-%20REGULAMENTO%20DE%20ICMS%20-%20ATUALIZADO%20-%20DECRETO%204.335%202001%2FREGULAMENTO%20DE%20ICMS%20-%20DECRETO%204.335%20DE%2003.08.01%20-%20ATUALIZADO%20ATE%20OUTUBRO%202026.pdf\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	},
+	"RS": {
+		"com_inscricao": "A empresa que entrega a carga a você paga. Se ela for MEI ou produtor rural, paga a empresa que recebe a carga.",
+		"sem_inscricao": "Quem paga é você, no início da viagem.",
+		"texto_estadual": 1,
+		"isencao_interna": "Não paga ICMS se o frete é para empresa inscrita no estado.",
+		"isencao_fim": "2028-12-31",
+		"a_conferir": "",
+		"fonte": "RICMS/RS Decreto 37.699/1997 Livro III, art. 54: https://legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0\nRICMS/RS Livro I, art. 46 III b: https://legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0\nRICMS/RS Livro I, art. 10 IX: https://legislacao.sefaz.rs.gov.br/Site/DocumentView.aspx?inpKey=109362&inpCodDispositive=0"
+	},
+	"SC": {
+		"com_inscricao": "A empresa que envia a carga paga. Não vale para empresa do Simples, MEI, produtor rural, quem não tem escrita fiscal ou está no regime de estimativa, nem para transporte intermodal: aí quem paga é você.",
+		"sem_inscricao": "Quem paga é você, antes de sair. O comprovante viaja com a carga.",
+		"texto_estadual": 1,
+		"isencao_interna": "O imposto fica para depois no frete de produtos do produtor rural.",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/SC Decreto 2.870/2001 Anexo 6, art. 124 I: https://legislacao.sef.sc.gov.br/legtrib_internet/html/regulamentos/icms/ricms_01_06.htm\nRICMS/SC Anexo 6, art. 124, § unico: https://legislacao.sef.sc.gov.br/legtrib_internet/html/regulamentos/icms/ricms_01_06.htm\nRICMS/SC Regulamento, art. 60, § 1 I e: https://legislacao.sef.sc.gov.br/legtrib_internet/html/regulamentos/icms/ricms_01_00.htm\nRICMS/SC Anexo 6, art. 122: https://legislacao.sef.sc.gov.br/legtrib_internet/html/regulamentos/icms/ricms_01_06.htm"
+	},
+	"SE": {
+		"com_inscricao": "A empresa que envia a carga paga. Não vale se ela for MEI.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/SE, Decreto 21.400/2002, art. 683, I, II e V: https://api.legislacao.se.gov.br/api/v1/public/act/details?Number=21400&ActTypeId=4\nRICMS/SE, art. 629, III, b e c: https://api.legislacao.se.gov.br/api/v1/public/act/details?Number=21400&ActTypeId=4"
+	},
+	"SP": {
+		"com_inscricao": "A empresa que contrata paga. Não vale se ela for MEI ou produtor rural: aí quem paga é você. Se ela for do Simples, do regime de estimativa ou não tiver escrita fiscal, paga antes da viagem, por guia que vai junto com a carga.",
+		"sem_inscricao": "Quem paga é você, antes de sair. O comprovante viaja com a carga.",
+		"texto_estadual": 1,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "",
+		"fonte": "RICMS/SP Decreto 45.490/2000, art. 316 caput: https://legislacao.fazenda.sp.gov.br/Paginas/art316.aspx\nRICMS/SP, art. 316, § 6: https://legislacao.fazenda.sp.gov.br/Paginas/art316.aspx\nRICMS/SP, art. 115 IX: https://legislacao.fazenda.sp.gov.br/Paginas/art115.aspx"
+	},
+	"TO": {
+		"com_inscricao": "A empresa que contrata paga.",
+		"sem_inscricao": "Quem paga é você, antes de sair.",
+		"texto_estadual": 0,
+		"isencao_interna": "",
+		"isencao_fim": null,
+		"a_conferir": "Regra lida na lei estadual, e não no regulamento.",
+		"fonte": "Lei 1.287/2001a, art. 13, XV: https://al.to.leg.br/arquivo/68306\nConvênio ICMS 25/90, cláusula terceira: https://www.confaz.fazenda.gov.br/legislacao/convenios/1990/CV025_90"
+	}
+}

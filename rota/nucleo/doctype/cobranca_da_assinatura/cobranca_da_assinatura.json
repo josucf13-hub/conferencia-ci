@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cobranca",
+  "vencimento",
+  "inicio",
+  "valor",
+  "situacao",
+  "link",
+  "forma",
+  "assinatura",
+  "devolucao_link",
+  "nfse",
+  "paga_em",
+  "avisada_em",
+  "pagamento_avisado_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "cobranca",
+   "fieldtype": "Data",
+   "label": "Cobrança no Asaas",
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "vencimento",
+   "fieldtype": "Date",
+   "label": "Vencimento",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "inicio",
+   "fieldtype": "Date",
+   "label": "Recomeço do plano (paga depois da pausa)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Pendente\nPaga\nVencida\nDevolução pedida\nDevolvida\nRemovida",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "link",
+   "fieldtype": "Data",
+   "label": "Página de pagamento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "forma",
+   "fieldtype": "Data",
+   "label": "Forma de pagamento no Asaas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "assinatura",
+   "fieldtype": "Data",
+   "label": "Assinatura no Asaas (vazio na cobrança avulsa)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "devolucao_link",
+   "fieldtype": "Data",
+   "label": "Página para pedir a devolução do boleto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nfse",
+   "fieldtype": "Data",
+   "label": "NFS-e (Asaas)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paga_em",
+   "fieldtype": "Date",
+   "label": "Paga em",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "avisada_em",
+   "fieldtype": "Datetime",
+   "label": "Cobrança avisada por e-mail em",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pagamento_avisado_em",
+   "fieldtype": "Datetime",
+   "label": "Pagamento avisado por e-mail em",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-26 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Cobranca da Assinatura",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 0,
+ "permissions": []
+}

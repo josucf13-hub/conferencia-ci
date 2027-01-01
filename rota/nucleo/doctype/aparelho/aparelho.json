@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Aparelho que emite pela Pessoa: só a chave pública do par WebCrypto não exportável do navegador.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "pessoa",
+  "situacao",
+  "descricao",
+  "registrado_em",
+  "desconectado_em",
+  "chave_publica"
+ ],
+ "fields": [
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Ativo",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Situação",
+   "options": "Ativo\nDesconectado",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Data",
+   "label": "Navegador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "registrado_em",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Registrado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "desconectado_em",
+   "fieldtype": "Datetime",
+   "label": "Desconectado em",
+   "read_only": 1
+  },
+  {
+   "description": "SPKI em base64 (ECDSA P-256).",
+   "fieldname": "chave_publica",
+   "fieldtype": "Small Text",
+   "label": "Chave pública",
+   "read_only": 1,
+   "reqd": 1,
+   "hidden": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-31 14:23:43.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Aparelho",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "descricao"
+}

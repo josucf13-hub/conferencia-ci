@@ -1,0 +1,72 @@
+{
+ "charts": [
+  {
+   "chart_name": "Notas por situacao",
+   "label": "Notas por situação"
+  },
+  {
+   "chart_name": "Assinaturas por situacao",
+   "label": "Assinaturas por situação"
+  },
+  {
+   "chart_name": "Certificados por situacao",
+   "label": "Certificados por situação"
+  }
+ ],
+ "content": "[{\"id\": \"vg01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>O que falta para produção</b></span>\", \"col\": 12}}, {\"id\": \"vg02\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"O que falta para produção\", \"col\": 12}}, {\"id\": \"vg03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Contagens</b></span>\", \"col\": 12}}, {\"id\": \"vg04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Assinaturas atrasadas\", \"col\": 4}}, {\"id\": \"vg05\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Notas por situação\", \"col\": 12}}, {\"id\": \"vg06\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Assinaturas por situação\", \"col\": 6}}, {\"id\": \"vg07\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Certificados por situação\", \"col\": 6}}]",
+ "creation": "2026-12-25 18:00:00.000000",
+ "custom_blocks": [
+  {
+   "custom_block_name": "O que falta para producao",
+   "label": "O que falta para produção"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "layout-dashboard",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Visao Geral",
+ "links": [],
+ "modified": "2026-12-25 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Visao Geral",
+ "number_cards": [
+  {
+   "label": "Assinaturas atrasadas",
+   "number_card_name": "Assinaturas atrasadas"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "Configuração do Emissor",
+   "link_to": "Configuracao do Emissor",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Operadora do app",
+   "link_to": "Operadora do App",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Visão geral",
+ "type": "Workspace"
+}

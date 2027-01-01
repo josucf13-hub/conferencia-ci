@@ -1,0 +1,249 @@
+tipo;codigo;regra;texto
+CT-e;1110;-;Rejeição: Total de Tributação SN deve ser informada se existir tributação de Simples Nacional no documento
+CT-e;1111;-;Rejeição: Total de IBS SN difere da soma dos itens
+CT-e;1112;-;Rejeição: Total de CBS SN difere da soma dos itens
+CT-e;207;G104;Rejeição: CNPJ do emitente inválido.
+CT-e;208;G122;Rejeição: CNPJ do destinatário inválido.
+CT-e;212;G102;Rejeição: Data de emissão CTe posterior a data de recebimento.
+CT-e;227;G014;Rejeição: Erro na composição do Campo ID.
+CT-e;228;G103;Rejeição: Data de Emissão muito atrasada
+CT-e;229;G105;Rejeição: IE do emitente não informada
+CT-e;237;G123;Rejeição: CPF do destinatário inválido.
+CT-e;247;G007;Rejeição: Sigla da UF do Emitente diverge da UF autorizadora.
+CT-e;253;G015;Rejeição: Dígito Verificador da chave de acesso composta inválido.
+CT-e;267;G162;Rejeição: CTe Complementar referência um CTe inexistente.
+CT-e;269;G160;Rejeição: CNPJ Emitente do CTe Complementar difere do CNPJ do CT complementado.
+CT-e;315;006;Rejeição: Grupo IBS/CBS deve ser preenchido para o CST informado
+CT-e;316;;Rejeição: Alíquota do IBS da UF inválida
+CT-e;317;022b;Rejeição: Total de IBS difere do calculado
+CT-e;318;014;Rejeição: Valor do IBS UF difere do calculado
+CT-e;321;;Rejeição: Alíquota do IBS do Município inválida
+CT-e;323;022;Rejeição: Valor do IBS Municipal difere do calculado
+CT-e;326;;Rejeição: Alíquota da CBS inválida
+CT-e;327;029;Rejeição: Valor do CBS difere do calculado
+CT-e;348;001;Rejeição: Total de IBS/CBS só deve ser informado se existir IBS/CBS declarado nos itens do DFe
+CT-e;349;002;Rejeição: Total de IBS/CBS deve ser informado se existir IBS/CBS declarado nos itens do DFe
+CT-e;350;003;Rejeição: Total de Diferimento do IBS UF difere da soma dos itens
+CT-e;351;004;Rejeição: Total Devolvido do IBS UF difere da soma dos itens
+CT-e;352;005;Rejeição: Total de IBS UF difere da soma dos itens
+CT-e;353;006;Rejeição: Total de Diferimento do IBS Municipal difere da soma dos itens
+CT-e;354;007;Rejeição: Total Devolvido do IBS Municipal difere da soma dos itens
+CT-e;355;008;Rejeição: Total de IBS Municipal difere da soma dos itens
+CT-e;356;009;Rejeição: Total do IBS difere da soma do IBS UF e IBS Municipal
+CT-e;357;010;Rejeição: Total de Diferimento do CBS difere da soma dos itens
+CT-e;358;011;Rejeição: Total Devolvido do CBS difere da soma dos itens
+CT-e;359;012;Rejeição: Total de CBS difere da soma dos itens
+CT-e;360;01;Rejeição: Total do DFe de preenchimento obrigatório
+CT-e;404;C04;Rejeição: Uso de prefixo de namespace não permitido.
+CT-e;414;G182;Rejeição: Código de Município diverge da UF de término da prestação.
+CT-e;415;G114;Rejeição: CNPJ do remetente inválido.
+CT-e;416;G115;Rejeição: CPF do remetente inválido.
+CT-e;418;G116;Rejeição: Código de Município diverge da UF de localização remetente.
+CT-e;424;G124;Rejeição: Código de Município diverge da UF de localização destinatário.
+CT-e;428;G132;Rejeição: CNPJ do expedidor inválido.
+CT-e;429;G133;Rejeição: CPF do expedidor inválido.
+CT-e;431;G134;Rejeição: Código de Município diverge da UF de localização expedidor.
+CT-e;436;G140;Rejeição: CNPJ do recebedor inválido.
+CT-e;437;G141;Rejeição: CPF do recebedor inválido.
+CT-e;439;G142;Rejeição: Código de Município diverge da UF de localização recebedor.
+CT-e;444;G148;Rejeição: CNPJ do tomador inválido.
+CT-e;445;G149;Rejeição: CPF do tomador inválido.
+CT-e;447;G150;Rejeição: Código de Município diverge da UF de localização tomador.
+CT-e;456;G180;Rejeição: Código de Município diverge da UF de início da prestação.
+CT-e;458;G016;Rejeição: Grupo de CTe normal não informado para CTe normal.
+CT-e;459;G017;Rejeição: Grupo de CTe complementar não informado para CTe complementar.
+CT-e;460;G018;Rejeição: Não informado os dados do remetente indicado como tomador do serviço.
+CT-e;461;G019;Rejeição: Não informado os dados do expedidor indicado como tomador do serviço.
+CT-e;462;G020;Rejeição: Não informado os dados do recebedor indicado como tomador do serviço.
+CT-e;463;G021;Rejeição: Não informado os dados do destinatário indicado como tomador do serviço.
+CT-e;469;G053;Rejeição: Remetente deve ser informado para tipo de serviço diferente de redespacho intermediário ou Serviço vinculado a multimodal.
+CT-e;470;G054;Rejeição: Destinatário deve ser informado para tipo de serviço diferente de redespacho intermediário ou serviço vinculado a multimodal.
+CT-e;474;G055;Rejeição: Expedidor deve ser informado para tipo de serviço de redespacho intermediário e serviço vinculado a multimodal.
+CT-e;475;G056;Rejeição: Recebedor deve ser informado para tipo de serviço de redespacho intermediário e serviço vinculado a multimodal.
+CT-e;481;G022;Rejeição: IE deve ser informada para tomador Contribuinte.
+CT-e;482;G023;Rejeição: IE do tomador isento deve ser preenchida com “ISENTO”.
+CT-e;491;G164;Rejeição: CTe complementado é diferente de Normal ou Substituição.
+CT-e;493;G178;Rejeição: Código de Município diverge da UF de envio.
+CT-e;503;G076;Rejeição: CTe substituto deve ter tipo de emissão = normal.
+CT-e;505;G077;Rejeição: Grupo CTe de Substituição não informado para o CTe de Substituição.
+CT-e;510;G086;Rejeição: CNPJ do emitente do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;511;G087;Rejeição: CNPJ/CPF do remetente do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;512;G088;Rejeição: CNPJ/CPF do destinatário do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;519;G050;Rejeição: CFOP inválido para operação.
+CT-e;520;G167;Rejeição: CTe não pode receber mais do que 10 CTe Complementares.
+CT-e;521;G059;Rejeição: Os documentos de transporte anterior devem ser informados para os tipos de serviço Subcontratação, Redespacho e Redespacho Intermediário.
+CT-e;524;G051;Rejeição: CFOP inválido, informar 5932 ou 6932.
+CT-e;527;G039;Rejeição: NFe duplicada no CTe.
+CT-e;531;G048;Rejeição: Valor a receber deve ser menor ou igual Valor da Prestação.
+CT-e;532;G117;Rejeição: Município do Remetente inexistente.
+CT-e;533;I38;Rejeição: Município do Destinatário inexistente.
+CT-e;534;G135;Rejeição: Município do Expedidor inexistente.
+CT-e;535;G143;Rejeição: Município do Recebedor inexistente.
+CT-e;536;G151;Rejeição: Município do Tomador inexistente.
+CT-e;537;G179;Rejeição: Município de Envio inexistente.
+CT-e;541;G181;Rejeição: Município de início da prestação inexistente.
+CT-e;542;G183;Rejeição: Município de término da prestação inexistente.
+CT-e;543;G061;Rejeição: Chave de CTe duplicada em documentos anteriores.
+CT-e;550;G089;Rejeição: O CNPJ/CPF do expedidor do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;551;G090;Rejeição: O CNPJ/CPF do recebedor do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;552;G098;Rejeição: O CNPJ/CPF do tomador do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;553;G091;Rejeição: A IE do emitente do CTe substituto deve ser igual ao informado no CTe substituído.
+CT-e;559;G092;Rejeição: A UF de início da prestação deve ser igual ao informado no CTe substituído.
+CT-e;560;G093;Rejeição: A UF de fim da prestação deve ser igual ao informado no CTe substituído.
+CT-e;563;G096;Rejeição: A substituição de um CTe deve ocorrer no prazo máximo de 60 dias contados da data de autorização do CTe objeto de Substituição.
+CT-e;568;G079;Rejeição: CTe a ser substituído inexistente.
+CT-e;569;G081;Rejeição: CTe a ser substituído deve estar com a situação autorizada (não pode estar cancelado).
+CT-e;570;G082;Rejeição: CTe a ser substituído não pode ter sido substituído anteriormente.
+CT-e;571;G085;Rejeição: CTe a ser substituído deve ter Tipo = 0 (normal) ou 3 (Substituição).
+CT-e;581;G027;Rejeição: Campo Valor da Carga deve ser informado para o modal.
+CT-e;599;C03;Rejeição: Não é permitida a presença de caracteres de edição no início/fim da mensagem ou entre as tags da mensagem.
+CT-e;601;G038;Rejeição: Quantidade de documentos informados no remetente excede limite de 2000.
+CT-e;617;G024;Rejeição: UF do tomador não aceita ISENTO com Inscrição Estadual
+CT-e;646;G002;Rejeição: CTe emitido em ambiente de homologação com Razão Social do remetente diferente de CTE EMITIDO EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL.
+CT-e;647;G003;Rejeição: CTe emitido em ambiente de homologação com Razão Social do expedidor diferente de CTE EMITIDO EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL.
+CT-e;648;G004;Rejeição: CTe emitido em ambiente de homologação com Razão Social do recebedor diferente de CTE EMITIDO EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL.
+CT-e;649;G005;Rejeição: CTe emitido em ambiente de homologação com Razão Social do destinatário diferente de CTE EMITIDO EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL.
+CT-e;650;G046;Rejeição: Valor total do serviço superior ao limite permitido (R$ 9.999.999,99).
+CT-e;655;G165;Rejeição: CTe complementado deve estar com a situação autorizada (não pode estar cancelado).
+CT-e;657;G166;Rejeição: CTe complementado não pode ter sido substituído.
+CT-e;659;G083;Rejeição: CTe substituído não pode ter sido complementado.
+CT-e;670;G006;Rejeição: Série utilizada não permitida no webservice.
+CT-e;675;G047;Rejeição: Valor do imposto não corresponde à base de cálculo X alíquota.
+CT-e;693;G036;Rejeição: Grupo Documentos Transportados deve ser informado para tipo de serviço diferente de redespacho intermediário e serviço vinculado a multimodal.
+CT-e;694;G037;Rejeição: Grupo Documentos Transportados não pode ser informado para tipo de serviço redespacho intermediário e serviço vinculado a multimodal.
+CT-e;712;G112;Rejeição: Código de Município diverge da UF de localização do emitente.
+CT-e;713;G113;Rejeição: Município do Emitente inexistente.
+CT-e;732;G013;Rejeição: Chave de acesso inválida (modelo diferente de 57).
+CT-e;733;G062;Rejeição: Emitente do documento anterior deve ser o mesmo indicado no grupo emiDocAnt.
+CT-e;734;G094;Rejeição: As NFe transportadas do CTe substituto devem ser iguais às informadas no CTe substituído.
+CT-e;738;G097;Rejeição: A indicação do tomador do CTe de substituição deve ser igual à do CTe substituído.
+CT-e;742;G101;Rejeição: Tomador do CTe substituto igual ao informado no CTe substituído para operação de alteração de tomador.
+CT-e;745;G063;Rejeição: CPF/CNPJ base do tomador deve ser igual ao CPF/CNPJ base indicado no grupo emiDocAnt.
+CT-e;747;G060;Rejeição: Documentos anteriores informados para Tipo de Serviço Normal.
+CT-e;800;G168;Rejeição: CNPJ/CPF do remetente do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;801;G169;Rejeição: CNPJ/CPF do destinatário do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;802;G170;Rejeição: O CNPJ/CPF do expedidor do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;803;G171;Rejeição: O CNPJ/CPF do recebedor do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;804;G172;Rejeição: O CNPJ/CPF do tomador do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;805;G173;Rejeição: A IE do emitente do CTe complementar deve ser igual ao informado no CTe complementado.
+CT-e;811;G174;Rejeição: A UF de início da prestação deve ser igual ao informado no CTe complementado.
+CT-e;812;G175;Rejeição: A UF de fim da prestação deve ser igual ao informado no CTe complementado.
+CT-e;834;G095;Rejeição: O tipo de serviço do CTe de substituição deve ser igual ao CTe substituído.
+CT-e;835;G176;Rejeição: O tipo de serviço do CTe complementar deve ser igual ao CTe complementado.
+CT-e;836;G210;Rejeição: CNPJ do desenvolvedor do sistema inválido (zerado ou dígito inválido).
+CT-e;843;G040;Rejeição: Chave de acesso da NFe transportada inválida.
+CT-e;844;G065;Rejeição: Chave de acesso do CTe anterior inválida.
+CT-e;847;G078;Rejeição: Chave de acesso do CTe substituído inválida.
+CT-e;849;G161;Rejeição: Chave de acesso do CTe complementado inválida.
+CT-e;850;G212;Rejeição: O QR Code do CTe deve ser informado.
+CT-e;852;G214;Rejeição: Parâmetro chave de acesso do QR Code divergente do CTe.
+CT-e;854;G216;Rejeição: Parâmetro sign não deve ser informado no QR Code para emissão Normal.
+CT-e;908;G052;Rejeição: CFOP inválido, não informar 5932 ou 6932.
+CT-e;910;E06;Rejeição: CNPJ do PAA difere do CNPJ de assinatura.
+CT-e;911;E07;Rejeição: Provedor de Assinatura e Autorização não existe na base da SEFAZ.
+CT-e;913;PAA;Rejeição: Utilização de PAA não permitida para contribuinte enquadrado no regime normal.
+CT-e;914;E10;Rejeição: Assinatura RSA do MEI inválida.
+CT-e;938;G002;Rejeição: CTe emitido em ambiente de homologação com Razão Social do tomador diferente de CTE EMITIDO EM AMBIENTE DE HOMOLOGACAO - SEM VALOR FISCAL
+CT-e;941;G015;Rejeição: O Grupo de informações da NFe devem ser informado para Tipo de Serviço Normal
+CT-e;942;G016;Rejeição: Os documentos de transporte anterior devem ser informados para os tipos de serviço Subcontratação e Redespacho
+CT-e;944;G026;Rejeição: CPF/CNPJ base do tomador deve ser igual ao CPF/CNPJ base dos CTe relacionados
+CT-e;954;G047;Rejeição: CFOP inválido, não informar 5932 ou 6932
+CT-e;955;G057;Rejeição: CTe a ser substituído deve ter Tipo = 5 (simplificado) ou 6 (Substituição de CTe Simplificado)
+CT-e;956;G063;Rejeição: Os CTe anteriores relacionados no CTe substituto devem ser iguais aos informados no CTe substituído
+MDF-e;207;F67;Rejeição: CNPJ do emitente inválido
+MDF-e;210;F68;Rejeição: CPF do emitente inválido
+MDF-e;212;F79;Rejeição: Data/hora de emissão MDFe posterior a data/hora de recebimento
+MDF-e;227;F03;Rejeição: Erro na composição do Campo ID
+MDF-e;228;F80;Rejeição: Data de emissão muito atrasada
+MDF-e;229;F72;Rejeição: IE do emitente não informada
+MDF-e;232;F69;Rejeição: CNPJ do emitente com série incompatível
+MDF-e;247;F02;Rejeição: Sigla da UF do Emitente diverge da UF autorizadora
+MDF-e;253;F05;Rejeição: Digito Verificador da chave de acesso composta inválido
+MDF-e;301;F55a;Rejeição: O NCM do produto predominante da carga lotação deve ser informado
+MDF-e;303;F113a;Rejeição: Dados Bancários e de pagamento devem ser informados para TAC e equiparado a TAC
+MDF-e;304;F113b;Rejeição: CIOT deve ser informado para TAC e equiparado a TAC
+MDF-e;404;C04;Rejeição: Uso de prefixo de namespace não permitido
+MDF-e;407;F77;Rejeição: Código de Município diverge da UF do Emitente do MDFe
+MDF-e;456;F08;Rejeição: Código de Município diverge da UF de Carregamento do MDFe
+MDF-e;462;F87;Rejeição: Existe MDFe não encerrado há mais de 5 dias para placa com até 2 UF de percurso informadas
+MDF-e;480;F114;Rejeição: Consulta a uma Chave de Acesso muito antiga
+MDF-e;481;F116;Rejeição: Parâmetro chave de acesso do QR Code divergente do MDFe
+MDF-e;488;F118;Rejeição: Parâmetro sign não deve ser informado no QR Code para emissão Normal
+MDF-e;518;F30a;Rejeição: Chave de acesso do CTe muito antiga
+MDF-e;523;F89c;Rejeição: Pelo menos um reboque deve ser colocado na composição em um transporte com cavalo mecânico.
+MDF-e;524;F36a;Rejeição: Prestação parcial só pode ser informado para CTe Simplificado
+MDF-e;526;F36c;Rejeição: Chave de acesso da NFe em prestação parcial duplicada.
+MDF-e;527;F36d;Rejeição: Chave de acesso da NFe em prestação parcial informada inválida
+MDF-e;542;F93;Rejeição: CNPJ/CPF do responsável pelo seguro deve ser informado para o tipo de responsável informado
+MDF-e;599;C03;Rejeição: Não é permitida a presença de caracteres de edição no início/fim da mensagem ou entre as tags da mensagem
+MDF-e;601;F30;Rejeição: Chave de acesso do CTe informado inválida
+MDF-e;611;F85;Rejeição: Existe MDFe não encerrado para esta placa, tipo de emitente e UF descarregamento
+MDF-e;612;F11;Rejeição: Código de Município diverge da UF de descarregamento do MDFe
+MDF-e;616;F26;Rejeição: Nenhum grupo de documentos foi informado (CTe, CT, NFe, MDFe) Retornar Município de Descarregamento sem DF-e vinculado
+MDF-e;645;F100;Rejeição: CPF do condutor inválido
+MDF-e;662;F88;Rejeição: Existe MDFe não encerrado para esta placa, tipo de emitente no sentido oposto da viagem
+MDF-e;667;F51;Rejeição: Quantidade informada no grupo de totalizadores não confere com a quantidade de documentos relacionada
+MDF-e;668;F28;Rejeição: Chave de Acesso de CTe duplicada
+MDF-e;671;F31;Rejeição: CTe informado não existe na base de dados da SEFAZ
+MDF-e;673;F33;Rejeição: CTe informado não pode estar cancelado na base da SEFAZ
+MDF-e;680;F13;Rejeição: Município de descarregamento duplicado no MDFe
+MDF-e;685;F10;Rejeição: Município de carregamento duplicado no MDFe
+MDF-e;686;F86;Rejeição: Existe MDFe não encerrado há mais de 30 dias para o emitente
+MDF-e;688;F108;Rejeição: RNTRC deve ser informado para Prestador de Serviço de Transporte
+MDF-e;698;F91;Rejeição: Seguro da carga é obrigatório para modal Prestador de Serviço de Transporte no modal rodoviário
+MDF-e;699;F92;Rejeição: Dados do seguro de carga incompletos para o modal rodoviário
+MDF-e;713;F121;Rejeição: CNPJ do desenvolvedor do sistema inválido (zerado ou dígito inválido)
+MDF-e;716;F101;Rejeição: CNPJ / CPF do responsável pela geração do CIOT inválido
+MDF-e;717;F102;Rejeição: CNPJ / CPF do contratante do transporte inválido
+MDF-e;718;F103;Rejeição: CNPJ / CPF do proprietário do veículo de tração inválido
+MDF-e;719;F104;Rejeição: CNPJ / CPF do proprietário do veículo reboque inválido
+MDF-e;724;F52;Rejeição: Grupo de informações do pagamento a prazo deve ser informado
+MDF-e;725;F54;Rejeição: Grupo produto predominante deve ser informado para modal rodoviário
+MDF-e;726;F55;Rejeição: O grupo de informações da carga lotação deve ser informado
+MDF-e;727;F56;Rejeição: CNPJ/CPF do responsável pelo pagamento do frete inválido
+MDF-e;729;F53;Rejeição: Grupo de informações do pagamento a prazo não deve ser informado
+MDF-e;731;F95;Rejeição: A categoria de combinação veicular deve ser preenchida para o grupo vale pedágio
+MDF-e;732;F96;Rejeição: CNPJ do fornecedor do vale pedágio inválido.
+MDF-e;734;F98;Rejeição: CNPJ / CPF do responsável pelo pagamento do vale pedágio inválido
+MDF-e;735;F59;Rejeição: Número da parcela inválido
+MDF-e;736;F60;Rejeição: Data de vencimento da parcela menor que a data de emissão
+MDF-e;737;F61;Rejeição: Data de vencimento da parcela menor que a data da parcela anterior
+MDF-e;738;F62;Rejeição: Somatório do valor das parcelas diferente do valor do contrato
+MDF-e;739;F63;Rejeição: Valor do adiantamento não pode ser informado para pagamento a vista
+MDF-e;740;F64;Rejeição: O proprietário do veículo quando informado deve ser diferente do emitente do MDFe
+MDF-e;741;F65;Rejeição: O contratante deve ser igual ao emitente do MDFe quando indicado proprietário do veículo
+MDF-e;743;F18;Rejeição: O tipo de transportador deve ser TAC quando informado CPF do proprietário do veículo de tração
+MDF-e;744;F19;Rejeição: O tipo de transportador deve ser ETC ou CTE quando informado CNPJ do proprietário do veículo de tração
+MDF-e;745;F20;Rejeição: O tipo de transportador não ser informado quando não estiver informado proprietário do veículo de tração
+MDF-e;746;F58;Rejeição: A soma dos componentes do pagamento deve ser igual ao valor do contrato
+MDF-e;910;;Rejeição: processo de emissão incompatível com PAA
+MDF-e;911;;Rejeição: processo de emissão inválido para o MDFe
+MDF-e;912;;Rejeição: Emissão por PAA com série inválida
+MDF-e;914;PAA01;Rejeição: CNPJ do PAA inválido
+NFS-e;E0004;id;Conteúdo do identificador informado na DPS difere da concatenação dos campos correspondentes.
+NFS-e;E0008;dhEmi;A data e hora de emissão da DPS deve ser anterior ou igual à data do seu processamento (dhProc) pelo Sistema Nacional NFS-e.
+NFS-e;E0010;serie;A série informada na DPS não pertence à faixa definida para o tipo de emissor utilizado para a sua emissão.
+NFS-e;E0015;dCompet;A data de competência informada na DPS não pode ser posterior à data de emissão (dhEmi) da DPS.
+NFS-e;E0080;CNPJ;CNPJ do prestador informado na DPS é inválido.
+NFS-e;E0096;CPF;CPF do prestador informado na DPS é inválido.
+NFS-e;E0121;xNome;O nome ou razão social do prestador não pode ser informado quando o emitente da DPS for o próprio prestador.
+NFS-e;E0162;regApTribSN;Não é permitido ao não optante do Simples Nacional e o MEI preencherem o campo de indicação do regime de apuração dos tributos apurados.
+NFS-e;E0166;regApTribSN;É obrigatorio o preenchimento do campo de regime de apuração dos tributos do SN para o optante do Simples Nacional ME/EPP.
+NFS-e;E0174;regEspTrib;"Quando o prestador da NFS-e é MEI (opSimpNac = 2) o regime especial de tributação deve ser ""Nenhum"" (regEspTrib = 0)."
+NFS-e;E0188;CNPJ;CNPJ do tomador informado na DPS é inválido.
+NFS-e;E0202;CNPJ;Na emissão da NFS-e não é permitido que o prestador do serviço seja igual ao tomador do serviço.
+NFS-e;E0206;CPF;CPF do tomador informado na DPS é inválido.
+NFS-e;E0233;xNome;O nome/razão social deve ser preenchido obrigatoriamente quando o CNPJ, CPF ou NIF do tomador/adquirente for preenchido, exceto se o emitente for o próprio tomador/adquirente.
+NFS-e;E0322;cNBS;É obrigatório informar na DPS um item da NBS se for declarada qualquer informação de IBS/CBS.
+NFS-e;E0600;pAliq;Não é permitido informar a alíquota para prestador de serviço optante do simples nacional do tipo MEI.
+NFS-e;E0617;pAliq;"Não é permitido informar alíquota quando o prestador de serviço não é optante do simples nacional (opSimpNac = 1) na data de competência informada na DPS, com o município de incidência do ISSQN com situação ""ATIVO"" no Sistema Nacional NFS-e."
+NFS-e;E0625;pAliq;Não é permitido informar alíquota quando não há indicação de retenção do ISSQN (tpRetISSQN = 1) para o prestador de serviço ME/EPP (opSimpNac = 3) na data de competência informada na DPS, com apuração do ISSQN pelo simples nacional (regApTribISSQN = 1), sem benefício municipal ou, se houver, seja diferente de isenção ou alíquota diferenciada, cujo município de incidência esteja Ativo no Sistema Nacional NFS-e.
+NFS-e;E0676;tribFed;Não é permitido o preenchimento das informações relativas aos tributos federais quando o emitente for identificado como MEI na data de competência informada na DPS.
+NFS-e;E0710;pTotTribSN;Para MEI o valor percentual aproximado do total dos tributos da alíquota do Simples Nacional (%) não pode ser informado.
+NFS-e;E0712;indTotTrib;Para ME/EPP o indicador de informação de valor total de tributos não pode ser informado.
+NFS-e;E0713;indTotTrib;Para Não Optante do SN os campos, indicador de informação de valor total de tributos e percentual aproximado do total dos tributos da alíquota do Simples Nacional (%), não podem ser informado.
+NFS-e;E0855;IBSCBS;É obrigatório declarar informações de IBS/CBS quando a data de competência for igual ou posterior a 01/10/2026.
+NFS-e;E0859;cIndOp;Não é permitido informar cIndOp quando houver indicação de não tributação IBS/CBS conforme consulta à calculadora IBS/CBS, segundo tabela CST.
+NFS-e;E0860;cIndOp;É obrigatório informar cIndOp quando houver indicação de tributação IBS/CBS, conforme consulta à calculadora IBS/CBS.
+NFS-e;E0901;cIndOp;cIndOp incorreto para operação de prestação de serviços.
+NFS-e;E0959;cClassTrib;cClassTrib não pertence ao grupo CST indicado.

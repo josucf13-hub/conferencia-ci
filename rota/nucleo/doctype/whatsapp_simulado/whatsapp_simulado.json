@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Caixa de saída do WhatsApp no modo Simulado: a mensagem fica aqui e não sai para a rede.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "numero",
+  "texto",
+  "anexos"
+ ],
+ "fields": [
+  {
+   "fieldname": "numero",
+   "fieldtype": "Data",
+   "label": "Número",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "texto",
+   "fieldtype": "Small Text",
+   "label": "Texto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "anexos",
+   "fieldtype": "Small Text",
+   "label": "Anexos",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-23 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "WhatsApp Simulado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "in_create": 1
+}

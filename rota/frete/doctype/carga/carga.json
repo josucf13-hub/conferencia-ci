@@ -1,0 +1,488 @@
+{
+ "actions": [],
+ "autoname": "format:CARGA-{#####}",
+ "creation": "2026-12-25 21:00:00.000000",
+ "description": "O que precisa ser levado, publicado por uma Empresa. Aparece no Mural quando Publicada e sem ser Convite.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "empresa",
+  "publicado_por",
+  "id_local",
+  "situacao",
+  "frete_pai",
+  "carga_pai",
+  "mdfe_de_quem_leva",
+  "transbordo_de",
+  "devolucao_de",
+  "motivo_da_pausa",
+  "modalidade",
+  "contrato",
+  "publicada_em",
+  "prioridade_entidade",
+  "prioridade_ate",
+  "candidatos_em",
+  "so_para",
+  "secao_rota",
+  "paradas",
+  "divisao",
+  "municipio_origem",
+  "uf_origem",
+  "municipio_destino",
+  "uf_destino",
+  "coleta_inicio",
+  "coleta_fim",
+  "distancia_km",
+  "distancia_fonte",
+  "destino_da_volta",
+  "km_da_volta",
+  "secao_carga",
+  "tipo_carga",
+  "volta_vazia",
+  "volta_contratada",
+  "eixos",
+  "veiculo_exigido",
+  "caminhoes",
+  "aceita_dividir",
+  "produto",
+  "ncm",
+  "peso_kg",
+  "seguro_proprio",
+  "seguro_apolice",
+  "secao_valor",
+  "valor",
+  "piso",
+  "piso_da_volta",
+  "tabela_do_piso",
+  "quem_paga",
+  "adiantamento",
+  "forma_de_pagamento",
+  "prazo_dias_uteis",
+  "estadia_tonelada_hora"
+ ],
+ "fields": [
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Empresa",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "publicado_por",
+   "fieldtype": "Link",
+   "label": "Publicada por",
+   "options": "Pessoa",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Código do envio",
+   "no_copy": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "read_only": 1,
+   "default": "Publicada",
+   "options": "Publicada\nPausada\nParcialmente contratada\nContratada\nVencida\nCancelada"
+  },
+  {
+   "fieldname": "frete_pai",
+   "fieldtype": "Link",
+   "label": "Frete que a Transportadora repassa",
+   "options": "Frete",
+   "description": "Só no repasse a um TAC. Quem lê a Carga pelo app não vê este campo.",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "carga_pai",
+   "fieldtype": "Link",
+   "label": "Carga do Frete repassado",
+   "options": "Carga",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "mdfe_de_quem_leva",
+   "fieldtype": "Check",
+   "label": "Quem leva emite o MDF-e",
+   "description": "No repasse, o padrão é a Transportadora emitir.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "transbordo_de",
+   "fieldtype": "Link",
+   "label": "Frete que parou na estrada",
+   "options": "Frete",
+   "description": "Só no Transbordo: esta Carga é o restante da carga dele. Quem lê a Carga pelo app não vê este campo.",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "devolucao_de",
+   "fieldtype": "Link",
+   "label": "Carga recusada na entrega",
+   "options": "Carga",
+   "description": "Só na devolução: esta Carga leva de volta a carga recusada dela. Quem lê a Carga pelo app não vê este campo.",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "motivo_da_pausa",
+   "fieldtype": "Small Text",
+   "label": "Motivo da pausa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "modalidade",
+   "fieldtype": "Select",
+   "label": "Modalidade",
+   "options": "Candidatura\nAceite imediato\nConvite\nContrato por período",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contrato",
+   "fieldtype": "Link",
+   "label": "Contrato por período",
+   "options": "Contrato por Periodo",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Só na modalidade Contrato por período.",
+   "depends_on": "eval:doc.contrato"
+  },
+  {
+   "fieldname": "publicada_em",
+   "fieldtype": "Datetime",
+   "label": "Publicada em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prioridade_entidade",
+   "fieldtype": "Link",
+   "options": "Entidade",
+   "label": "Prioridade da Entidade",
+   "permlevel": 1,
+   "read_only": 1,
+   "ignore_user_permissions": 1,
+   "description": "Só os membros aprovados dela veem a Carga até a hora abaixo. O app não mostra isto a mais ninguém."
+  },
+  {
+   "fieldname": "prioridade_ate",
+   "fieldtype": "Datetime",
+   "label": "Prioridade até",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "candidatos_em",
+   "fieldtype": "Datetime",
+   "label": "A Empresa vê os candidatos em",
+   "permlevel": 1,
+   "read_only": 1,
+   "description": "Depois que a Carga abriu para todos, para ela não descobrir quem é membro."
+  },
+  {
+   "description": "Só nas Cargas da Empresa de teste: a única pessoa ou Transportadora que vê esta Carga. Vazio, a Carga é de todos.",
+   "fieldname": "so_para",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Só para",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_rota",
+   "fieldtype": "Section Break",
+   "label": "Rota"
+  },
+  {
+   "fieldname": "paradas",
+   "fieldtype": "Table",
+   "label": "Paradas",
+   "options": "Parada da Carga",
+   "reqd": 1
+  },
+  {
+   "fieldname": "divisao",
+   "fieldtype": "Table",
+   "label": "Divisão entre as entregas",
+   "options": "Entrega da Carga",
+   "read_only": 1
+  },
+  {
+   "fieldname": "municipio_origem",
+   "fieldtype": "Data",
+   "label": "Origem",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uf_origem",
+   "fieldtype": "Data",
+   "label": "UF de origem",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "municipio_destino",
+   "fieldtype": "Data",
+   "label": "Destino",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "uf_destino",
+   "fieldtype": "Data",
+   "label": "UF de destino",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coleta_inicio",
+   "fieldtype": "Datetime",
+   "label": "Coleta: início da janela",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coleta_fim",
+   "fieldtype": "Datetime",
+   "label": "Coleta: fim da janela",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Float",
+   "label": "Distância (km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distancia_fonte",
+   "fieldtype": "Data",
+   "label": "Quem calculou a distância",
+   "read_only": 1
+  },
+  {
+   "fieldname": "destino_da_volta",
+   "fieldtype": "Data",
+   "label": "O caminhão volta vazio até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "km_da_volta",
+   "fieldtype": "Float",
+   "label": "Volta vazia (km)",
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_carga",
+   "fieldtype": "Section Break",
+   "label": "O que é levado"
+  },
+  {
+   "fieldname": "tipo_carga",
+   "fieldtype": "Select",
+   "label": "Tipo de carga",
+   "options": "Granel sólido\nGranel líquido\nFrigorificada ou Aquecida\nConteinerizada\nCarga Geral\nNeogranel\nPerigosa (granel sólido)\nPerigosa (granel líquido)\nPerigosa (frigorificada ou aquecida)\nPerigosa (conteinerizada)\nPerigosa (carga geral)\nCarga Granel Pressurizada",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "volta_vazia",
+   "fieldtype": "Select",
+   "label": "Volta vazia obrigatória",
+   "options": "\nNão\nContêiner\nRegra sanitária\nCertificação",
+   "description": "A ANTT manda pagar também a volta vazia do contêiner e do caminhão que só pode levar um tipo de produto.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "volta_contratada",
+   "fieldtype": "Check",
+   "label": "A Empresa disse que já há carga para a volta",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos do veículo",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "veiculo_exigido",
+   "fieldtype": "Data",
+   "label": "Veículo exigido",
+   "reqd": 1
+  },
+  {
+   "fieldname": "caminhoes",
+   "fieldtype": "Int",
+   "label": "Caminhões",
+   "default": "1",
+   "description": "Quantos Fretes a Carga pede, um por veículo. O peso, o valor e o piso são de cada caminhão.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aceita_dividir",
+   "fieldtype": "Check",
+   "label": "Aceita ir com a carga de outra Empresa",
+   "default": "0",
+   "description": "O caminhão pode levar outra Carga na mesma Viagem, e o piso se confere na viagem inteira."
+  },
+  {
+   "fieldname": "produto",
+   "fieldtype": "Data",
+   "label": "Produto",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ncm",
+   "fieldtype": "Data",
+   "label": "NCM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "peso_kg",
+   "fieldtype": "Float",
+   "label": "Peso (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seguro_proprio",
+   "fieldtype": "Check",
+   "label": "Tem seguro próprio da carga"
+  },
+  {
+   "fieldname": "seguro_apolice",
+   "fieldtype": "Data",
+   "label": "Apólice do seguro próprio",
+   "depends_on": "seguro_proprio"
+  },
+  {
+   "fieldname": "secao_valor",
+   "fieldtype": "Section Break",
+   "label": "Valor e pagamento"
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor do frete (R$)",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Mais IBS e CBS, se houver."
+  },
+  {
+   "fieldname": "piso",
+   "fieldtype": "Currency",
+   "label": "Piso da ANTT (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "piso_da_volta",
+   "fieldtype": "Currency",
+   "label": "Parte da volta vazia no piso (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tabela_do_piso",
+   "fieldtype": "Link",
+   "label": "Tabela do piso usada",
+   "options": "Tabela do Piso",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quem_paga",
+   "fieldtype": "Select",
+   "label": "Quem paga o frete",
+   "options": "Remetente\nExpedidor\nRecebedor\nDestinatário\nOutro",
+   "reqd": 1
+  },
+  {
+   "fieldname": "adiantamento",
+   "fieldtype": "Currency",
+   "label": "Adiantamento (R$)"
+  },
+  {
+   "fieldname": "forma_de_pagamento",
+   "fieldtype": "Select",
+   "label": "Forma de pagamento",
+   "options": "PIX\nTransferência bancária",
+   "reqd": 1
+  },
+  {
+   "fieldname": "prazo_dias_uteis",
+   "fieldtype": "Int",
+   "label": "Prazo para quitar (dias úteis)",
+   "reqd": 1,
+   "description": "Até 30 dias úteis. Zero é à vista."
+  },
+  {
+   "fieldname": "estadia_tonelada_hora",
+   "fieldtype": "Currency",
+   "label": "Estadia por tonelada e hora (R$)",
+   "description": "Só quando combinado acima do valor da ANTT. Vazio usa o Valor da Estadia."
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 10:25:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Carga",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "produto",
+ "track_changes": 1
+}

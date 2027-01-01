@@ -1,0 +1,154 @@
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Aviso, botoes, Coluna, Duas, e, LinhaLink, Lista, Marcar, Placa, Tela, Texto, Titulo } from '../pecas';
+import { data, dataHora } from '../formatos';
+import { Icone } from '../icone';
+import { cor } from '../tema';
+
+import { buscar } from '../api';
+import { Botao } from '../componentes';
+import { porque, recusaDoServidor } from '../mensagem';
+import { novoId } from '../servidor';
+
+// Só os antigos têm `ticket`: os de agora vão por e-mail, e a resposta chega no e-mail da pessoa.
+type Chamado = { name: string; ticket: string | null; assunto: string; tipo: string; prazo: string | null; enviado_em: string };
+type Meus = { email: string | null; chamados: Chamado[] };
+type Detalhe = { ticket: string; situacao: string; respostas: string[] };
+
+// shortcut: cópia do chamar() de entrar.tsx; vira um módulo comum quando a terceira tela precisar.
+async function chamar(metodo: string, corpo?: Record<string, string>) {
+  const resposta = await buscar(`/api/method/rota.nucleo.chamado.${metodo}`, {
+    method: corpo ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: corpo && JSON.stringify(corpo),
+  });
+  const dados = await resposta.json().catch(() => ({}));
+  if (resposta.ok) return dados.message;
+  throw recusaDoServidor(dados);
+}
+
+
+export default function Chamados() {
+  const [meus, setMeus] = useState<Meus>();
+  const [pedido, setPedido] = useState(() => novoId()); // o mesmo até o texto mudar: tocar de novo não abre dois
+  const [enviando, setEnviando] = useState(false);
+  const [texto, setTexto] = useState('');
+  const [titular, setTitular] = useState(false);
+  const [aberto, setAberto] = useState<Detalhe | null>(null);
+  const [aviso, setAviso] = useState('');
+  const [erro, setErro] = useState('');
+
+  async function agir(acao: () => Promise<void>) {
+    setErro('');
+    try {
+      await acao();
+    } catch (e) {
+      setErro(porque(e));
+    }
+  }
+
+  const carregar = () => agir(async () => setMeus(await chamar('meus')));
+  useEffect(() => {
+    carregar();
+  }, []);
+
+  const abrir = async () => {
+    setAviso('');
+    setEnviando(true);
+    await agir(async () => {
+      const r = await chamar('abrir', { texto, tipo: titular ? 'Titular de dados' : 'Suporte', pedido });
+      setAviso(r.prazo ? `Pedido recebido, não precisa repetir. A resposta chega até ${data(r.prazo)} no e-mail ${r.email}.` : `Chamado recebido, não precisa repetir. A resposta chega no e-mail ${r.email}.`);
+      setTexto('');
+      setTitular(false);
+      setPedido(novoId());
+      setMeus(await chamar('meus'));
+    });
+    setEnviando(false);
+  };
+  const mudar = (acao: () => void) => (acao(), setPedido(novoId()));
+
+  const ver = (ticket: string) => agir(async () => setAberto(await chamar('ver', { ticket })));
+
+  const lista = Boolean(meus?.chamados.length);
+  const semEmail = Boolean(meus && !meus.email);
+  return (
+    <Tela>
+      <Titulo>Ajuda</Titulo>
+      <Duas>
+        <Coluna>
+          <Placa titulo="Abrir chamado">
+            {/* Rótulo à vista em cima do campo, e a orientação logo abaixo dele. */}
+            <View style={botoes.campo}>
+              <Text style={botoes.rotulo}>O que aconteceu?</Text>
+              <Texto apoio>Não escreva CPF nem chave da nota. Diga o que aconteceu e em qual Nota.</Texto>
+              <TextInput
+                aria-label="O que aconteceu?"
+                value={texto}
+                onChangeText={(t) => mudar(() => setTexto(t))}
+                multiline
+                style={[botoes.entrada, estilos.caixa]}
+              />
+            </View>
+            <Marcar texto="É um pedido sobre os meus dados (LGPD). A resposta sai em até 15 dias." marcado={titular} mudar={(v) => mudar(() => setTitular(v))} />
+            {semEmail ? <Aviso tom="aviso" titulo="Falta o seu e-mail" texto="A resposta chega por e-mail, e a sua conta está sem um. Cadastre o e-mail antes de enviar." /> : null}
+            {meus?.email ? <Texto>A resposta chega no seu e-mail: {meus.email}</Texto> : null}
+            <Texto apoio>O seu nome, o seu e-mail e este texto vão para o nosso sistema de atendimento.</Texto>
+            <Botao e={botoes} texto="Abrir chamado" acao={abrir} ocupado={enviando || semEmail} />
+            <Aviso texto={aviso} tom="ok" />
+            <Aviso texto={erro} />
+          </Placa>
+        </Coluna>
+        <Coluna estreita>
+          {lista ? (
+            <Placa titulo="Seus chamados">
+              <Lista>
+                {meus!.chamados.map((c) => {
+                  const texto = (
+                    <View style={e.encolhe}>
+                      <Text style={[e.texto, aberto && aberto.ticket === c.ticket && e.forte]}>{c.assunto}</Text>
+                      <Texto apoio>
+                        Enviado em {dataHora(c.enviado_em)}
+                        {c.prazo ? `. Resposta até ${data(c.prazo)}` : ''}
+                      </Texto>
+                    </View>
+                  );
+                  return c.ticket ? (
+                    <Pressable key={c.name} role="button" onPress={() => ver(c.ticket!)} style={estilos.linha}>
+                      {texto}
+                      <Icone nome="chevron-right" cor={cor.tinta2} />
+                    </Pressable>
+                  ) : (
+                    <View key={c.name} style={estilos.linha}>{texto}</View>
+                  );
+                })}
+              </Lista>
+              {aberto && (
+                <View style={[e.pilha, estilos.resposta]}>
+                  <Text role="heading" aria-level={3} style={e.forte}>
+                    Chamado {aberto.ticket}, {aberto.situacao.toLowerCase()}
+                  </Text>
+                  {aberto.respostas.length ? (
+                    aberto.respostas.map((r, i) => <Texto key={i}>Equipe: {r}</Texto>)
+                  ) : (
+                    <Texto>Ainda sem resposta da equipe.</Texto>
+                  )}
+                </View>
+              )}
+            </Placa>
+          ) : null}
+          <Placa titulo={semEmail ? 'Cadastrar o e-mail' : 'Trocar o e-mail'}>
+            <Texto>Saia do app e entre de novo com o seu CPF. Na tela do código, toque em “Perdi esse e-mail ou ele não é meu”.</Texto>
+            <Texto apoio>O app pede o certificado A1 para saber que é você.</Texto>
+            <LinhaLink icone="log-out" titulo="Sair do app" href="/eu?sair=1" />
+          </Placa>
+        </Coluna>
+      </Duas>
+    </Tela>
+  );
+}
+
+const estilos = StyleSheet.create({
+  caixa: { minHeight: 120, textAlignVertical: 'top' },
+  linha: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 8 },
+  resposta: { borderTopWidth: 1, borderTopColor: cor.linha, paddingTop: 14, gap: 8 },
+});

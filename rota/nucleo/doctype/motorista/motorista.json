@@ -1,0 +1,165 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Quem dirige para uma Empresa ou para um Caminhoneiro com 2 ou 3 caminhões. Recebe os PDFs da Nota e, com o convite aceito, a Viagem no app. Não emite.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "empresa",
+  "caminhoneiro",
+  "nome",
+  "cpf",
+  "celular",
+  "email",
+  "empregado",
+  "empregado_desde",
+  "secao_acesso",
+  "situacao",
+  "pessoa",
+  "aceito_em",
+  "coluna_convite",
+  "convite",
+  "convite_vence_em",
+  "convite_enviado_em",
+  "convites_enviados"
+ ],
+ "fields": [
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Empresa",
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "search_index": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "celular",
+   "fieldtype": "Data",
+   "label": "Celular (WhatsApp)"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail",
+   "options": "Email"
+  },
+  {
+   "fieldname": "empregado",
+   "fieldtype": "Check",
+   "label": "Empregado",
+   "default": "0",
+   "description": "Só a Transportadora, o próprio motorista e a equipe veem. A Transportadora não contrata como Caminhoneiro quem está marcado."
+  },
+  {
+   "fieldname": "empregado_desde",
+   "fieldtype": "Datetime",
+   "label": "Marcado como empregado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_acesso",
+   "fieldtype": "Section Break",
+   "label": "Acesso ao app"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Sem convite\nConvidado\nAtivo",
+   "default": "Sem convite",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "aceito_em",
+   "fieldtype": "Datetime",
+   "label": "Convite aceito em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_convite",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "convite",
+   "fieldtype": "Data",
+   "label": "Resumo do código do convite",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "convite_vence_em",
+   "fieldtype": "Datetime",
+   "label": "O convite vence em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "convite_enviado_em",
+   "fieldtype": "Datetime",
+   "label": "Último convite enviado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "convites_enviados",
+   "fieldtype": "Int",
+   "label": "Convites enviados a este e-mail",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Motorista",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "show_title_field_in_link": 1
+}

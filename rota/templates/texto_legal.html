@@ -1,0 +1,69 @@
+{#- Página pública de um Texto Legal (rota.web.PaginaLegal). `html` vem do Desk (só o System Manager edita) e o Frappe o limpa ao salvar. -#}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ doc.titulo|e }} · Nota Fácil Caminhoneiro</title>
+<link rel="icon" href="/emissor/icon.png">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(/emissor/fontes/bricolage-grotesque.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(/emissor/fontes/atkinson-hyperlegible-next.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fundo:#F6F1E3;--placa:#FFFDF6;--bloco:#EAE5D5;--tinta:#0F2419;--tinta2:#44544B;--linha:#D9D3C0;--aviso:#5E3500;--aviso-fundo:#FCEBCB;--link:#0B6B43}
+@media (prefers-color-scheme:dark){:root{--fundo:#0D1A13;--placa:#15261D;--bloco:#20352A;--tinta:#EAF2EC;--tinta2:#A9BBB0;--linha:#2C4136;--aviso:#FFD992;--aviso-fundo:#3A2A0C;--link:#B4F0D2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:18px/1.6 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,.marca{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1.2;text-wrap:balance}
+header{background:#0F2419;color:#fff}
+header div,main,footer{max-width:820px;margin:auto;padding:16px 20px}
+.marca{display:inline-flex;min-height:48px;align-items:center;color:#fff;font-size:22px;text-decoration:none}
+.revisao{margin:20px 0 0;padding:14px 18px;border-radius:16px;background:var(--aviso-fundo);color:var(--aviso);font-weight:700}
+h1{margin:28px 0 4px;font-size:34px}
+.versao{margin:0 0 20px;color:var(--tinta2);font-size:16px}
+article{padding:4px 28px 24px;border-radius:28px;background:var(--placa)}
+article p,article li{max-width:68ch}
+h2{margin:36px 0 8px;font-size:24px}
+h3{margin:28px 0 8px;font-size:20px}
+li{margin:6px 0}
+a{color:var(--link)}
+blockquote{margin:16px 0;padding:4px 18px;border-radius:16px;background:var(--bloco)}
+table{width:100%;margin:16px 0;border-collapse:collapse;font-size:16px;line-height:1.5}
+th,td{padding:12px 12px 12px 0;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+nav a{display:flex;min-height:48px;align-items:center}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+@media (max-width:640px){
+article{padding:4px 20px 20px}
+h1{font-size:30px}
+thead{display:none}
+table,tbody,tr,td{display:block}
+tr{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:var(--bloco)}
+td{padding:0 0 8px;border:0}
+td[data-titulo]::before{display:block;color:var(--tinta2);font-size:14px;content:attr(data-titulo)}
+}
+</style>
+</head>
+<body>
+<header><div><a class="marca" href="/emissor">Nota Fácil Caminhoneiro</a></div></header>
+<main>
+{% if em_revisao %}<p class="revisao" role="note">{{ _("Versão de teste. Texto ainda em revisão por advogado.") }}</p>{% endif %}
+<h1>{{ doc.titulo|e }}</h1>
+<p class="versao">{{ _("Versão {0}").format(doc.versao)|e }}</p>
+{% if frete %}<p><a href="#frete">{{ _("Usa o Frete? Leia também a parte dele, no fim desta página.") }}</a></p>{% endif %}
+<article>{{ html }}</article>
+{% if frete %}<h2 id="frete">{{ frete.titulo|e }}</h2>
+<p class="versao">{{ _("Versão {0}").format(frete.versao)|e }}</p>
+<article>{{ frete.html() }}</article>{% endif %}
+</main>
+<footer><nav aria-label="{{ _('Outros textos') }}">
+{% for endereco, titulo in outros.items() if endereco != doc.name %}<a href="/{{ endereco }}">{{ titulo|e }}</a>
+{% endfor %}</nav></footer>
+<script>
+// No celular cada linha da tabela vira um bloco, com o nome da coluna em cima de cada dado.
+for (const tabela of document.querySelectorAll('table')) {
+  const nomes = [...tabela.querySelectorAll('th')].map((th) => th.textContent.trim());
+  for (const linha of tabela.querySelectorAll('tbody tr')) [...linha.cells].forEach((celula, i) => nomes[i] && (celula.dataset.titulo = nomes[i]));
+}
+</script>
+</body>
+</html>

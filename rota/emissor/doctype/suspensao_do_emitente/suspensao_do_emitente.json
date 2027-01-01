@@ -1,0 +1,248 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-24 22:00:00.000000",
+ "description": "Suspensão do Emitente: bloqueia só criar e emitir Nota, com motivo de lista fechada, aviso, recurso em 7 dias e decisão da plataforma em 5 dias úteis. A lista é o histórico de cada emitente.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "documento",
+  "nome",
+  "caminho",
+  "emitente",
+  "coluna_motivo",
+  "motivo",
+  "situacao",
+  "descricao",
+  "secao_prazos",
+  "suspenso_em",
+  "recurso_ate",
+  "recurso",
+  "recorrido_em",
+  "coluna_prazos",
+  "decidir_ate",
+  "decisao",
+  "decidido_em",
+  "reativado_em",
+  "secao_svrs",
+  "aviso_fisco_em",
+  "desvinculado_em",
+  "coluna_svrs",
+  "em_massa",
+  "certificado_apagado_em",
+  "avisado_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do emitente",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1,
+   "description": "CPF do autônomo no PAA (a CNTA suspende) ou CNPJ do emitente com A1 (só a equipe da plataforma)."
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminho",
+   "fieldtype": "Select",
+   "label": "Como emite",
+   "options": "PAA\nA1",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "read_only": 1,
+   "permlevel": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "coluna_motivo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Select",
+   "label": "Motivo",
+   "options": "Fraude\nChave ou certificado comprometido\nSuspeita de uso indevido, perda ou roubo da chave\nUso em desacordo com o termo do PAA",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Lista fechada. Nunca por falta de pagamento. No A1, só fraude ou certificado comprometido. Fraude e chave comprometida desfazem o vínculo na SVRS (DFeManSitPAA); esses e a suspeita de uso indevido, perda ou roubo registram o aviso ao Fisco."
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Suspenso\nEm recurso\nMantida\nReativado",
+   "default": "Suspenso",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Reativado: a emissão volta. Mantida e a decisão do recurso são da equipe da plataforma."
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Small Text",
+   "label": "O que aconteceu",
+   "reqd": 1,
+   "set_only_once": 1,
+   "description": "Vai no aviso ao emitente, com o motivo e o prazo do recurso."
+  },
+  {
+   "fieldname": "secao_prazos",
+   "fieldtype": "Section Break",
+   "label": "Aviso e recurso"
+  },
+  {
+   "fieldname": "suspenso_em",
+   "fieldtype": "Datetime",
+   "label": "Suspenso em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recurso_ate",
+   "fieldtype": "Date",
+   "label": "Recurso até",
+   "read_only": 1,
+   "description": "7 dias depois da suspensão."
+  },
+  {
+   "fieldname": "recurso",
+   "fieldtype": "Small Text",
+   "label": "Recurso do emitente",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recorrido_em",
+   "fieldtype": "Datetime",
+   "label": "Recorrido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_prazos",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Date",
+   "label": "Decidir até",
+   "read_only": 1,
+   "description": "5 dias úteis depois do recurso."
+  },
+  {
+   "fieldname": "decisao",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão",
+   "permlevel": 1,
+   "description": "Da equipe da plataforma: obrigatório para manter a suspensão ou reativar depois do recurso."
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reativado_em",
+   "fieldtype": "Datetime",
+   "label": "Reativado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_svrs",
+   "fieldtype": "Section Break",
+   "label": "SVRS e Fisco"
+  },
+  {
+   "fieldname": "aviso_fisco_em",
+   "fieldtype": "Datetime",
+   "label": "Aviso ao Fisco registrado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "desvinculado_em",
+   "fieldtype": "Datetime",
+   "label": "Vínculo desfeito na SVRS em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_svrs",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "em_massa",
+   "fieldtype": "Check",
+   "label": "Comprometimento em massa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "certificado_apagado_em",
+   "fieldtype": "Datetime",
+   "label": "Certificado cifrado apagado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "avisado_em",
+   "fieldtype": "Datetime",
+   "label": "Avisado do comprometimento em",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Suspensao do Emitente",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Admin da CNTA",
+   "permlevel": 0,
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Admin da CNTA",
+   "permlevel": 1,
+   "read": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nome",
+ "track_changes": 1
+}

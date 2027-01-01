@@ -1,0 +1,1058 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "O que o Emitente cria em Criar nota e a única porta para emitir CT-e e MDF-e. Isolada por Caminhoneiro com User Permission estrita (ADR 0004).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_resumo",
+  "resumo_html",
+  "titulo",
+  "sec_quem",
+  "caminhoneiro",
+  "empresa",
+  "col_quem",
+  "emitente",
+  "situacao",
+  "motivo_situacao",
+  "preparo",
+  "preparo_motivo",
+  "sec_guarda",
+  "trava_legal",
+  "trava_legal_motivo",
+  "tab_frete",
+  "sec_percurso",
+  "origem_cod_mun",
+  "origem_municipio",
+  "origem_uf",
+  "col_destino",
+  "destino_cod_mun",
+  "destino_municipio",
+  "destino_uf",
+  "percurso",
+  "entregas",
+  "simplificado",
+  "criterio_frete",
+  "sec_tomador",
+  "toma",
+  "ind_ie_toma",
+  "sec_carga",
+  "nfes",
+  "declaracao",
+  "participantes",
+  "produto",
+  "ncm",
+  "tipo_carga",
+  "valor_carga",
+  "peso",
+  "valor_frete",
+  "cep_carga",
+  "cep_descarga",
+  "sec_subcontratacao",
+  "subcontratacao",
+  "trecho",
+  "cte_transportadora",
+  "mdfe_transportadora",
+  "col_mdfe_transportadora",
+  "mdfes_da_transportadora",
+  "mdfe_nff_chave",
+  "mdfe_nff_em",
+  "cte_nff_chaves",
+  "tab_veiculo",
+  "sec_veiculo",
+  "veiculo",
+  "reboques",
+  "motorista",
+  "condutor_nome",
+  "condutor_cpf",
+  "sec_seguro",
+  "seguro_responsavel",
+  "seguro_documento",
+  "seguradora",
+  "seguradora_cnpj",
+  "apolice",
+  "averbacao",
+  "averbacao_ctes",
+  "sec_vale_pedagio",
+  "vale_pedagio_fornecedor",
+  "vale_pedagio_comprovante",
+  "vale_pedagio_valor",
+  "vale_pedagio_pagador",
+  "vale_pedagio_categoria",
+  "tab_pagamento",
+  "sec_ciot",
+  "ciot",
+  "ciot_documento",
+  "ciot_placa",
+  "ciot_digitado",
+  "pagamento_nome",
+  "pagamento_documento",
+  "pagamento_pix",
+  "pagamento_banco",
+  "pagamento_agencia",
+  "pagamento_a_prazo",
+  "pagamento_adiantamento",
+  "parcelas",
+  "distancia_km",
+  "viagem_inicio",
+  "viagem_fim",
+  "sec_ciot_gerado",
+  "ciot_gerado",
+  "ciot_situacao",
+  "ciot_pendente",
+  "ciot_motivo",
+  "col_ciot_gerado",
+  "ciot_verificador",
+  "ciot_protocolo",
+  "ciot_declarado_em",
+  "ciot_justificativa",
+  "ciot_veiculos",
+  "ciot_conteudo",
+  "antt_aviso",
+  "tab_documentos",
+  "sec_documentos",
+  "documentos",
+  "eventos",
+  "sec_correcao",
+  "so_estadia",
+  "cte_complementado",
+  "cte_substituido",
+  "valor_substituido",
+  "correcao_motivo",
+  "tab_suporte",
+  "motivo_codigo",
+  "motivo_cstat",
+  "ambiente",
+  "etapa",
+  "col_suporte",
+  "reenvios",
+  "reenviar_em",
+  "situacao_antes",
+  "id_local",
+  "sec_preparada",
+  "tac_documento",
+  "tac_email",
+  "tac_celular",
+  "col_preparada",
+  "link_codigo"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_resumo",
+   "fieldtype": "Tab Break",
+   "label": "Resumo"
+  },
+  {
+   "fieldname": "resumo_html",
+   "fieldtype": "HTML",
+   "label": "Resumo"
+  },
+  {
+   "fieldname": "titulo",
+   "fieldtype": "Data",
+   "label": "Título",
+   "hidden": 1,
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "sec_quem",
+   "fieldtype": "Section Break",
+   "label": "De quem é"
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "set_only_once": 1,
+   "search_index": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "options": "Empresa",
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "col_quem",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "read_only": 1,
+   "permlevel": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "width": "320"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Rascunho\nPronta para emitir\nEmitindo\nAutorizada\nSó CT-e autorizado\nRejeitada\nCancelada\nEncerrada\nFeita na Nota Fiscal Fácil",
+   "default": "Rascunho",
+   "read_only": 1,
+   "permlevel": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "motivo_situacao",
+   "fieldtype": "Small Text",
+   "label": "Motivo da situação",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "preparo",
+   "fieldtype": "Select",
+   "label": "Situação da Nota preparada",
+   "options": "\nPreparada\nEnviada\nAceita\nDevolvida\nCancelada",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "preparo_motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo da devolução",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "sec_guarda",
+   "fieldtype": "Section Break",
+   "label": "Guarda legal"
+  },
+  {
+   "fieldname": "trava_legal",
+   "fieldtype": "Check",
+   "label": "Trava legal (processo pendente)",
+   "permlevel": 1,
+   "description": "Marcada à mão: os XML desta Nota ficam guardados até a trava sair, mesmo depois de 31/12 do 6º ano."
+  },
+  {
+   "fieldname": "trava_legal_motivo",
+   "fieldtype": "Small Text",
+   "label": "Processo da trava legal",
+   "permlevel": 1,
+   "depends_on": "trava_legal"
+  },
+  {
+   "fieldname": "tab_frete",
+   "fieldtype": "Tab Break",
+   "label": "Frete"
+  },
+  {
+   "fieldname": "sec_percurso",
+   "fieldtype": "Section Break",
+   "label": "Origem e destino"
+  },
+  {
+   "fieldname": "origem_cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município (origem)",
+   "length": 7,
+   "hidden": 1
+  },
+  {
+   "fieldname": "origem_municipio",
+   "fieldtype": "Data",
+   "label": "Município (origem)"
+  },
+  {
+   "fieldname": "origem_uf",
+   "fieldtype": "Select",
+   "label": "UF (origem)",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "col_destino",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "destino_cod_mun",
+   "fieldtype": "Data",
+   "label": "Código IBGE do município (destino)",
+   "length": 7,
+   "hidden": 1
+  },
+  {
+   "fieldname": "destino_municipio",
+   "fieldtype": "Data",
+   "label": "Município (destino)"
+  },
+  {
+   "fieldname": "destino_uf",
+   "fieldtype": "Select",
+   "label": "UF (destino)",
+   "options": "\nAC\nAL\nAM\nAP\nBA\nCE\nDF\nES\nGO\nMA\nMG\nMS\nMT\nPA\nPB\nPE\nPI\nPR\nRJ\nRN\nRO\nRR\nRS\nSC\nSE\nSP\nTO"
+  },
+  {
+   "fieldname": "percurso",
+   "fieldtype": "Data",
+   "label": "UFs do percurso",
+   "description": "Entre a origem e o destino, sem elas, separadas por vírgula. Ex.: MG,SP"
+  },
+  {
+   "fieldname": "entregas",
+   "fieldtype": "Table",
+   "label": "Coletas e entregas",
+   "options": "Entrega da Nota",
+   "description": "Com mais de um remetente ou destinatário: uma linha por par, um CT-e para cada uma e um MDF-e por UF de descarga. Sem linhas, a Nota é uma entrega só."
+  },
+  {
+   "fieldname": "simplificado",
+   "fieldtype": "Check",
+   "default": "0",
+   "label": "CT-e Simplificado",
+   "description": "Um CT-e só para todas as entregas do mesmo pagador (Ajuste SINIEF 09/07, cl. 3ª-B). O app só deixa quando todas as condições batem."
+  },
+  {
+   "fieldname": "criterio_frete",
+   "fieldtype": "Small Text",
+   "label": "Critério da divisão do frete",
+   "read_only": 1,
+   "description": "Gravado pelo app ao dividir o frete entre os CT-e."
+  },
+  {
+   "fieldname": "sec_tomador",
+   "fieldtype": "Section Break",
+   "label": "Quem paga"
+  },
+  {
+   "fieldname": "toma",
+   "fieldtype": "Select",
+   "label": "Quem paga o frete",
+   "options": "0\n1\n2\n3\n4",
+   "default": "0",
+   "description": "0 Remetente, 1 Expedidor, 2 Recebedor, 3 Destinatário, 4 Outro"
+  },
+  {
+   "fieldname": "ind_ie_toma",
+   "fieldtype": "Select",
+   "label": "Situação do tomador no ICMS",
+   "options": "1\n2\n9",
+   "default": "1",
+   "description": "1 Contribuinte com IE, 2 Contribuinte isento, 9 Não contribuinte"
+  },
+  {
+   "fieldname": "sec_carga",
+   "fieldtype": "Section Break",
+   "label": "Carga"
+  },
+  {
+   "fieldname": "nfes",
+   "fieldtype": "Table",
+   "label": "NF-e da carga",
+   "options": "NF-e da Nota"
+  },
+  {
+   "depends_on": "eval:!(doc.nfes || []).length",
+   "description": "Carga sem NF-e, como uma mudança: vai no CT-e como declaração (infOutros, tpDoc 00).",
+   "fieldname": "declaracao",
+   "fieldtype": "Data",
+   "label": "Descrição da carga sem NF-e",
+   "length": 100
+  },
+  {
+   "fieldname": "participantes",
+   "fieldtype": "Table",
+   "label": "Remetente, destinatário e tomador",
+   "options": "Participante da Nota"
+  },
+  {
+   "fieldname": "produto",
+   "fieldtype": "Data",
+   "label": "Produto predominante"
+  },
+  {
+   "fieldname": "ncm",
+   "fieldtype": "Data",
+   "label": "NCM",
+   "length": 8
+  },
+  {
+   "fieldname": "tipo_carga",
+   "fieldtype": "Select",
+   "label": "Tipo de carga",
+   "options": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12",
+   "default": "05",
+   "description": "Tabela do MDF-e: 01 Granel sólido, 02 Granel líquido, 03 Frigorificada, 04 Conteinerizada, 05 Carga geral, ..."
+  },
+  {
+   "fieldname": "valor_carga",
+   "fieldtype": "Currency",
+   "label": "Valor da carga"
+  },
+  {
+   "fieldname": "peso",
+   "fieldtype": "Float",
+   "label": "Peso bruto (kg)"
+  },
+  {
+   "fieldname": "valor_frete",
+   "fieldtype": "Currency",
+   "label": "Valor do frete",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cep_carga",
+   "fieldtype": "Data",
+   "label": "CEP de carga",
+   "length": 8
+  },
+  {
+   "fieldname": "cep_descarga",
+   "fieldtype": "Data",
+   "label": "CEP de descarga",
+   "length": 8
+  },
+  {
+   "fieldname": "sec_subcontratacao",
+   "fieldtype": "Section Break",
+   "label": "Subcontratação"
+  },
+  {
+   "fieldname": "subcontratacao",
+   "fieldtype": "Check",
+   "label": "Contratado por uma transportadora",
+   "default": "0",
+   "description": "O CT-e sai com tpServ 1 e o docAnt com o CT-e da transportadora, que é quem paga (toma 4)."
+  },
+  {
+   "default": "0",
+   "depends_on": "subcontratacao",
+   "description": "Redespacho: quem contratou faz o resto do caminho. O CT-e leva o Expedidor, de quem ele pega a carga, ou o Recebedor, para quem entrega.",
+   "fieldname": "trecho",
+   "fieldtype": "Check",
+   "label": "Só um trecho da viagem"
+  },
+  {
+   "fieldname": "cte_transportadora",
+   "fieldtype": "Data",
+   "label": "Chave do CT-e da transportadora",
+   "depends_on": "subcontratacao"
+  },
+  {
+   "fieldname": "mdfe_transportadora",
+   "fieldtype": "Select",
+   "label": "A transportadora já fez o MDF-e desta viagem?",
+   "options": "\nSim\nNão, eu gerencio a viagem\nNão sei",
+   "depends_on": "subcontratacao",
+   "description": "Sim: sai só o CT-e e o MDF-e da viagem é o dela. Não sei: a Nota não emite até a pessoa perguntar."
+  },
+  {
+   "fieldname": "col_mdfe_transportadora",
+   "fieldtype": "Column Break",
+   "depends_on": "subcontratacao"
+  },
+  {
+   "fieldname": "mdfes_da_transportadora",
+   "fieldtype": "Table",
+   "options": "MDF-e da Transportadora",
+   "label": "MDF-e da transportadora",
+   "depends_on": "subcontratacao",
+   "description": "Um por estado de descarga. Entram por rota.emissor.subcontratacao."
+  },
+  {
+   "fieldname": "mdfe_nff_chave",
+   "fieldtype": "Small Text",
+   "label": "Chaves dos MDF-e feitos na Nota Fiscal Fácil",
+   "permlevel": 1,
+   "read_only": 1,
+   "depends_on": "mdfe_nff_chave",
+   "description": "A SVRS recusou a série do MDF-e (233 ou 234) e o caminhoneiro fez o MDF-e na NFF."
+  },
+  {
+   "fieldname": "mdfe_nff_em",
+   "fieldtype": "Datetime",
+   "label": "Chave do MDF-e da NFF lida em",
+   "permlevel": 1,
+   "read_only": 1,
+   "depends_on": "mdfe_nff_chave"
+  },
+  {
+   "fieldname": "cte_nff_chaves",
+   "fieldtype": "Small Text",
+   "label": "Chaves dos CT-e feitos na Nota Fiscal Fácil",
+   "permlevel": 1,
+   "read_only": 1,
+   "depends_on": "cte_nff_chaves",
+   "description": "Uma por linha. O caminhoneiro só com CPF fez a Nota no aplicativo do governo e trouxe as chaves. O app não confere na SEFAZ."
+  },
+  {
+   "fieldname": "tab_veiculo",
+   "fieldtype": "Tab Break",
+   "label": "Veículo e seguro"
+  },
+  {
+   "fieldname": "sec_veiculo",
+   "fieldtype": "Section Break",
+   "label": "Veículo e condutor"
+  },
+  {
+   "fieldname": "veiculo",
+   "fieldtype": "Link",
+   "label": "Veículo de tração",
+   "options": "Veiculo"
+  },
+  {
+   "fieldname": "reboques",
+   "fieldtype": "Table",
+   "options": "Reboque da Nota",
+   "label": "Reboques",
+   "description": "Do Caminhoneiro, os do cadastro; da frota da Empresa, os escolhidos (até 3)."
+  },
+  {
+   "fieldname": "motorista",
+   "fieldtype": "Link",
+   "label": "Motorista",
+   "options": "Motorista"
+  },
+  {
+   "fieldname": "condutor_nome",
+   "fieldtype": "Data",
+   "label": "Nome do condutor"
+  },
+  {
+   "fieldname": "condutor_cpf",
+   "fieldtype": "Data",
+   "label": "CPF do condutor",
+   "length": 11
+  },
+  {
+   "fieldname": "sec_seguro",
+   "fieldtype": "Section Break",
+   "label": "Seguro da carga"
+  },
+  {
+   "fieldname": "seguro_responsavel",
+   "fieldtype": "Select",
+   "label": "Responsável pelo seguro",
+   "options": "1\n2",
+   "default": "1",
+   "description": "1 Emitente do MDF-e, 2 Contratante do serviço"
+  },
+  {
+   "fieldname": "seguro_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do responsável pelo seguro"
+  },
+  {
+   "fieldname": "seguradora",
+   "fieldtype": "Data",
+   "label": "Seguradora"
+  },
+  {
+   "fieldname": "seguradora_cnpj",
+   "fieldtype": "Data",
+   "label": "CNPJ da seguradora",
+   "length": 14
+  },
+  {
+   "fieldname": "apolice",
+   "fieldtype": "Data",
+   "label": "Número da apólice"
+  },
+  {
+   "description": "Um por linha: com vários CT-e, a seguradora averba cada um.",
+   "fieldname": "averbacao",
+   "fieldtype": "Small Text",
+   "label": "Número da averbação"
+  },
+  {
+   "description": "Para quantos CT-e a pessoa disse que estes números valem, quando há menos números do que CT-e.",
+   "fieldname": "averbacao_ctes",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "CT-e que a averbação cobre",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_vale_pedagio",
+   "fieldtype": "Section Break",
+   "label": "Vale-pedágio",
+   "description": "Opcional. Pago por quem contratou o frete (Lei 10.209/2001, art. 1º); o app só registra."
+  },
+  {
+   "fieldname": "vale_pedagio_fornecedor",
+   "fieldtype": "Data",
+   "label": "CNPJ da fornecedora do vale-pedágio"
+  },
+  {
+   "fieldname": "vale_pedagio_comprovante",
+   "fieldtype": "Data",
+   "label": "Número do comprovante de compra (IDVPO)"
+  },
+  {
+   "fieldname": "vale_pedagio_valor",
+   "fieldtype": "Currency",
+   "label": "Valor do vale-pedágio"
+  },
+  {
+   "fieldname": "vale_pedagio_pagador",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem pagou o vale-pedágio"
+  },
+  {
+   "fieldname": "vale_pedagio_categoria",
+   "fieldtype": "Select",
+   "label": "Categoria do veículo (eixos)",
+   "options": "\n02\n04\n06\n07\n08\n10\n11\n12\n13\n14",
+   "description": "categCombVeic do MDF-e: 02 2 eixos, 04 3, 06 4, 07 5, 08 6, 10 7, 11 8, 12 9, 13 10, 14 acima de 10"
+  },
+  {
+   "fieldname": "tab_pagamento",
+   "fieldtype": "Tab Break",
+   "label": "CIOT e pagamento"
+  },
+  {
+   "fieldname": "sec_ciot",
+   "fieldtype": "Section Break",
+   "label": "CIOT e pagamento"
+  },
+  {
+   "fieldname": "ciot",
+   "fieldtype": "Data",
+   "label": "CIOT",
+   "length": 12
+  },
+  {
+   "fieldname": "ciot_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem gerou o CIOT"
+  },
+  {
+   "description": "O CIOT é ligado ao caminhão: outro caminhão exige outro CIOT (Portaria SUROC 6/2026, art. 6º, § 2º). Na Nota preparada, a Empresa informa; no CIOT gerado, o app grava.",
+   "fieldname": "ciot_placa",
+   "fieldtype": "Data",
+   "label": "Placa do caminhão do CIOT",
+   "length": 7
+  },
+  {
+   "default": "0",
+   "description": "A Empresa digita o CIOT desta Nota quando o gerador do CIOT está fora ou recusou.",
+   "fieldname": "ciot_digitado",
+   "fieldtype": "Check",
+   "label": "CIOT obtido por fora"
+  },
+  {
+   "fieldname": "pagamento_nome",
+   "fieldtype": "Data",
+   "label": "Quem paga o contrato"
+  },
+  {
+   "fieldname": "pagamento_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem paga"
+  },
+  {
+   "fieldname": "pagamento_pix",
+   "fieldtype": "Data",
+   "label": "Chave PIX"
+  },
+  {
+   "fieldname": "pagamento_banco",
+   "fieldtype": "Data",
+   "label": "Banco (código)"
+  },
+  {
+   "fieldname": "pagamento_agencia",
+   "fieldtype": "Data",
+   "label": "Agência"
+  },
+  {
+   "default": "0",
+   "description": "Sem marcar, à vista. A prazo, o frete fecha em até 30 dias úteis (Lei 13.703/2018, art. 7º, § 12), com o mesmo prazo no MDF-e e no CIOT.",
+   "fieldname": "pagamento_a_prazo",
+   "fieldtype": "Check",
+   "label": "Pagamento a prazo"
+  },
+  {
+   "depends_on": "pagamento_a_prazo",
+   "description": "O que quem paga adianta antes da viagem (vAdiant do MDF-e). Adiantamento e parcelas somam o valor do frete.",
+   "fieldname": "pagamento_adiantamento",
+   "fieldtype": "Currency",
+   "label": "Adiantamento"
+  },
+  {
+   "depends_on": "pagamento_a_prazo",
+   "fieldname": "parcelas",
+   "fieldtype": "Table",
+   "label": "Parcelas",
+   "options": "Parcela da Nota"
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Int",
+   "label": "Distância da viagem (km)",
+   "description": "A declaração do CIOT gerado pelo app pede a distância."
+  },
+  {
+   "fieldname": "viagem_inicio",
+   "fieldtype": "Date",
+   "label": "Início previsto da viagem",
+   "description": "Para o CIOT gerado pelo app (DataInicioViagem)."
+  },
+  {
+   "fieldname": "viagem_fim",
+   "fieldtype": "Date",
+   "label": "Término previsto da viagem",
+   "description": "Para o CIOT gerado pelo app (DataFimViagem). A ANTT encerra o CIOT sozinha 5 dias depois (Portaria SUROC 6/2026, art. 18, I)."
+  },
+  {
+   "fieldname": "sec_ciot_gerado",
+   "fieldtype": "Section Break",
+   "label": "CIOT gerado pelo app",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ciot_gerado",
+   "fieldtype": "Check",
+   "label": "CIOT gerado pelo app",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_situacao",
+   "fieldtype": "Select",
+   "label": "Situação do CIOT na ANTT",
+   "options": "\nContingência\nDeclarado\nEncerrado\nCancelado\nFora do prazo",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_pendente",
+   "fieldtype": "Select",
+   "label": "Pedido à ANTT ainda não atendido",
+   "options": "\nEncerrar\nCancelar",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_motivo",
+   "fieldtype": "Small Text",
+   "label": "Última mensagem da ANTT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "col_ciot_gerado",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ciot_verificador",
+   "fieldtype": "Data",
+   "label": "Código verificador do CIOT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_protocolo",
+   "fieldtype": "Data",
+   "label": "Protocolo da ANTT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_declarado_em",
+   "fieldtype": "Datetime",
+   "label": "Data da declaração do CIOT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ciot_justificativa",
+   "fieldtype": "Small Text",
+   "label": "Motivo do cancelamento do CIOT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "description": "Placa e eixos de cada veículo declarado no CIOT. Mudar qualquer um gera outro CIOT (Portaria SUROC 6/2026, art. 6º, § 2º).",
+   "fieldname": "ciot_veiculos",
+   "fieldtype": "Data",
+   "label": "Veículos e eixos do CIOT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "description": "Resumo (SHA-256) do que a declaração do CIOT levou além dos veículos: frete, carga, percurso e pagamento. Mudar qualquer um gera outro CIOT.",
+   "fieldname": "ciot_conteudo",
+   "fieldtype": "Data",
+   "label": "Conteúdo declarado no CIOT",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "description": "O aviso da ANTT ao transportador (AvisoTransportador) ou o da contingência. Sai na tela da Nota e nas observações do MDF-e.",
+   "fieldname": "antt_aviso",
+   "fieldtype": "Small Text",
+   "label": "Aviso do CIOT",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "tab_documentos",
+   "fieldtype": "Tab Break",
+   "label": "Documentos"
+  },
+  {
+   "fieldname": "sec_documentos",
+   "fieldtype": "Section Break",
+   "label": "Documentos"
+  },
+  {
+   "fieldname": "documentos",
+   "fieldtype": "Table",
+   "label": "Documentos emitidos",
+   "options": "Documento da Nota",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "eventos",
+   "fieldtype": "Table",
+   "label": "Eventos registrados",
+   "options": "Evento da Nota",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "depends_on": "so_estadia",
+   "fieldname": "sec_correcao",
+   "fieldtype": "Section Break",
+   "label": "Correção de um CT-e autorizado"
+  },
+  {
+   "default": "0",
+   "description": "Sai só o CT-e complementar ou o substituto, sem MDF-e nem CIOT: a viagem é a da Nota corrigida.",
+   "fieldname": "so_estadia",
+   "fieldtype": "Check",
+   "label": "Só o documento",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "cte_complementado",
+   "fieldname": "cte_complementado",
+   "fieldtype": "Data",
+   "label": "Chave do CT-e complementado",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "cte_substituido",
+   "fieldname": "cte_substituido",
+   "fieldtype": "Data",
+   "label": "Chave do CT-e substituído",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "cte_substituido",
+   "description": "O frete do CT-e substituído: no total do mês, a Nota conta só a diferença.",
+   "fieldname": "valor_substituido",
+   "fieldtype": "Currency",
+   "label": "Valor substituído",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "correcao_motivo",
+   "fieldtype": "Data",
+   "label": "Por que saiu outro CT-e",
+   "no_copy": 1,
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_suporte",
+   "fieldtype": "Tab Break",
+   "label": "Suporte técnico"
+  },
+  {
+   "fieldname": "motivo_codigo",
+   "fieldtype": "Data",
+   "label": "Código do motivo",
+   "description": "O que a tela lê no lugar da frase (rota/emissor/situacao.py)",
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "motivo_cstat",
+   "fieldtype": "Data",
+   "label": "Código da recusa",
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "ambiente",
+   "fieldtype": "Data",
+   "label": "Ambiente em que nasceu",
+   "read_only": 1,
+   "no_copy": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "etapa",
+   "fieldtype": "Int",
+   "label": "Coletas já emitidas",
+   "description": "Com coletas em cidades diferentes, cada toque em Coletei emite a coleta seguinte.",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "col_suporte",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reenvios",
+   "fieldtype": "Int",
+   "label": "Rodadas sem resposta do autorizador",
+   "description": "O app tenta de novo sozinho, e o intervalo dobra a cada rodada.",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "reenviar_em",
+   "fieldtype": "Datetime",
+   "label": "Tentar de novo em",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "situacao_antes",
+   "fieldtype": "Data",
+   "label": "Situação antes do evento",
+   "description": "Enquanto um evento (cancelar, encerrar) espera a resposta: para onde a Nota volta se o trabalho parar no meio",
+   "no_copy": 1,
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "id_local",
+   "fieldtype": "Data",
+   "label": "Id do rascunho no aparelho",
+   "description": "Gerado no aparelho; a criação por esse id não duplica a Nota.",
+   "unique": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sec_preparada",
+   "fieldtype": "Section Break",
+   "label": "Nota preparada",
+   "collapsible": 1,
+   "depends_on": "tac_documento"
+  },
+  {
+   "fieldname": "tac_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do TAC",
+   "description": "Nota preparada: a Empresa preenche e o TAC deste CPF ou CNPJ confere e emite.",
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tac_email",
+   "fieldtype": "Data",
+   "label": "E-mail do TAC",
+   "options": "Email"
+  },
+  {
+   "fieldname": "tac_celular",
+   "fieldtype": "Data",
+   "label": "Celular do TAC"
+  },
+  {
+   "fieldname": "col_preparada",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "link_codigo",
+   "fieldtype": "Data",
+   "label": "Código do link (SHA-256)",
+   "read_only": 1,
+   "hidden": 1,
+   "permlevel": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 20:15:27.000000",
+ "track_changes": 1,
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Nota",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "Equipe da Empresa"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "title_field": "titulo",
+ "search_fields": "situacao,produto",
+ "show_title_field_in_link": 1,
+ "in_create": 1
+}

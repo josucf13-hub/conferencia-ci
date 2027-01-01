@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "autoname": "field:data",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Hash do último Evento de Auditoria de cada dia. Só aceita inclusão.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "data",
+  "ultimo_evento",
+  "quantidade",
+  "hash",
+  "copiado_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "data",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Dia",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "ultimo_evento",
+   "fieldtype": "Link",
+   "label": "Último evento",
+   "options": "Evento de Auditoria",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantidade",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Eventos no dia",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hash",
+   "fieldtype": "Data",
+   "label": "Hash",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "description": "Cópia no Object Storage com bloqueio de apagar. Fora do hash.",
+   "fieldname": "copiado_em",
+   "fieldtype": "Datetime",
+   "label": "Copiado em",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "links": [],
+ "modified": "2026-12-31 14:23:43.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Hash do Dia",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "data",
+ "sort_order": "DESC",
+ "states": []
+}

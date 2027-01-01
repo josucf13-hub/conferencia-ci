@@ -1,0 +1,85 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 16:00:00.000000",
+ "description": "Autorizadores do CT-e e as UFs de cada um, com os endereços dos serviços (tabela de configuração, #55). O MDF-e vai sempre à SVRS, na linha SVRS MDF-e.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sigla",
+  "nome",
+  "ufs_cte",
+  "qrcode_cte_homologacao",
+  "qrcode_cte_producao",
+  "url_homologacao",
+  "url_producao"
+ ],
+ "fields": [
+  {
+   "fieldname": "sigla",
+   "fieldtype": "Data",
+   "label": "Sigla",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "nome",
+   "fieldtype": "Data",
+   "label": "Nome",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ufs_cte",
+   "fieldtype": "Small Text",
+   "label": "UFs do CT-e",
+   "description": "UFs cujo CT-e vai a este autorizador, separadas por vírgula."
+  },
+  {
+   "fieldname": "qrcode_cte_homologacao",
+   "fieldtype": "Data",
+   "label": "QR Code do CT-e (homologação)"
+  },
+  {
+   "fieldname": "qrcode_cte_producao",
+   "fieldtype": "Data",
+   "label": "QR Code do CT-e (produção)"
+  },
+  {
+   "fieldname": "url_homologacao",
+   "fieldtype": "Data",
+   "label": "Endereço dos serviços (homologação)",
+   "description": "Endereço dos serviços, com {servico} no lugar do nome do serviço (ex.: CTeRecepcaoSincV4)."
+  },
+  {
+   "fieldname": "url_producao",
+   "fieldtype": "Data",
+   "label": "Endereço dos serviços (produção)",
+   "description": "Endereço dos serviços, com {servico} no lugar do nome do serviço (ex.: CTeRecepcaoSincV4)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:10:00.000000",
+ "track_changes": 1,
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Autorizador",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "create": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:sigla",
+ "naming_rule": "By fieldname",
+ "title_field": "nome"
+}

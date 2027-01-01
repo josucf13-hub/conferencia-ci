@@ -1,0 +1,76 @@
+{
+ "charts": [
+  {
+   "chart_name": "Documentos do PAA por mes",
+   "label": "Documentos do PAA por mês"
+  }
+ ],
+ "content": "[{\"id\":\"pnl01\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Quem emite pelo PAA</b></span>\",\"col\":12}},{\"id\":\"pnl02\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Emitentes ativos no PAA\",\"col\":4}},{\"id\":\"pnl03\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"Certidões a vencer ou vencidas\",\"col\":4}},{\"id\":\"pnl04\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Documentos por mês</b></span>\",\"col\":12}},{\"id\":\"pnl05\",\"type\":\"chart\",\"data\":{\"chart_name\":\"Documentos do PAA por mês\",\"col\":12}},{\"id\":\"pnl06\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Atalhos</b></span>\",\"col\":12}},{\"id\":\"pnl07\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Emitentes do PAA\",\"col\":3}},{\"id\":\"pnl08\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Documentos por mês e UF\",\"col\":3}},{\"id\":\"pnl09\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Certidões do PES\",\"col\":3}},{\"id\":\"pnl10\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Nova certidão\",\"col\":3}}]",
+ "creation": "2026-12-24 20:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "chart-column",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Painel da CNTA",
+ "links": [],
+ "modified": "2026-12-25 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Painel da CNTA",
+ "number_cards": [
+  {
+   "label": "Emitentes ativos no PAA",
+   "number_card_name": "Emitentes ativos no PAA"
+  },
+  {
+   "label": "Certidões a vencer ou vencidas",
+   "number_card_name": "Certidoes a vencer ou vencidas"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Admin da CNTA"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "label": "Emitentes do PAA",
+   "link_to": "Emitentes do PAA",
+   "type": "Report",
+   "report_ref_doctype": "Certidao do PES"
+  },
+  {
+   "label": "Documentos por mês e UF",
+   "link_to": "Documentos do PAA por mes e UF",
+   "type": "Report",
+   "report_ref_doctype": "Certidao do PES"
+  },
+  {
+   "label": "Certidões do PES",
+   "link_to": "Certidao do PES",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Nova certidão",
+   "link_to": "Certidao do PES",
+   "type": "DocType",
+   "doc_view": "New"
+  }
+ ],
+ "standard": 1,
+ "title": "Painel da CNTA",
+ "type": "Workspace"
+}

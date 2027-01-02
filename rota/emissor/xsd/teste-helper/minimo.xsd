@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Esquema mínimo escrito para testar o próprio helper de validação. Não é oficial. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="http://rota.localhost/teste" targetNamespace="http://rota.localhost/teste"
+           elementFormDefault="qualified">
+  <xs:element name="nota">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="numero" type="xs:positiveInteger"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

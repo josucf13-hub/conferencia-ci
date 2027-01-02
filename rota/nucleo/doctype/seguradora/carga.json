@@ -1,0 +1,20 @@
+{
+	"33040981000150": {"nome": "AIG", "razao_social": "AIG SEGUROS BRASIL S.A.", "nomes_antigos": ""},
+	"14868712000131": {"nome": "Akad", "razao_social": "AKAD SEGUROS S.A.", "nomes_antigos": "Argo Seguros"},
+	"61573796000166": {"nome": "Allianz", "razao_social": "ALLIANZ SEGUROS S/A", "nomes_antigos": ""},
+	"19323190000106": {"nome": "AXA", "razao_social": "AXA SEGUROS S.A.", "nomes_antigos": ""},
+	"07021544000189": {"nome": "Berkley", "razao_social": "BERKLEY INTERNATIONAL DO BRASIL SEGUROS S.A.", "nomes_antigos": ""},
+	"03502099000118": {"nome": "Chubb", "razao_social": "CHUBB SEGUROS BRASIL S.A.", "nomes_antigos": ""},
+	"14525684000150": {"nome": "Essor", "razao_social": "ESSOR SEGUROS S.A.", "nomes_antigos": ""},
+	"31534848000124": {"nome": "EZZE", "razao_social": "EZZE SEGUROS S.A.", "nomes_antigos": ""},
+	"10793428000192": {"nome": "Fairfax (FF Seguros)", "razao_social": "FAIRFAX BRASIL SEGUROS CORPORATIVOS SA", "nomes_antigos": ""},
+	"42366302000128": {"nome": "KEV (antiga Kovr)", "razao_social": "KEV SEGUROS S.A.", "nomes_antigos": "Kovr Seguradora"},
+	"61074175000138": {"nome": "Mapfre", "razao_social": "MAPFRE SEGUROS GERAIS S.A.", "nomes_antigos": ""},
+	"33016221000107": {"nome": "Mitsui Sumitomo (MSIG)", "razao_social": "MITSUI SUMITOMO SEGUROS S.A.", "nomes_antigos": ""},
+	"61198164000160": {"nome": "Porto", "razao_social": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS", "nomes_antigos": ""},
+	"61383493000180": {"nome": "Sompo", "razao_social": "SOMPO SEGUROS S.A.", "nomes_antigos": ""},
+	"33065699000127": {"nome": "Sura", "razao_social": "SEGUROS SURA S.A.", "nomes_antigos": ""},
+	"33164021000100": {"nome": "Tokio Marine", "razao_social": "TOKIO MARINE SEGURADORA S.A.", "nomes_antigos": ""},
+	"61550141000172": {"nome": "Yelum", "razao_social": "YELUM SEGUROS S.A", "nomes_antigos": "Liberty Seguros"},
+	"17197385000121": {"nome": "Zurich", "razao_social": "ZURICH MINAS BRASIL SEGUROS S.A.", "nomes_antigos": ""}
+}

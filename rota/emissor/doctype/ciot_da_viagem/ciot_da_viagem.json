@@ -1,0 +1,382 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "O CIOT que a Transportadora com mais de 3 caminhões gera na ANTT pelo app antes de existir Nota. As Notas da mesma viagem usam o mesmo número.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "referencia",
+  "ciot",
+  "ciot_situacao",
+  "ciot_pendente",
+  "ciot_motivo",
+  "col_quem",
+  "empresa",
+  "emitente",
+  "ciot_documento",
+  "ciot_verificador",
+  "ciot_protocolo",
+  "ciot_declarado_em",
+  "ciot_justificativa",
+  "antt_aviso",
+  "ciot_gerado",
+  "entregue",
+  "sec_viagem",
+  "veiculo",
+  "reboques",
+  "ciot_placa",
+  "ciot_veiculos",
+  "ciot_conteudo",
+  "col_rota",
+  "origem_cod_mun",
+  "cep_carga",
+  "destino_cod_mun",
+  "cep_descarga",
+  "distancia_km",
+  "rotas",
+  "viagem_inicio",
+  "viagem_fim",
+  "retorno_vazio",
+  "sec_carga",
+  "destinatario_documento",
+  "ncm",
+  "tipo_carga",
+  "peso",
+  "col_pagamento",
+  "valor_frete",
+  "pagamento_documento",
+  "pagamento_pix",
+  "pagamento_a_prazo",
+  "pagamento_adiantamento",
+  "parcelas"
+ ],
+ "fields": [
+  {
+   "fieldname": "referencia",
+   "fieldtype": "Data",
+   "label": "Referência",
+   "read_only": 1,
+   "unique": 1,
+   "reqd": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "Uma referência, um CIOT. Quem prepara a viagem escolhe o texto; o Emissor só guarda e devolve."
+  },
+  {
+   "fieldname": "ciot",
+   "fieldtype": "Data",
+   "label": "CIOT",
+   "read_only": 1,
+   "length": 12,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ciot_situacao",
+   "fieldtype": "Select",
+   "label": "Situação do CIOT",
+   "read_only": 1,
+   "options": "\nDeclarando\nContingência\nDeclarado\nRecusado\nEncerrado\nCancelado\nFora do prazo",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Vazio: na fila para gerar. Declarando: a declaração saiu e a resposta da ANTT ainda não ficou gravada; o app consulta o número antes de repetir."
+  },
+  {
+   "fieldname": "ciot_pendente",
+   "fieldtype": "Select",
+   "label": "Pedido à ANTT",
+   "read_only": 1,
+   "options": "\nEncerrar\nCancelar",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ciot_motivo",
+   "fieldtype": "Small Text",
+   "label": "Resposta da ANTT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_quem",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "read_only": 1,
+   "options": "Empresa",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "read_only": 1,
+   "options": "Emitente",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ciot_documento",
+   "fieldtype": "Data",
+   "label": "CNPJ de quem gerou",
+   "read_only": 1,
+   "length": 14
+  },
+  {
+   "fieldname": "ciot_verificador",
+   "fieldtype": "Data",
+   "label": "Código verificador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciot_protocolo",
+   "fieldtype": "Data",
+   "label": "Protocolo da ANTT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciot_declarado_em",
+   "fieldtype": "Datetime",
+   "label": "Declarado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciot_justificativa",
+   "fieldtype": "Small Text",
+   "label": "Motivo do cancelamento",
+   "read_only": 1
+  },
+  {
+   "fieldname": "antt_aviso",
+   "fieldtype": "Small Text",
+   "label": "Aviso da ANTT ao transportador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciot_gerado",
+   "fieldtype": "Check",
+   "label": "Aceito pela ANTT ou em contingência",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "entregue",
+   "fieldtype": "Check",
+   "label": "Entregas terminadas",
+   "read_only": 1,
+   "default": "0",
+   "description": "Quem preparou a viagem avisou que não há entrega pendente. Sem isto o app não encerra o CIOT."
+  },
+  {
+   "fieldname": "sec_viagem",
+   "fieldtype": "Section Break",
+   "label": "Caminhão e rota"
+  },
+  {
+   "fieldname": "veiculo",
+   "fieldtype": "Link",
+   "label": "Caminhão",
+   "read_only": 1,
+   "options": "Veiculo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reboques",
+   "fieldtype": "Table",
+   "label": "Reboques",
+   "read_only": 1,
+   "options": "Reboque da Nota"
+  },
+  {
+   "fieldname": "ciot_placa",
+   "fieldtype": "Data",
+   "label": "Placa do caminhão do CIOT",
+   "read_only": 1,
+   "length": 7
+  },
+  {
+   "fieldname": "ciot_veiculos",
+   "fieldtype": "Data",
+   "label": "Placas e eixos declarados",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciot_conteudo",
+   "fieldtype": "Data",
+   "label": "Resumo do que foi declarado",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "col_rota",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origem_cod_mun",
+   "fieldtype": "Data",
+   "label": "Município da coleta (IBGE)",
+   "read_only": 1,
+   "length": 7
+  },
+  {
+   "fieldname": "cep_carga",
+   "fieldtype": "Data",
+   "label": "CEP da coleta",
+   "read_only": 1,
+   "length": 8
+  },
+  {
+   "fieldname": "destino_cod_mun",
+   "fieldtype": "Data",
+   "label": "Município da entrega (IBGE)",
+   "read_only": 1,
+   "length": 7
+  },
+  {
+   "fieldname": "cep_descarga",
+   "fieldtype": "Data",
+   "label": "CEP da entrega",
+   "read_only": 1,
+   "length": 8
+  },
+  {
+   "fieldname": "distancia_km",
+   "fieldtype": "Int",
+   "label": "Distância (km)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rotas",
+   "fieldtype": "Small Text",
+   "label": "Um par de origem e destino por entrega (JSON)",
+   "description": "Só com mais de uma coleta ou entrega.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "viagem_inicio",
+   "fieldtype": "Date",
+   "label": "Início previsto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "viagem_fim",
+   "fieldtype": "Date",
+   "label": "Término previsto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retorno_vazio",
+   "fieldtype": "Check",
+   "label": "Paga a volta vazia obrigatória",
+   "default": "0",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_carga",
+   "fieldtype": "Section Break",
+   "label": "Carga e pagamento"
+  },
+  {
+   "fieldname": "destinatario_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ do destinatário",
+   "read_only": 1,
+   "length": 14
+  },
+  {
+   "fieldname": "ncm",
+   "fieldtype": "Data",
+   "label": "NCM",
+   "read_only": 1,
+   "length": 8
+  },
+  {
+   "fieldname": "tipo_carga",
+   "fieldtype": "Data",
+   "label": "Tipo de carga (código da ANTT)",
+   "read_only": 1,
+   "length": 2
+  },
+  {
+   "fieldname": "peso",
+   "fieldtype": "Float",
+   "label": "Peso (kg)",
+   "read_only": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "col_pagamento",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valor_frete",
+   "fieldtype": "Currency",
+   "label": "Valor do frete (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pagamento_documento",
+   "fieldtype": "Data",
+   "label": "CPF ou CNPJ de quem contratou",
+   "read_only": 1,
+   "length": 14
+  },
+  {
+   "fieldname": "pagamento_pix",
+   "fieldtype": "Data",
+   "label": "Chave PIX que recebe o frete",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pagamento_a_prazo",
+   "fieldtype": "Check",
+   "label": "Frete a prazo",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "pagamento_adiantamento",
+   "fieldtype": "Currency",
+   "label": "Adiantamento (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "parcelas",
+   "fieldtype": "Table",
+   "label": "Parcelas",
+   "read_only": 1,
+   "options": "Parcela da Nota"
+  }
+ ],
+ "in_create": 1,
+ "links": [
+  {
+   "group": "Notas",
+   "link_doctype": "Nota",
+   "link_fieldname": "ciot_da_viagem"
+  }
+ ],
+ "modified": "2027-01-01 09:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "CIOT da Viagem",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ciot",
+ "search_fields": "referencia,ciot_situacao",
+ "track_changes": 1
+}

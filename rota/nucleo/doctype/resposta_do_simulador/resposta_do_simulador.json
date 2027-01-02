@@ -1,0 +1,48 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "integracao",
+  "servico",
+  "resposta"
+ ],
+ "fields": [
+  {
+   "hidden": 1,
+   "fieldname": "integracao",
+   "fieldtype": "Data",
+   "label": "Integração",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "servico",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "is_virtual": 1,
+   "label": "Serviço",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Próxima resposta"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-31 20:00:18.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Resposta do Simulador",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,123 @@
+name: Telas
+on:
+  push:
+concurrency:
+  group: telas-${{ github.ref }}
+permissions:
+  contents: read
+jobs:
+  front:
+    name: Front (Jest e export web)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v7
+        with:
+          name: emissor-web
+          path: rota/public/emissor
+          include-hidden-files: true
+
+  e2e:
+    name: Telas ${{ matrix.navegador }}, parte ${{ matrix.parte }} de 2
+    needs: front
+    # Cada parte tem a sua máquina e o seu site; dentro dela segue um teste por vez, e um arquivo nunca é dividido.
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chromium, webkit]
+        parte: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ROTA_BENCH: /home/runner/frappe-bench # o dev/wt usa este bench, com o código do checkout
+    services:
+      # Cada Redis em duas portas: a que o bench init escreve na configuração e a que o dev/wt usa.
+      redis-cache:
+        image: redis:alpine
+        ports: ["13000:6379", "13100:6379"]
+      redis-queue:
+        image: redis:alpine
+        ports: ["11000:6379", "11100:6379"]
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=2s --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: front/package-lock.json
+      - name: Cliente MariaDB, redis-cli (o dev/wt confere o Redis com ele) e Pango (PDF do DACTE)
+        run: sudo apt-get update && sudo apt-get install -y mariadb-client redis-tools libpango-1.0-0 libpangoft2-1.0-0
+      - name: O banco como na homologação (deploy/homologacao/compose.yaml)
+        run: mariadb -h 127.0.0.1 -uroot -proot -e "SET GLOBAL innodb_snapshot_isolation = OFF"
+      - name: Bench
+        run: |
+          pip install frappe-bench
+          bench init --skip-redis-config-generation --frappe-branch version-16 \
+            --python "$(which python)" ~/frappe-bench
+      - name: Site da demonstração
+        working-directory: /home/runner/frappe-bench
+        run: |
+          # O nome que o dev/wt e o front/e2e/apoio.ts dão ao site desta pasta.
+          SITE="demo-$(basename "$GITHUB_WORKSPACE" | tr -c 'a-z0-9\n' '-').localhost"
+          echo "SITE=$SITE" >> "$GITHUB_ENV"
+          echo "127.0.0.1 $SITE" | sudo tee -a /etc/hosts
+          bench get-app --skip-assets rota "$GITHUB_WORKSPACE"
+          bench setup requirements --dev
+          bench new-site --db-root-password root --admin-password admin --install-app rota "$SITE"
+          bench --site "$SITE" set-config allow_tests true
+          bench --site "$SITE" set-config developer_mode 1
+        env:
+          CI: "Yes"
+      - name: Front exportado dentro do app
+        uses: actions/download-artifact@v8
+        with:
+          name: emissor-web
+          path: rota/public/emissor
+      - name: Playwright e o navegador
+        working-directory: front
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps ${{ matrix.navegador }}
+      - name: Demonstração no ar
+        id: demonstracao
+        run: |
+          ROTA_SITE="$SITE" nohup dev/wt servir 8102 > "$RUNNER_TEMP/demonstracao.log" 2>&1 &
+          curl --silent --fail --output /dev/null --retry 60 --retry-delay 2 --retry-all-errors "http://$SITE:8102/emissor"
+      - name: As telas desta parte
+        working-directory: front
+        run: npx playwright test --project=${{ matrix.navegador }} --shard=${{ matrix.parte }}/2 --output="$RUNNER_TEMP/rota-e2e/${{ matrix.navegador }}"
+      - name: Fim do log do servidor
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/demonstracao.log" || true
+      # Só o que sai do seed fictício: as capturas, o trace e o texto da outra página. O log e o site ficam de fora.
+      - name: Capturas e trace das falhas
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: telas-que-falharam-${{ matrix.navegador }}-${{ matrix.parte }}
+          path: |
+            front/e2e/capturas
+            ${{ runner.temp }}/rota-e2e
+          retention-days: 3
+

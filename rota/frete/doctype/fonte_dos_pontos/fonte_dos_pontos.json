@@ -1,0 +1,73 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 02:00:00.000000",
+ "description": "De onde vieram os Pontos dos CEPs e a licença. Quem preenche é a carga (rota.frete.ponto.carregar).",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "versao",
+  "publicada_em",
+  "coluna",
+  "carregada_em",
+  "ceps",
+  "secao_licenca",
+  "licenca"
+ ],
+ "fields": [
+  {
+   "fieldname": "versao",
+   "fieldtype": "Data",
+   "label": "Versão do arquivo",
+   "read_only": 1
+  },
+  {
+   "fieldname": "publicada_em",
+   "fieldtype": "Date",
+   "label": "Publicada pelo Ipea em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "carregada_em",
+   "fieldtype": "Datetime",
+   "label": "Carregada aqui em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ceps",
+   "fieldtype": "Int",
+   "label": "CEPs carregados",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_licenca",
+   "fieldtype": "Section Break",
+   "label": "Fonte e licença"
+  },
+  {
+   "fieldname": "licenca",
+   "fieldtype": "HTML",
+   "options": "<p>Dados: Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE), Censo 2022, do <b>Instituto Brasileiro de Geografia e Estatística (IBGE)</b>. Padronizados e resumidos por CEP pelo <b>Ipea</b>, no projeto <a href=\"https://github.com/ipea/padronizacao_cnefe\" target=\"_blank\" rel=\"noopener\">padronizacao_cnefe</a>, que alimenta o <a href=\"https://github.com/ipea/geocodebr\" target=\"_blank\" rel=\"noopener\">geocodebr</a>.</p><p>Licença do Ipea para o código e para os dados (MIT):</p><p>Copyright (c) 2026 Instituto de Pesquisa Econômica Aplicada (Ipea) and the padronizacao_cnefe authors</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-26 02:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Fonte dos Pontos",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-25 22:00:00.000000",
+ "description": "Contador convidado por um Emitente: lê e baixa os documentos fiscais dele. Não é o papel Contador do Desk, que cuida da tabela de ICMS.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "emitente",
+  "cpf",
+  "email",
+  "pessoa",
+  "situacao",
+  "aceito_em",
+  "retirado_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "label": "CPF",
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail do convite",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pessoa",
+   "fieldtype": "Link",
+   "label": "Pessoa",
+   "options": "Pessoa"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Convidado\nAtivo\nRetirado",
+   "default": "Convidado",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "aceito_em",
+   "fieldtype": "Datetime",
+   "label": "Aceito em"
+  },
+  {
+   "fieldname": "retirado_em",
+   "fieldtype": "Datetime",
+   "label": "Retirado em"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Acesso do Contador",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

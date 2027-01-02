@@ -1,0 +1,244 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "O Contratado discorda do valor ou da culpa depois que a Empresa encerrou a Viagem interrompida ou cancelou o Frete.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "carga",
+  "ocorrencia",
+  "cancelamento",
+  "coluna_partes",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "secao_pedido",
+  "pedido_por",
+  "motivo",
+  "pedido_em",
+  "coluna_pedido",
+  "valor_antes",
+  "volta_antes",
+  "culpa_antes",
+  "secao_decisao",
+  "situacao",
+  "valor_devido",
+  "valor_da_volta",
+  "culpa",
+  "coluna_decisao",
+  "resposta",
+  "decidir_ate",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "options": "Frete",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ocorrencia",
+   "fieldtype": "Link",
+   "label": "Ocorrência",
+   "options": "Ocorrencia",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancelamento",
+   "fieldtype": "Link",
+   "label": "Cancelamento",
+   "options": "Cancelamento do Frete",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_partes",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Empresa que contratou",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "secao_pedido",
+   "fieldtype": "Section Break",
+   "label": "O que se pede",
+   "description": "O recurso discute só o valor e a culpa. A carga pode seguir, e a decisão tomada não se desfaz aqui."
+  },
+  {
+   "fieldname": "pedido_por",
+   "fieldtype": "Select",
+   "label": "Quem recorreu",
+   "options": "Contratado\nContratante",
+   "default": "Contratado",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Contratante: a Empresa discute o que deve a quem esperou 24 horas sem carregar."
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "O que foi escrito",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Pedido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_pedido",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valor_antes",
+   "fieldtype": "Currency",
+   "label": "Valor do trecho antes do recurso (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "volta_antes",
+   "fieldtype": "Currency",
+   "label": "Valor da volta antes do recurso (R$)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "culpa_antes",
+   "fieldtype": "Select",
+   "label": "Culpa antes do recurso",
+   "options": "\nNinguém\nContratado\nPublicador",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aberta\nMantida\nRevista",
+   "default": "Aberta",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Mantida: ficam o valor e a culpa de antes. Revista: valem os que você puser aqui."
+  },
+  {
+   "fieldname": "valor_devido",
+   "fieldtype": "Currency",
+   "label": "Valor devido pelo trecho (R$)",
+   "description": "Não fica abaixo do piso da ANTT dos km rodados nem passa do valor do Frete."
+  },
+  {
+   "fieldname": "valor_da_volta",
+   "fieldtype": "Currency",
+   "label": "Valor devido pela volta ou pelo novo destino (R$)",
+   "description": "Só no Frete que a Empresa cancelou."
+  },
+  {
+   "fieldname": "culpa",
+   "fieldtype": "Select",
+   "label": "De quem é a culpa",
+   "options": "\nNinguém\nContratado\nPublicador",
+   "description": "Só no Frete cancelado. Publicador é a Empresa que contratou."
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "read_only": 1,
+   "permlevel": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 13:03:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Recurso do Frete",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 22:00:00.000000",
+ "description": "Um registro por vínculo do caminhoneiro (autônomo) com o PAA da CNTA, guardado pelo prazo legal. As chaves ficam cifradas em envelope fora deste documento (ADR 0007); aqui só o que é público.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "emitente",
+  "cpf",
+  "situacao",
+  "impressao",
+  "coluna_svrs",
+  "serie",
+  "cod_sit",
+  "nsu",
+  "secao_datas",
+  "enviado_em",
+  "ativo_em",
+  "coluna_datas",
+  "encerrado_em",
+  "chaves_apagadas_em"
+ ],
+ "fields": [
+  {
+   "fieldname": "emitente",
+   "fieldtype": "Link",
+   "label": "Emitente",
+   "options": "Emitente",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CPF",
+   "length": 11,
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Chaves enviadas",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Chaves enviadas\nAtivo\nNão confere\nDesfeito\nSubstituído",
+   "read_only": 1
+  },
+  {
+   "description": "O app compara este código com o que a SEFAZ devolve, para saber se a chave é a mesma.",
+   "fieldname": "impressao",
+   "fieldtype": "Data",
+   "label": "Impressão digital da chave pública",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_svrs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Vem da SEFAZ quando o vínculo fica ativo.",
+   "fieldname": "serie",
+   "fieldtype": "Int",
+   "label": "Série",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cod_sit",
+   "fieldtype": "Data",
+   "label": "Código da situação na SEFAZ",
+   "read_only": 1
+  },
+  {
+   "description": "O documento da SEFAZ que confirmou a situação.",
+   "fieldname": "nsu",
+   "fieldtype": "Data",
+   "label": "Número da resposta (NSU)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_datas",
+   "fieldtype": "Section Break",
+   "label": "Datas"
+  },
+  {
+   "fieldname": "enviado_em",
+   "fieldtype": "Datetime",
+   "label": "Chaves enviadas em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ativo_em",
+   "fieldtype": "Datetime",
+   "label": "Ativo em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_datas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Desfeito, não confere ou substituído.",
+   "fieldname": "encerrado_em",
+   "fieldtype": "Datetime",
+   "label": "Encerrado em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chaves_apagadas_em",
+   "fieldtype": "Datetime",
+   "label": "Chaves apagadas em",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Vinculo PAA",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "cpf",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "cpf"
+}

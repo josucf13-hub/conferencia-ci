@@ -1,0 +1,82 @@
+{
+ "actions": [],
+ "creation": "2026-12-24 18:00:00.000000",
+ "description": "Foto ou PDF escaneado da DANFE no Object Storage, enquanto o OCR sugere os campos. Apagada ao confirmar a Nota ou em 24 horas.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "objeto",
+  "tipo",
+  "situacao",
+  "resultado"
+ ],
+ "fields": [
+  {
+   "fieldname": "objeto",
+   "fieldtype": "Data",
+   "label": "Objeto no bucket",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Data",
+   "label": "Tipo",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aguardando envio\nNa fila\nLida\nNão leu",
+   "default": "Aguardando envio",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "resultado",
+   "fieldtype": "Code",
+   "label": "Campos lidos (JSON)",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 14:23:43.000000",
+ "track_changes": 1,
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Foto da DANFE",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Caminhoneiro",
+   "read": 1,
+   "create": 1,
+   "delete": 1,
+   "if_owner": 1
+  },
+  {
+   "role": "Equipe da Empresa",
+   "read": 1,
+   "create": 1,
+   "delete": 1,
+   "if_owner": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "title_field": "situacao"
+}

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Serviço interno do CIOT (#89). A DLL da ANTT não é referenciada aqui: é lida em tempo de execução,
+       do caminho em CIOT_DLL, e nunca entra no repositório, no CI nem na imagem. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

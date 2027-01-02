@@ -1,0 +1,6 @@
+# Exceções do Trivy na imagem, cada uma com motivo (decisão do Josué em 25/12/2026). Lido pelo CI via TRIVY_IGNOREFILE.
+secrets:
+  - id: aws-secret-access-key
+    paths:
+      - "**/site-packages/oci/dbmulticloud/db_multicloud_aws_provider_client.py"
+    statement: Falso positivo no SDK oficial da OCI, a linha é o caminho de uma API (/oracleDbAwsKeys/...), não uma chave.

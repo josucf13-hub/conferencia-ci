@@ -1,0 +1,22 @@
+# Nunca vão para o repositório
+.claude/
+.playwright-mcp/
+appcnta.zip
+docs/analise-appcnta-lovable.md
+docs/analise-emissor-frete.md
+hdt.py
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Front exportado (gerado por `npm run build:web` em front/)
+rota/public/emissor/
+
+# Serviço interno do CIOT (#89): saída do dotnet build e a DLL da ANTT, que nunca entra no repositório.
+servicos/gerador-ciot/bin/
+servicos/gerador-ciot/obj/
+GeradorCIOTShared*

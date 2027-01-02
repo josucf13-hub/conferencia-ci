@@ -1,0 +1,108 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Gasto que o Caminhoneiro lança numa Viagem dele. Só ele vê no app. Não reduz o valor do Frete.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "viagem",
+  "caminhoneiro",
+  "tipo",
+  "coluna_valor",
+  "valor",
+  "data",
+  "secao_descricao",
+  "descricao",
+  "foto"
+ ],
+ "fields": [
+  {
+   "fieldname": "viagem",
+   "fieldtype": "Link",
+   "label": "Viagem",
+   "options": "Viagem",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "tipo",
+   "fieldtype": "Select",
+   "label": "Tipo",
+   "options": "Diesel\nPedágio\nAlimentação\nPernoite\nManutenção\nOutros",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "coluna_valor",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "valor",
+   "fieldtype": "Currency",
+   "label": "Valor",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "data",
+   "fieldtype": "Date",
+   "label": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "secao_descricao",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "descricao",
+   "fieldtype": "Data",
+   "label": "Descrição",
+   "length": 140,
+   "read_only": 1
+  },
+  {
+   "fieldname": "foto",
+   "fieldtype": "Attach",
+   "label": "Foto",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Despesa da Viagem",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,176 @@
+{
+ "charts": [
+  {
+   "chart_name": "Notas por situacao",
+   "label": "Notas por situação"
+  },
+  {
+   "chart_name": "Assinaturas por situacao",
+   "label": "Assinaturas por situação"
+  },
+  {
+   "chart_name": "Certificados por situacao",
+   "label": "Certificados por situação"
+  }
+ ],
+ "content": "[{\"id\": \"vg01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>O que falta para produção</b></span>\", \"col\": 12}}, {\"id\": \"vg02\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"O que falta para produção\", \"col\": 12}}, {\"id\": \"vg03\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Contagens</b></span>\", \"col\": 12}}, {\"id\": \"vg04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Assinaturas atrasadas\", \"col\": 4}}, {\"id\": \"vg05\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Notas por situação\", \"col\": 12}}, {\"id\": \"vg06\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Assinaturas por situação\", \"col\": 6}}, {\"id\": \"vg07\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Certificados por situação\", \"col\": 6}}, {\"id\": \"vg08\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Filas do Frete</b></span>\", \"col\": 12}}, {\"id\": \"vf0a\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CNH e RNTRC esperando\", \"col\": 3}}, {\"id\": \"vf0b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CNH e RNTRC com prazo vencido\", \"col\": 3}}, {\"id\": \"vf01\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revisão de agenda esperando\", \"col\": 3}}, {\"id\": \"vf02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revisão de agenda com prazo vencido\", \"col\": 3}}, {\"id\": \"vf03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revisões de empregado esperando\", \"col\": 3}}, {\"id\": \"vf04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revisões de empregado com prazo vencido\", \"col\": 3}}, {\"id\": \"vf05\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Denúncias esperando\", \"col\": 3}}, {\"id\": \"vf06\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Denúncias com prazo vencido\", \"col\": 3}}, {\"id\": \"vf07\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos de bloqueio esperando\", \"col\": 3}}, {\"id\": \"vf08\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos de bloqueio com prazo vencido\", \"col\": 3}}, {\"id\": \"vf09\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos contra Entidade esperando\", \"col\": 3}}, {\"id\": \"vf10\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos contra Entidade com prazo vencido\", \"col\": 3}}, {\"id\": \"vf11\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pagamentos contestados esperando\", \"col\": 3}}, {\"id\": \"vf12\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pagamentos contestados com prazo vencido\", \"col\": 3}}, {\"id\": \"vf13\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cancelamentos pendentes esperando\", \"col\": 3}}, {\"id\": \"vf14\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cancelamentos pendentes com prazo vencido\", \"col\": 3}}, {\"id\": \"vf15\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Estadias contestadas esperando\", \"col\": 3}}, {\"id\": \"vf16\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Estadias contestadas com prazo vencido\", \"col\": 3}}, {\"id\": \"vf17\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos do Frete esperando\", \"col\": 3}}, {\"id\": \"vf18\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Recursos do Frete com prazo vencido\", \"col\": 3}}, {\"id\": \"vf23\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Ocorrências sem movimento esperando\", \"col\": 3}}, {\"id\": \"vf24\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Ocorrências sem movimento com prazo vencido\", \"col\": 3}}, {\"id\": \"vf19\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Reputação contestada esperando\", \"col\": 3}}, {\"id\": \"vf20\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Reputação contestada com prazo vencido\", \"col\": 3}}, {\"id\": \"vf21\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cargas recusadas esperando\", \"col\": 3}}, {\"id\": \"vf22\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Cargas recusadas com prazo vencido\", \"col\": 3}}]",
+ "creation": "2026-12-25 18:00:00.000000",
+ "custom_blocks": [
+  {
+   "custom_block_name": "O que falta para producao",
+   "label": "O que falta para produção"
+  }
+ ],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "layout-dashboard",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "is_public": 0,
+ "is_standard": 1,
+ "label": "Visao Geral",
+ "links": [],
+ "modified": "2027-01-01 09:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Visao Geral",
+ "number_cards": [
+  {
+   "label": "Assinaturas atrasadas",
+   "number_card_name": "Assinaturas atrasadas"
+  },
+  {
+   "label": "Revisão de agenda esperando",
+   "number_card_name": "Revisão de agenda esperando"
+  },
+  {
+   "label": "Revisão de agenda com prazo vencido",
+   "number_card_name": "Revisão de agenda com prazo vencido"
+  },
+  {
+   "label": "Revisões de empregado esperando",
+   "number_card_name": "Revisões de empregado esperando"
+  },
+  {
+   "label": "Revisões de empregado com prazo vencido",
+   "number_card_name": "Revisões de empregado com prazo vencido"
+  },
+  {
+   "label": "Denúncias esperando",
+   "number_card_name": "Denúncias esperando"
+  },
+  {
+   "label": "Denúncias com prazo vencido",
+   "number_card_name": "Denúncias com prazo vencido"
+  },
+  {
+   "label": "Recursos de bloqueio esperando",
+   "number_card_name": "Recursos de bloqueio esperando"
+  },
+  {
+   "label": "Recursos de bloqueio com prazo vencido",
+   "number_card_name": "Recursos de bloqueio com prazo vencido"
+  },
+  {
+   "label": "Recursos contra Entidade esperando",
+   "number_card_name": "Recursos contra Entidade esperando"
+  },
+  {
+   "label": "Recursos contra Entidade com prazo vencido",
+   "number_card_name": "Recursos contra Entidade com prazo vencido"
+  },
+  {
+   "label": "Pagamentos contestados esperando",
+   "number_card_name": "Pagamentos contestados esperando"
+  },
+  {
+   "label": "Pagamentos contestados com prazo vencido",
+   "number_card_name": "Pagamentos contestados com prazo vencido"
+  },
+  {
+   "label": "Cancelamentos pendentes esperando",
+   "number_card_name": "Cancelamentos pendentes esperando"
+  },
+  {
+   "label": "Cancelamentos pendentes com prazo vencido",
+   "number_card_name": "Cancelamentos pendentes com prazo vencido"
+  },
+  {
+   "label": "Estadias contestadas esperando",
+   "number_card_name": "Estadias contestadas esperando"
+  },
+  {
+   "label": "Estadias contestadas com prazo vencido",
+   "number_card_name": "Estadias contestadas com prazo vencido"
+  },
+  {
+   "label": "Recursos do Frete esperando",
+   "number_card_name": "Recursos do Frete esperando"
+  },
+  {
+   "label": "Recursos do Frete com prazo vencido",
+   "number_card_name": "Recursos do Frete com prazo vencido"
+  },
+  {
+   "label": "Reputação contestada esperando",
+   "number_card_name": "Reputação contestada esperando"
+  },
+  {
+   "label": "Reputação contestada com prazo vencido",
+   "number_card_name": "Reputação contestada com prazo vencido"
+  },
+  {
+   "label": "Cargas recusadas esperando",
+   "number_card_name": "Cargas recusadas esperando"
+  },
+  {
+   "label": "Cargas recusadas com prazo vencido",
+   "number_card_name": "Cargas recusadas com prazo vencido"
+  },
+  {
+   "label": "Ocorrências sem movimento esperando",
+   "number_card_name": "Ocorrências sem movimento esperando"
+  },
+  {
+   "label": "Ocorrências sem movimento com prazo vencido",
+   "number_card_name": "Ocorrências sem movimento com prazo vencido"
+  },
+  {
+   "label": "CNH e RNTRC esperando",
+   "number_card_name": "CNH e RNTRC esperando"
+  },
+  {
+   "label": "CNH e RNTRC com prazo vencido",
+   "number_card_name": "CNH e RNTRC com prazo vencido"
+  }
+ ],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "doc_view": "",
+   "label": "Configuração do Emissor",
+   "link_to": "Configuracao do Emissor",
+   "type": "DocType"
+  },
+  {
+   "doc_view": "",
+   "label": "Operadora do app",
+   "link_to": "Operadora do App",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Visão geral",
+ "type": "Workspace"
+}

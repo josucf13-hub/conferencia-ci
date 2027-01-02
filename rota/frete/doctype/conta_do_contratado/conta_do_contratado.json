@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 20:20:00.000000",
+ "description": "Onde o Contratado recebe o Frete. Só ele escreve, pelo app; só ele e a Empresa do Frete leem. Nem a equipe vê os dados.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "caminhoneiro",
+  "transportadora",
+  "mudou_em",
+  "secao_conta",
+  "parentesco",
+  "titular",
+  "pix",
+  "banco",
+  "agencia",
+  "conta"
+ ],
+ "fields": [
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Transportadora",
+   "options": "Empresa",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "mudou_em",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Mudou em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_conta",
+   "fieldtype": "Section Break",
+   "label": "Conta"
+  },
+  {
+   "fieldname": "parentesco",
+   "fieldtype": "Data",
+   "label": "De quem é a conta",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "titular",
+   "fieldtype": "Data",
+   "label": "Titular",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pix",
+   "fieldtype": "Data",
+   "label": "Chave PIX",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "banco",
+   "fieldtype": "Data",
+   "label": "Banco",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "agencia",
+   "fieldtype": "Data",
+   "label": "Agência",
+   "permlevel": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "conta",
+   "fieldtype": "Data",
+   "label": "Conta",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Conta do Contratado",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

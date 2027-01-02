@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 20:20:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entidade",
+  "empresa",
+  "email",
+  "ciclo"
+ ],
+ "fields": [
+  {
+   "fieldname": "entidade",
+   "fieldtype": "Link",
+   "label": "Entidade",
+   "read_only": 1,
+   "options": "Entidade",
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "empresa",
+   "fieldtype": "Link",
+   "label": "Empresa",
+   "read_only": 1,
+   "options": "Empresa",
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "E-mail de quem convidou primeiro (vai para o Asaas)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ciclo",
+   "fieldtype": "Select",
+   "options": "Mensal\nAnual",
+   "default": "Mensal",
+   "label": "Como paga",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Patrocinador",
+ "owner": "Administrator",
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "hash",
+ "in_create": 1,
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "description": "Entidade ou Empresa que paga o plano de TACs CNPJ. A cobrança é uma Assinatura dela, com uma cobrança só por período."
+}

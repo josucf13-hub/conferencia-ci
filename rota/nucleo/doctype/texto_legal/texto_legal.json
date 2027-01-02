@@ -1,0 +1,96 @@
+{
+ "actions": [],
+ "autoname": "field:endereco",
+ "creation": "2026-12-31 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "titulo",
+  "endereco",
+  "coluna",
+  "versao",
+  "vale_desde",
+  "revisado",
+  "secao_texto",
+  "texto"
+ ],
+ "fields": [
+  {
+   "fieldname": "titulo",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Título",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "A página abre sem login em /endereço. Exemplo: /termos.",
+   "fieldname": "endereco",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Endereço da página",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "coluna",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Mudou o texto, mude a versão. Versão nova dos Termos de uso pede novo aceite de cada pessoa.",
+   "fieldname": "versao",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Versão",
+   "reqd": 1
+  },
+  {
+   "description": "Quem já aceitou a versão anterior continua emitindo até esta data. Vazio na troca de versão: 30 dias.",
+   "fieldname": "vale_desde",
+   "fieldtype": "Date",
+   "label": "Vale a partir de"
+  },
+  {
+   "default": "0",
+   "description": "Sem isto, a página avisa que o texto está em revisão e a Produção não abre. Mudar o texto desmarca.",
+   "fieldname": "revisado",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Revisado por advogado"
+  },
+  {
+   "fieldname": "secao_texto",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "{razao_social}, {cnpj}, {endereco}, {email} e {telefone} vêm da Operadora do app; {encarregado} e {encarregado_email}, da Configuração do Emissor.",
+   "fieldname": "texto",
+   "fieldtype": "Text Editor",
+   "label": "Texto",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-31 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Texto Legal",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "titulo"
+}

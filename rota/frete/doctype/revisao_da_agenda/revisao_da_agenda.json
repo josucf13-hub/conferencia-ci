@@ -1,0 +1,177 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 01:00:00.000000",
+ "description": "Pedido de revisão humana de um bloqueio da agenda (#96; LGPD, art. 20). A equipe confere e escolhe Liberada ou Mantida. A Carga não fica reservada enquanto isso.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "carga",
+  "caminhoneiro",
+  "motorista",
+  "pedido_em",
+  "coluna_prazo",
+  "decidir_ate",
+  "fretes",
+  "eixos",
+  "secao_bloqueio",
+  "motivo",
+  "pedido",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "options": "Carga",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Caminhoneiro",
+   "options": "Caminhoneiro",
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "motorista",
+   "fieldtype": "Link",
+   "label": "Motorista",
+   "options": "Motorista",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Quando a Viagem é atribuída a um motorista."
+  },
+  {
+   "fieldname": "pedido_em",
+   "fieldtype": "Datetime",
+   "label": "Pedido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "label": "Decidir até",
+   "in_list_view": 1,
+   "description": "Prazo e expediente ficam em Parâmetros do Frete.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fretes",
+   "fieldtype": "Small Text",
+   "label": "Fretes que entraram na conta",
+   "description": "A liberação vale só enquanto a agenda for esta. Com outro Frete, a conta é refeita.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos na conta",
+   "description": "Outro caminhão, com outros eixos, pede outra conta.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_bloqueio",
+   "fieldtype": "Section Break",
+   "label": "O bloqueio"
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Small Text",
+   "label": "Motivo que o app mostrou",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pedido",
+   "fieldtype": "Small Text",
+   "label": "O que o caminhoneiro escreveu",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Aberta\nLiberada\nMantida",
+   "default": "Aberta",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "description": "Libere só se a conta do app errou e o descanso cabe de verdade, por exemplo porque a entrega já terminou. Nunca oriente a pessoa sobre quando dirigir ou descansar."
+  },
+  {
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Resposta ao caminhoneiro",
+   "description": "O caminhoneiro lê este texto. Obrigatória nas duas decisões."
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Revisao da Agenda",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

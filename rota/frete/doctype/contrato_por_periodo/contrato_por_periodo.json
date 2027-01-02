@@ -1,0 +1,315 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 12:00:00.000000",
+ "description": "Um caminhão reservado para uma Empresa por um período, com preço por km ou por rota. Cada Viagem é um Frete normal.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "situacao",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "proposto_por",
+  "coluna_periodo",
+  "inicio",
+  "fim",
+  "termina_em",
+  "aceito_em",
+  "aviso_dias",
+  "aviso_de",
+  "motivo",
+  "secao_caminhao",
+  "veiculo_exigido",
+  "eixos_pedidos",
+  "veiculo",
+  "placa",
+  "reboques",
+  "placas",
+  "eixos",
+  "coluna_troca",
+  "troca_veiculo",
+  "troca_reboques",
+  "troca_placas",
+  "troca_eixos",
+  "secao_preco",
+  "preco_por",
+  "valor_km",
+  "rotas",
+  "coluna_pagamento",
+  "forma_de_pagamento",
+  "prazo_dias_uteis",
+  "adiantamento"
+ ],
+ "fields": [
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "options": "Proposto\nAtivo\nEncerrado",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Contratante",
+   "options": "Empresa",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "options": "Caminhoneiro",
+   "search_index": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "options": "Empresa",
+   "search_index": 1,
+   "ignore_user_permissions": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "proposto_por",
+   "fieldtype": "Link",
+   "label": "Quem propôs",
+   "options": "Pessoa",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "coluna_periodo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inicio",
+   "fieldtype": "Date",
+   "label": "Início",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fim",
+   "fieldtype": "Date",
+   "label": "Fim combinado",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "termina_em",
+   "fieldtype": "Datetime",
+   "label": "Termina em",
+   "reqd": 1,
+   "search_index": 1,
+   "description": "O fim combinado, ou antes, se um dos lados avisou.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aceito_em",
+   "fieldtype": "Datetime",
+   "label": "Aceito em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aviso_dias",
+   "fieldtype": "Int",
+   "label": "Aviso para encerrar antes (dias)",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "aviso_de",
+   "fieldtype": "Select",
+   "label": "Quem encerrou antes",
+   "options": "\nContratante\nContratado",
+   "read_only": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Select",
+   "label": "Por que encerrou",
+   "options": "\nFim do período\nAviso de um dos lados\nProposta recusada\nProposta retirada\nProposta sem resposta\nConta excluída",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_caminhao",
+   "fieldtype": "Section Break",
+   "label": "Caminhão reservado"
+  },
+  {
+   "fieldname": "veiculo_exigido",
+   "fieldtype": "Data",
+   "label": "Veículo exigido",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos_pedidos",
+   "fieldtype": "Int",
+   "label": "Eixos pedidos",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "veiculo",
+   "fieldtype": "Link",
+   "label": "Caminhão",
+   "options": "Veiculo",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "placa",
+   "fieldtype": "Data",
+   "label": "Placa do caminhão",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reboques",
+   "hidden": 1,
+   "fieldtype": "JSON",
+   "label": "Reboques",
+   "description": "Nomes dos Veiculos do tipo Reboque, na ordem escolhida. Não ficam reservados.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "placas",
+   "fieldtype": "Data",
+   "label": "Placas do conjunto",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "eixos",
+   "fieldtype": "Int",
+   "label": "Eixos do conjunto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_troca",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "troca_veiculo",
+   "fieldtype": "Link",
+   "label": "Troca pedida: caminhão",
+   "options": "Veiculo",
+   "description": "Só vale depois que a Empresa aceita.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "troca_reboques",
+   "hidden": 1,
+   "fieldtype": "JSON",
+   "label": "Troca pedida: reboques",
+   "read_only": 1
+  },
+  {
+   "fieldname": "troca_placas",
+   "fieldtype": "Data",
+   "label": "Troca pedida: placas",
+   "read_only": 1
+  },
+  {
+   "fieldname": "troca_eixos",
+   "fieldtype": "Int",
+   "label": "Troca pedida: eixos",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_preco",
+   "fieldtype": "Section Break",
+   "label": "Preço e pagamento"
+  },
+  {
+   "fieldname": "preco_por",
+   "fieldtype": "Select",
+   "label": "Preço por",
+   "options": "Km\nRota",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "valor_km",
+   "fieldtype": "Currency",
+   "label": "Valor por km (R$)",
+   "depends_on": "eval:doc.preco_por == 'Km'",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rotas",
+   "fieldtype": "Table",
+   "label": "Rotas",
+   "options": "Rota do Contrato",
+   "depends_on": "eval:doc.preco_por == 'Rota'",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_pagamento",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "forma_de_pagamento",
+   "fieldtype": "Select",
+   "label": "Forma de pagamento",
+   "options": "PIX\nTransferência bancária",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "prazo_dias_uteis",
+   "fieldtype": "Int",
+   "label": "Prazo para quitar (dias úteis)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "adiantamento",
+   "fieldtype": "Percent",
+   "label": "Adiantamento (% do valor de cada Viagem)",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Contrato por Periodo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

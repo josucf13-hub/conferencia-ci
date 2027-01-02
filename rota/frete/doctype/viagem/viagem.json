@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 05:00:00.000000",
+ "description": "A execução de um Frete, Parada por Parada. Só o servidor grava; a equipe só marca \"Guardar os pontos do trajeto\".",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "frete",
+  "carga",
+  "situacao",
+  "contratante",
+  "caminhoneiro",
+  "transportadora",
+  "motorista",
+  "condutor",
+  "condutor_nome",
+  "atribuida_por",
+  "responder_ate",
+  "iniciada_em",
+  "saida_cod_mun",
+  "entregue_em",
+  "trajeto_em",
+  "nota_referencia",
+  "outras_notas",
+  "nota_situacao",
+  "documentos_autorizados",
+  "previsao_de",
+  "guardar_pontos",
+  "troca",
+  "secao_paradas",
+  "paradas"
+ ],
+ "fields": [
+  {
+   "fieldname": "frete",
+   "fieldtype": "Link",
+   "label": "Frete",
+   "read_only": 1,
+   "options": "Frete",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "label": "Carga",
+   "read_only": 1,
+   "options": "Carga",
+   "search_index": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "label": "Situação",
+   "read_only": 1,
+   "options": "A atribuir\nAguardando Motorista\nAtribuída\nSubcontratada\nA caminho da coleta\nNa coleta\nCarregado\nEm trânsito\nNa entrega\nInterrompida\nEntregue\nCancelada",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contratante",
+   "fieldtype": "Link",
+   "label": "Contratante",
+   "read_only": 1,
+   "options": "Empresa",
+   "search_index": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "caminhoneiro",
+   "fieldtype": "Link",
+   "label": "Contratado: Caminhoneiro",
+   "read_only": 1,
+   "options": "Caminhoneiro",
+   "search_index": 1
+  },
+  {
+   "fieldname": "transportadora",
+   "fieldtype": "Link",
+   "label": "Contratado: Transportadora",
+   "read_only": 1,
+   "options": "Empresa",
+   "search_index": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "motorista",
+   "fieldtype": "Link",
+   "label": "Motorista",
+   "options": "Motorista",
+   "read_only": 1,
+   "search_index": 1,
+   "description": "Vazio quando o próprio Caminhoneiro dirige."
+  },
+  {
+   "fieldname": "condutor",
+   "fieldtype": "Link",
+   "label": "Pessoa que dirige",
+   "options": "Pessoa",
+   "read_only": 1,
+   "permlevel": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "condutor_nome",
+   "fieldtype": "Data",
+   "label": "Quem dirige",
+   "read_only": 1
+  },
+  {
+   "fieldname": "atribuida_por",
+   "fieldtype": "Link",
+   "label": "Atribuída por",
+   "options": "Pessoa",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "responder_ate",
+   "fieldtype": "Datetime",
+   "label": "Responder até",
+   "read_only": 1
+  },
+  {
+   "fieldname": "iniciada_em",
+   "fieldtype": "Datetime",
+   "label": "Saiu para a coleta em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "saida_cod_mun",
+   "fieldtype": "Data",
+   "label": "Cidade de onde saiu, informada por quem dirige (IBGE)",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "entregue_em",
+   "fieldtype": "Datetime",
+   "label": "Entregue em",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "trajeto_em",
+   "fieldtype": "Datetime",
+   "label": "Início do trajeto",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nota_referencia",
+   "fieldtype": "Data",
+   "label": "Referência da Nota",
+   "description": "A Nota do Emissor com esta referência. Muda só quando a anterior foi cancelada.",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outras_notas",
+   "fieldtype": "Table",
+   "label": "Outras Notas da Viagem",
+   "options": "Nota da Viagem",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nota_situacao",
+   "fieldtype": "Data",
+   "label": "Situação da Nota",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "documentos_autorizados",
+   "fieldtype": "Check",
+   "label": "Documentos autorizados",
+   "description": "CT-e e MDF-e, ou a NFS-e dentro da cidade.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "previsao_de",
+   "fieldtype": "Datetime",
+   "label": "Previsão calculada com a posição de",
+   "description": "A hora do ponto, ou da última saída, de onde a conta da previsão partiu.",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "guardar_pontos",
+   "fieldtype": "Check",
+   "label": "Guardar os pontos do trajeto",
+   "description": "Marcado, os pontos não são apagados no prazo: use enquanto houver Ocorrência ou processo que dependa deles."
+  },
+  {
+   "fieldname": "troca",
+   "fieldtype": "Select",
+   "label": "Troca de caminhão no caminho",
+   "options": "\nPedida\nNa Nota",
+   "description": "Pedida: a Nota ainda espera o MDF-e antigo encerrado, o CIOT ou o Vale-Pedágio do caminhão novo. Na Nota: falta autorizar o MDF-e novo.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_paradas",
+   "fieldtype": "Section Break",
+   "label": "Paradas"
+  },
+  {
+   "fieldname": "paradas",
+   "fieldtype": "Table",
+   "label": "Paradas",
+   "read_only": 1,
+   "options": "Parada da Viagem"
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 10:10:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Viagem",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Equipe da Empresa"
+  },
+  {
+   "read": 1,
+   "role": "Caminhoneiro"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

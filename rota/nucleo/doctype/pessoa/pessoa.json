@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-23 12:00:00.000000",
+ "description": "Quem entra no app, pelo CPF. O CNPJ entra só pelo certificado.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "papel_ativo",
+  "cpf",
+  "email",
+  "situacao",
+  "usuario",
+  "pin_erros",
+  "avisos",
+  "localizacao_texto",
+  "secao_termos",
+  "termos_versao",
+  "termos_aceitos_em",
+  "termos_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "papel_ativo",
+   "fieldtype": "Data",
+   "label": "Papel ativo",
+   "read_only": 1,
+   "description": "Em qual dos papéis dela a pessoa está agora. Vazio: o primeiro. Só vale com a chave Vários papéis ligada."
+  },
+  {
+   "fieldname": "cpf",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CPF",
+   "length": 11,
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "E-mail",
+   "options": "Email"
+  },
+  {
+   "default": "Não verificada",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Não verificada\nVerificada\nExcluída",
+   "read_only": 1
+  },
+  {
+   "fieldname": "usuario",
+   "fieldtype": "Link",
+   "label": "Usuário",
+   "options": "User",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "description": "Erros seguidos do PIN, para quem ligou essa proteção em Eu. Com 5, a pessoa precisa reenviar o certificado ou o arquivo de chaves.",
+   "fieldname": "pin_erros",
+   "fieldtype": "Int",
+   "label": "Erros do PIN",
+   "read_only": 1
+  },
+  {
+   "description": "Os canais que a pessoa mudou, por tipo de aviso. Sem nada aqui, valem os canais padrão do app.",
+   "fieldname": "avisos",
+   "fieldtype": "JSON",
+   "hidden": 1,
+   "label": "Avisos escolhidos",
+   "read_only": 1
+  },
+  {
+   "description": "A versão da explicação que a pessoa aceitou para compartilhar a localização no trajeto do Frete. Vazio: não compartilha, ou precisa aceitar o texto novo.",
+   "fieldname": "localizacao_texto",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Texto aceito da localização",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secao_termos",
+   "fieldtype": "Section Break",
+   "label": "Termos de uso"
+  },
+  {
+   "fieldname": "termos_versao",
+   "fieldtype": "Data",
+   "label": "Versão aceita",
+   "read_only": 1
+  },
+  {
+   "fieldname": "termos_aceitos_em",
+   "fieldtype": "Datetime",
+   "label": "Aceitos em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "termos_hash",
+   "fieldtype": "Data",
+   "label": "Hash do texto aceito",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Caminhoneiro",
+   "link_fieldname": "pessoa",
+   "group": "Cadastro"
+  },
+  {
+   "link_doctype": "Emitente",
+   "link_fieldname": "pessoa",
+   "group": "Cadastro"
+  },
+  {
+   "link_doctype": "Membro da Empresa",
+   "link_fieldname": "pessoa",
+   "group": "Cadastro"
+  },
+  {
+   "link_doctype": "Aparelho",
+   "link_fieldname": "pessoa",
+   "group": "Uso"
+  },
+  {
+   "link_doctype": "Chamado",
+   "link_fieldname": "pessoa",
+   "group": "Uso"
+  }
+ ],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Nucleo",
+ "name": "Pessoa",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "cpf,email",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "cpf",
+ "show_title_field_in_link": 1
+}

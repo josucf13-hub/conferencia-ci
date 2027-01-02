@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "autoname": "format:PISO-{#####}",
+ "creation": "2026-12-25 21:00:00.000000",
+ "description": "Coeficientes do piso mínimo de frete da ANTT (carga lotação, Tabela A da Resolução 5.867/2020), com vigência e fonte. O app lê os atos da ANTT todo dia (Fontes oficiais) e põe a tabela nova aqui; a que vale é a de maior início de vigência já começada.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vigencia_inicio",
+  "fonte",
+  "ficticia",
+  "coeficientes"
+ ],
+ "fields": [
+  {
+   "fieldname": "vigencia_inicio",
+   "fieldtype": "Date",
+   "label": "Em vigor desde",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "fonte",
+   "fieldtype": "Data",
+   "label": "Fonte (ato e publicação)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ficticia",
+   "fieldtype": "Check",
+   "label": "Valores fictícios (exemplo)",
+   "description": "Só para teste e demonstração. Nunca em produção.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coeficientes",
+   "fieldtype": "Table",
+   "label": "Coeficientes",
+   "options": "Coeficiente do Piso",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:45:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Tabela do Piso",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "fonte",
+ "track_changes": 1
+}

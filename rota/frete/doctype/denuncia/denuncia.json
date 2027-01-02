@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-26 03:00:00.000000",
+ "description": "Denúncia de um anúncio, feita pelo app, ou notificação da ANTT, que a equipe registra aqui. Decidir em 24 horas corridas.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "carga",
+  "motivo",
+  "origem",
+  "coluna_prazo",
+  "recebida_em",
+  "decidir_ate",
+  "denunciante",
+  "secao_relato",
+  "relato",
+  "secao_decisao",
+  "situacao",
+  "resposta",
+  "coluna_decisao",
+  "decidido_em",
+  "decidido_por"
+ ],
+ "fields": [
+  {
+   "fieldname": "carga",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Carga",
+   "options": "Carga",
+   "reqd": 1,
+   "search_index": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "motivo",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Motivo",
+   "options": "Valor abaixo do piso ou sem valor\nDados da carga falsos\nGolpe ou Empresa falsa\nCarga perigosa ou proibida\nOutro",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "Notificação da ANTT",
+   "fieldname": "origem",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Origem",
+   "options": "Notificação da ANTT\nApp",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coluna_prazo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "description": "Da notificação da ANTT, a hora em que ela chegou. Vazio: agora.",
+   "fieldname": "recebida_em",
+   "fieldtype": "Datetime",
+   "label": "Recebida em",
+   "set_only_once": 1
+  },
+  {
+   "description": "24 horas corridas depois de recebida.",
+   "fieldname": "decidir_ate",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Decidir até",
+   "read_only": 1
+  },
+  {
+   "description": "Nunca diga à Empresa quem denunciou.",
+   "fieldname": "denunciante",
+   "fieldtype": "Link",
+   "label": "Quem denunciou",
+   "options": "Pessoa",
+   "permlevel": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "secao_relato",
+   "fieldtype": "Section Break",
+   "label": "O que foi relatado"
+  },
+  {
+   "description": "A Empresa não lê este texto.",
+   "fieldname": "relato",
+   "fieldtype": "Small Text",
+   "label": "Relato",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "secao_decisao",
+   "fieldtype": "Section Break",
+   "label": "Decisão"
+  },
+  {
+   "default": "Aberta",
+   "description": "Procedente tira o anúncio do Mural. Frete já fechado continua.",
+   "fieldname": "situacao",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Situação",
+   "options": "Aberta\nProcedente\nImprocedente",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Obrigatório. Quem denunciou e a Empresa leem este texto: não diga quem denunciou nem o que ajude a descobrir.",
+   "fieldname": "resposta",
+   "fieldtype": "Small Text",
+   "label": "Fundamento da decisão"
+  },
+  {
+   "fieldname": "coluna_decisao",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "decidido_em",
+   "fieldtype": "Datetime",
+   "label": "Decidido em",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decidido_por",
+   "fieldtype": "Link",
+   "label": "Quem decidiu",
+   "options": "User",
+   "permlevel": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-31 13:55:59.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Denuncia",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "decidir_ate",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "motivo",
+ "track_changes": 1
+}

@@ -1,0 +1,94 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2027-01-01 10:35:00.000000",
+ "description": "Só no site de teste: cada Carga que a Empresa de teste publicou, para quem e em que pé está. Ninguém grava à mão.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "carga",
+  "situacao",
+  "para",
+  "frete",
+  "estado",
+  "surpresa",
+  "feito"
+ ],
+ "fields": [
+  {
+   "fieldname": "carga",
+   "fieldtype": "Data",
+   "label": "Carga",
+   "read_only": 1,
+   "in_list_view": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "situacao",
+   "fieldtype": "Data",
+   "label": "Situação de teste",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "para",
+   "fieldtype": "Data",
+   "label": "Para quem",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "frete",
+   "fieldtype": "Data",
+   "label": "Frete",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "estado",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "read_only": 1,
+   "options": "Aberta\nEntregue\nFechada",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "surpresa",
+   "fieldtype": "Data",
+   "label": "O que a Surpresa sorteou",
+   "read_only": 1
+  },
+  {
+   "fieldname": "feito",
+   "fieldtype": "JSON",
+   "label": "Passos já dados",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2027-01-01 10:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frete",
+ "name": "Carga Automatica",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "situacao"
+}

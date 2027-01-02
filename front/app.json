@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Nota Fácil Caminhoneiro",
+    "slug": "bom-trecho",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#4CCB8F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Nota Fácil Caminhoneiro",
+      "shortName": "Nota Fácil Caminhoneiro",
+      "themeColor": "#0F2419",
+      "backgroundColor": "#F6F1E3",
+      "lang": "pt-BR"
+    },
+    "plugins": [
+      ["expo-router", { "sitemap": false }]
+    ],
+    "scheme": "bomtrecho",
+    "experiments": {
+      "baseUrl": "/emissor",
+      "typedRoutes": false
+    }
+  }
+}

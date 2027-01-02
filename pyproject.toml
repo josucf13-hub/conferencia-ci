@@ -1,0 +1,44 @@
+[project]
+name = "rota"
+authors = [{ name = "Nota Fácil Caminhoneiro" }]
+description = "Nota Fácil Caminhoneiro: Emissor, Frete e cadastros comuns (Núcleo) sobre Frappe"
+requires-python = ">=3.14"
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # instalado e gerido pelo bench
+    "lxml>=6",
+    # SDK da OCI: chave de dados do OCI Vault para o envelope do certificado A1 (ADR 0007).
+    "oci>=2.195",
+    # Texto e posição das palavras do PDF da DANFE (#56); o Frappe já traz.
+    "pdfplumber~=0.11",
+    # CODE-128C da chave de acesso no DACTE e no DAMDFE (MOC CT-e 4.00 e MDF-e 3.00b, Anexo II).
+    "python-barcode~=0.16",
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+import-linter = "~=2.18"
+# Confere nos testes a assinatura XMLDSig do CT-e e do MDF-e sem usar o código que assina.
+signxml = "~=5.6"
+# DANFE em PDF feita por um gerador de fora, nos leiautes MOC 7.0 e NT 2026.010, para testar a leitura (#56).
+brazilfiscalreport = "~=1.5"
+
+# Núcleo não depende de ninguém; Emissor só do Núcleo; Frete dos dois (ADR 0009).
+[tool.importlinter]
+root_package = "rota"
+
+[[tool.importlinter.contracts]]
+name = "Nucleo < Emissor < Frete"
+type = "layers"
+layers = ["rota.frete", "rota.emissor", "rota.nucleo"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"

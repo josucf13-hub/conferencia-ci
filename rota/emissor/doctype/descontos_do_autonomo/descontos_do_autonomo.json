@@ -1,0 +1,217 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-30 16:00:00.000000",
+ "description": "INSS, SEST/SENAT e imposto de renda do frete do autônomo pessoa física, por vigência. O app mostra a ele quanto cai na conta; não desconta nem recolhe. Não vale para o MEI nem para a empresa.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "inicio_vigencia",
+  "coluna_fonte",
+  "conferido_em",
+  "atualizado_pelo_app_em",
+  "desativada",
+  "secao_inss",
+  "base_inss",
+  "teto_inss",
+  "coluna_inss",
+  "inss_empresa",
+  "inss_por_conta",
+  "sest_senat",
+  "secao_ir",
+  "base_ir",
+  "desconto_simplificado",
+  "coluna_ir",
+  "ir_zero_ate",
+  "reducao_ate",
+  "reducao_parcela",
+  "reducao_fator",
+  "secao_faixas",
+  "faixas",
+  "secao_fonte",
+  "fonte",
+  "lido"
+ ],
+ "fields": [
+  {
+   "fieldname": "inicio_vigencia",
+   "fieldtype": "Date",
+   "label": "Início da vigência",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "O app lê as páginas do INSS e da Receita todo dia e cria a linha quando sai tabela nova. A que começou por último vence."
+  },
+  {
+   "fieldname": "coluna_fonte",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "conferido_em",
+   "fieldtype": "Date",
+   "label": "Conferido em",
+   "in_list_view": 1,
+   "description": "Opcional: a linha vale sem isto. Conferida por uma pessoa, o app não muda mais nada nela."
+  },
+  {
+   "fieldname": "atualizado_pelo_app_em",
+   "fieldtype": "Datetime",
+   "label": "Atualizado pelo app",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "desativada",
+   "fieldtype": "Check",
+   "label": "Desativada",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Marcada: o app usa a tabela anterior e não mexe mais nesta."
+  },
+  {
+   "fieldname": "secao_inss",
+   "fieldtype": "Section Break",
+   "label": "INSS e SEST/SENAT"
+  },
+  {
+   "fieldname": "base_inss",
+   "fieldtype": "Percent",
+   "label": "Parte do frete que conta (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "teto_inss",
+   "fieldtype": "Currency",
+   "label": "Teto do mês (salário de contribuição)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coluna_inss",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "inss_empresa",
+   "fieldtype": "Percent",
+   "label": "INSS que a empresa desconta (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "inss_por_conta",
+   "fieldtype": "Percent",
+   "label": "INSS que ele recolhe quando quem paga é pessoa física (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sest_senat",
+   "fieldtype": "Percent",
+   "label": "SEST e SENAT, somados (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secao_ir",
+   "fieldtype": "Section Break",
+   "label": "Imposto de renda na fonte, por mês"
+  },
+  {
+   "fieldname": "base_ir",
+   "fieldtype": "Percent",
+   "label": "Parte do frete que conta (%)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "desconto_simplificado",
+   "fieldtype": "Currency",
+   "label": "Desconto simplificado"
+  },
+  {
+   "fieldname": "coluna_ir",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "ir_zero_ate",
+   "fieldtype": "Currency",
+   "label": "Rendimento com imposto zero até"
+  },
+  {
+   "fieldname": "reducao_ate",
+   "fieldtype": "Currency",
+   "label": "Redução até o rendimento de"
+  },
+  {
+   "fieldname": "reducao_parcela",
+   "fieldtype": "Currency",
+   "label": "Redução: parcela fixa"
+  },
+  {
+   "fieldname": "reducao_fator",
+   "fieldtype": "Float",
+   "label": "Redução: fator sobre o rendimento",
+   "precision": "6"
+  },
+  {
+   "fieldname": "secao_faixas",
+   "fieldtype": "Section Break",
+   "label": "Tabela progressiva"
+  },
+  {
+   "fieldname": "faixas",
+   "fieldtype": "Table",
+   "label": "Faixas",
+   "options": "Faixa do Imposto de Renda",
+   "reqd": 1
+  },
+  {
+   "fieldname": "secao_fonte",
+   "fieldtype": "Section Break",
+   "label": "Fonte"
+  },
+  {
+   "fieldname": "fonte",
+   "fieldtype": "Small Text",
+   "label": "Normas e links",
+   "reqd": 1
+  },
+  {
+   "fieldname": "lido",
+   "fieldtype": "Long Text",
+   "label": "Cópia do que o app leu",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "links": [],
+ "modified": "2027-01-01 07:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Emissor",
+ "name": "Descontos do Autonomo",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "create": 1
+  },
+  {
+   "role": "Contador",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "inicio_vigencia",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "inicio_vigencia",
+ "track_changes": 1
+}
